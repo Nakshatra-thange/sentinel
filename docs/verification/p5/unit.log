@@ -1,0 +1,16 @@
+
+> test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ code points preserve original script (1.078709ms)
+✔ insert and deletion (0.095334ms)
+✔ ignore duplicate, old and heartbeat (0.152208ms)
+✔ discard stale fetch (0.086458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.84

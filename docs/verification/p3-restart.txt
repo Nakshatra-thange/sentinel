@@ -1,0 +1,19 @@
+INFO:     Started server process [23783]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18083 (Press CTRL+C to quit)
+ready_s 3.2197584590001043
+{"event": "inference", "mode": "local_model", "ms": 35.19}
+result MATCH rss_KiB 760688
+INFO:     Started server process [23827]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18083 (Press CTRL+C to quit)
+inflight disconnected
+ready_s 3.1404423329997826
+{"event": "inference", "mode": "local_model", "ms": 34.02}
+result MATCH rss_KiB 801456
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23827]

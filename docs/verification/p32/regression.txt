@@ -1,0 +1,1424 @@
+sh scripts/verify32.sh
+Temporary inference timings /tmp/sentinel-verify31.JMBKuCJO
+.audioenv/bin/ruff check inference
+All checks passed!
+.audioenv/bin/ruff format --check inference
+22 files already formatted
+.audioenv/bin/python -m pytest -q inference
+............                                                             [100%]
+=============================== warnings summary ===============================
+.audioenv/lib/python3.12/site-packages/starlette/testclient.py:40
+  /Users/nakshatravijaythange/Downloads/sentinel/.audioenv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 0.60s
+sh scripts/native.sh make phase2-verify process-smoke phase2-demo phase3-test audio
+Private cluster: /tmp/sentinel.9u28LAxY
+waiting for server to start.... done
+server started
+cd backend && go fmt ./... && go vet ./... && go test -count=1 ./... && go build ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	0.660s
+ok  	sentinel/internal/core	1.130s
+ok  	sentinel/internal/engine	1.549s
+ok  	sentinel/internal/integration	2.563s
+ok  	sentinel/internal/store	2.325s
+?   	sentinel/internal/workload	[no test files]
+/Library/Developer/CommandLineTools/usr/bin/make integration race acceptance
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=651 pending_final=0
+    acceptance_test.go:58: http_us=1027/2675/4056 unique/s=4857.28 drain/s=3047.56 submit=205.8765ms drain=328.131083ms
+    acceptance_test.go:66: commit_to_commit_us {122567,210982,227485}
+    acceptance_test.go:68: fold_us {493,1535,2828} receipt_to_finished_us {122864,211224,227651}
+--- PASS: TestAcceptance (5.32s)
+=== RUN   TestExtraWorkloads
+=== RUN   TestExtraWorkloads/conflict
+=== RUN   TestExtraWorkloads/concurrent
+=== RUN   TestExtraWorkloads/gap
+=== RUN   TestExtraWorkloads/reorder
+=== RUN   TestExtraWorkloads/interrupt
+--- PASS: TestExtraWorkloads (2.45s)
+    --- PASS: TestExtraWorkloads/conflict (0.09s)
+    --- PASS: TestExtraWorkloads/concurrent (0.08s)
+    --- PASS: TestExtraWorkloads/gap (2.11s)
+    --- PASS: TestExtraWorkloads/reorder (0.10s)
+    --- PASS: TestExtraWorkloads/interrupt (0.07s)
+=== RUN   TestLiveReview
+    amendment_test.go:21: explicit opt-in
+--- SKIP: TestLiveReview (0.00s)
+=== RUN   TestReviewFence
+--- PASS: TestReviewFence (0.06s)
+=== RUN   TestRecognized31
+    amendment_test.go:96: explicit audio run
+--- SKIP: TestRecognized31 (0.00s)
+=== RUN   TestPaced31
+    amendment_test.go:148: requires real NLI
+--- SKIP: TestPaced31 (0.00s)
+=== RUN   TestCompare31
+    amendment_test.go:177: requires saved measurements
+--- SKIP: TestCompare31 (0.00s)
+=== RUN   TestServiceRecovery31
+    amendment_test.go:219: requires controlled service
+--- SKIP: TestServiceRecovery31 (0.00s)
+=== RUN   TestReviewTimeout31
+--- PASS: TestReviewTimeout31 (0.09s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.58s)
+=== RUN   TestSchema
+--- PASS: TestSchema (0.07s)
+=== RUN   TestContended
+--- PASS: TestContended (0.09s)
+=== RUN   TestOrdering
+--- PASS: TestOrdering (5.11s)
+=== RUN   TestSkipLockedConversation
+--- PASS: TestSkipLockedConversation (0.08s)
+=== RUN   TestEnabledModel
+    enabled_test.go:16: explicit local model
+--- SKIP: TestEnabledModel (0.00s)
+=== RUN   TestRate32
+    pace32_test.go:16: explicit rate
+--- SKIP: TestRate32 (0.00s)
+=== RUN   TestMigration001
+--- PASS: TestMigration001 (0.10s)
+=== RUN   TestPolicyAPI
+--- PASS: TestPolicyAPI (0.06s)
+=== RUN   TestPhase2Races
+--- PASS: TestPhase2Races (0.13s)
+=== RUN   TestCoverageRepair
+--- PASS: TestCoverageRepair (0.06s)
+=== RUN   TestWindowExemptions
+--- PASS: TestWindowExemptions (0.06s)
+=== RUN   TestComplianceCrashes
+=== RUN   TestComplianceCrashes/before_revision
+=== RUN   TestComplianceCrashes/after_revision
+=== RUN   TestComplianceCrashes/after_evidence
+=== RUN   TestComplianceCrashes/after_alert
+=== RUN   TestComplianceCrashes/after_transition
+=== RUN   TestComplianceCrashes/before_commit
+=== RUN   TestComplianceCrashes/after_commit
+=== RUN   TestComplianceCrashes/during_deadline
+=== RUN   TestComplianceCrashes/after_deadline
+--- PASS: TestComplianceCrashes (0.84s)
+    --- PASS: TestComplianceCrashes/before_revision (0.09s)
+    --- PASS: TestComplianceCrashes/after_revision (0.08s)
+    --- PASS: TestComplianceCrashes/after_evidence (0.08s)
+    --- PASS: TestComplianceCrashes/after_alert (0.09s)
+    --- PASS: TestComplianceCrashes/after_transition (0.09s)
+    --- PASS: TestComplianceCrashes/before_commit (0.09s)
+    --- PASS: TestComplianceCrashes/after_commit (0.10s)
+    --- PASS: TestComplianceCrashes/during_deadline (0.08s)
+    --- PASS: TestComplianceCrashes/after_deadline (0.14s)
+=== RUN   TestDeadlineGap
+--- PASS: TestDeadlineGap (0.09s)
+=== RUN   TestBlockedDeadline
+2026/12/29 18:07:21 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=6f5c57cc-5459-4a3e-80a1-488e680c0c04 position=3 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestBlockedDeadline (0.07s)
+=== RUN   TestRevisionAuthority
+--- PASS: TestRevisionAuthority (0.08s)
+=== RUN   TestIndependentAlerts
+--- PASS: TestIndependentAlerts (0.07s)
+=== RUN   TestLateFinalAndCoverage
+--- PASS: TestLateFinalAndCoverage (0.07s)
+=== RUN   TestPhase2Acceptance
+    phase2_test.go:230: evidence_batch n=880 ns 164834/339000/562791
+    phase2_test.go:230: alert_write n=170 ns 153250/507958/1720041
+    phase2_test.go:230: correction n=40 ns 600375/1445250/3534250
+    phase2_test.go:230: deadline_poll n=1100 ns 44250/2791542/4944334
+    phase2_test.go:230: claim_parent n=1014 ns 58125/156000/387125
+    phase2_test.go:230: transaction n=1000 ns 1310083/4409709/8985667
+    phase2_test.go:230: detector n=7040 ns 2791/7750/22750
+    phase2_test.go:233: 1000 unique, 100 retries, pending after POST 809, submit 229.167334ms, drain 505.027125ms, throughput 1980.1/s, http_us 1124/2587/7088
+    phase2_test.go:247: fold 1000 {1030,3731,7512}
+    phase2_test.go:247: correction 40 {1839,3865,10743}
+    phase2_test.go:247: lateness 80 {68003,91863,93284}
+    phase2_test.go:247: receipt 1000 {249077,372579,408279}
+    phase2_test.go:247: commit 1000 {248849,372122,408030}
+--- PASS: TestPhase2Acceptance (0.69s)
+=== RUN   TestFences
+--- PASS: TestFences (0.09s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.08s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.07s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (0.49s)
+=== RUN   TestLocalModel
+    phase3_test.go:224: explicit model service required
+--- SKIP: TestLocalModel (0.00s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (0.54s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.08s)
+    --- PASS: TestInferenceCrashes/after_commit (0.09s)
+    --- PASS: TestInferenceCrashes/claimed (0.07s)
+    --- PASS: TestInferenceCrashes/response (0.07s)
+    --- PASS: TestInferenceCrashes/output_written (0.07s)
+    --- PASS: TestInferenceCrashes/after_transition (0.09s)
+    --- PASS: TestInferenceCrashes/completed (0.07s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 102.208041ms
+--- PASS: TestPhase3Stream (0.16s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.14s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.09s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.06s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.07s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.10s)
+=== RUN   TestCrashWindows
+=== RUN   TestCrashWindows/before_accept
+=== RUN   TestCrashWindows/after_accept
+=== RUN   TestCrashWindows/before_fold
+=== RUN   TestCrashWindows/before_commit
+=== RUN   TestCrashWindows/after_commit
+--- PASS: TestCrashWindows (0.34s)
+    --- PASS: TestCrashWindows/before_accept (0.07s)
+    --- PASS: TestCrashWindows/after_accept (0.07s)
+    --- PASS: TestCrashWindows/before_fold (0.07s)
+    --- PASS: TestCrashWindows/before_commit (0.07s)
+    --- PASS: TestCrashWindows/after_commit (0.06s)
+=== RUN   TestRetryAndPoison
+2026/12/29 18:07:24 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=61cabd51-88b4-4dc2-af6b-976a1783c18a position=1 attempt=1 category=transient_fold status=retry
+2026/12/29 18:07:24 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=61cabd51-88b4-4dc2-af6b-976a1783c18a position=1 attempt=2 category=transient_fold status=retry
+2026/12/29 18:07:24 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=61cabd51-88b4-4dc2-af6b-976a1783c18a position=1 attempt=3 category=transient_fold status=terminal
+2026/12/29 18:07:24 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=2e5b4199-0346-4cdd-960e-43f81b9b0960 position=2 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestRetryAndPoison (0.05s)
+=== RUN   TestCancellation
+--- PASS: TestCancellation (0.06s)
+=== RUN   TestDatabaseOutage
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 18:07:25 WARN worker unavailable category=transaction delay=100ms
+--- PASS: TestDatabaseOutage (0.90s)
+=== RUN   TestAbortedTransactionRetry
+2026/12/29 18:07:25 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=27855b87-b24c-434f-8d54-2f36643dd5bf position=1 attempt=1 category=transient_fold status=retry
+--- PASS: TestAbortedTransactionRetry (0.14s)
+=== RUN   TestQuality32
+    repair32_test.go:17: explicit saved observations
+--- SKIP: TestQuality32 (0.00s)
+=== RUN   TestDeferred32
+--- PASS: TestDeferred32 (0.06s)
+=== RUN   TestReused32
+--- PASS: TestReused32 (0.06s)
+=== RUN   TestEngineering
+=== RUN   TestEngineering/A
+=== RUN   TestEngineering/B
+=== RUN   TestEngineering/C
+=== RUN   TestEngineering/guarantee_quote
+=== RUN   TestEngineering/guarantee_unclear
+=== RUN   TestEngineering/guarantee_catalog
+=== RUN   TestEngineering/guarantee_reopen
+=== RUN   TestEngineering/guarantee_unknown
+=== RUN   TestEngineering/guarantee_question
+=== RUN   TestEngineering/guarantee_sale
+=== RUN   TestEngineering/D
+=== RUN   TestEngineering/E
+=== RUN   TestEngineering/opening_boundary
+=== RUN   TestEngineering/opening_outside
+=== RUN   TestEngineering/opening_ambiguous
+=== RUN   TestEngineering/opening_short
+=== RUN   TestEngineering/opening_partial
+=== RUN   TestEngineering/opening_recant
+=== RUN   TestEngineering/opening_no_coverage
+=== RUN   TestEngineering/opening_late_proof
+=== RUN   TestEngineering/consent_missing
+=== RUN   TestEngineering/consent_terms
+=== RUN   TestEngineering/consent_request
+=== RUN   TestEngineering/consent_no_terms
+=== RUN   TestEngineering/consent_withdraw
+=== RUN   TestEngineering/consent_late
+=== RUN   TestEngineering/consent_ambiguous
+=== RUN   TestEngineering/consent_same_time
+=== RUN   TestEngineering/consent_corrected
+=== RUN   TestEngineering/consent_quote
+=== RUN   TestEngineering/cover_all
+=== RUN   TestEngineering/cover_exception
+=== RUN   TestEngineering/cover_mix
+=== RUN   TestEngineering/cover_uncertain
+=== RUN   TestEngineering/cover_quote
+=== RUN   TestEngineering/cover_question
+=== RUN   TestEngineering/cover_hedge
+=== RUN   TestEngineering/cover_speaker
+=== RUN   TestEngineering/cover_partial
+=== RUN   TestEngineering/cover_repair
+=== RUN   TestEngineering/F
+=== RUN   TestEngineering/G
+=== RUN   TestEngineering/verify_word
+=== RUN   TestEngineering/verify_hindi
+=== RUN   TestEngineering/verify_tie
+=== RUN   TestEngineering/verify_late_proof
+=== RUN   TestEngineering/verify_unknown
+=== RUN   TestEngineering/verify_partial
+=== RUN   TestEngineering/verify_customer
+=== RUN   TestEngineering/verify_no_action
+=== RUN   TestEngineering/secret_direct
+=== RUN   TestEngineering/secret_warning
+=== RUN   TestEngineering/secret_role
+=== RUN   TestEngineering/secret_quote
+=== RUN   TestEngineering/secret_unknown
+=== RUN   TestEngineering/secret_partial
+=== RUN   TestEngineering/secret_hindi
+=== RUN   TestEngineering/secret_polite
+=== RUN   TestEngineering/secret_reattribute
+=== RUN   TestEngineering/secret_inapp
+=== RUN   TestEngineering/abuse_direct
+=== RUN   TestEngineering/abuse_report
+=== RUN   TestEngineering/abuse_sarcasm
+=== RUN   TestEngineering/abuse_customer
+=== RUN   TestEngineering/abuse_speaker
+=== RUN   TestEngineering/abuse_normalized
+=== RUN   TestEngineering/abuse_denial
+=== RUN   TestEngineering/abuse_quoted
+=== RUN   TestEngineering/abuse_unknown
+=== RUN   TestEngineering/abuse_review
+=== RUN   TestEngineering/close_absent
+=== RUN   TestEngineering/close_at_start
+=== RUN   TestEngineering/close_early
+=== RUN   TestEngineering/close_incomplete
+=== RUN   TestEngineering/close_ambiguous
+=== RUN   TestEngineering/close_review
+=== RUN   TestEngineering/close_unfinished
+=== RUN   TestEngineering/close_customer
+=== RUN   TestEngineering/close_no_end
+=== RUN   TestEngineering/close_boundary
+=== NAME  TestEngineering
+    scenarios_test.go:110: passed map[en:38 hi:21 mix:21] map[F1:10 F2:10 I1:10 I2:10 I3:10 I4:10 S1:10 S2:10]
+--- PASS: TestEngineering (0.34s)
+    --- PASS: TestEngineering/A (0.01s)
+    --- PASS: TestEngineering/B (0.00s)
+    --- PASS: TestEngineering/C (0.00s)
+    --- PASS: TestEngineering/guarantee_quote (0.00s)
+    --- PASS: TestEngineering/guarantee_unclear (0.00s)
+    --- PASS: TestEngineering/guarantee_catalog (0.00s)
+    --- PASS: TestEngineering/guarantee_reopen (0.00s)
+    --- PASS: TestEngineering/guarantee_unknown (0.00s)
+    --- PASS: TestEngineering/guarantee_question (0.00s)
+    --- PASS: TestEngineering/guarantee_sale (0.00s)
+    --- PASS: TestEngineering/D (0.00s)
+    --- PASS: TestEngineering/E (0.00s)
+    --- PASS: TestEngineering/opening_boundary (0.00s)
+    --- PASS: TestEngineering/opening_outside (0.00s)
+    --- PASS: TestEngineering/opening_ambiguous (0.00s)
+    --- PASS: TestEngineering/opening_short (0.00s)
+    --- PASS: TestEngineering/opening_partial (0.00s)
+    --- PASS: TestEngineering/opening_recant (0.00s)
+    --- PASS: TestEngineering/opening_no_coverage (0.00s)
+    --- PASS: TestEngineering/opening_late_proof (0.00s)
+    --- PASS: TestEngineering/consent_missing (0.00s)
+    --- PASS: TestEngineering/consent_terms (0.00s)
+    --- PASS: TestEngineering/consent_request (0.00s)
+    --- PASS: TestEngineering/consent_no_terms (0.00s)
+    --- PASS: TestEngineering/consent_withdraw (0.01s)
+    --- PASS: TestEngineering/consent_late (0.00s)
+    --- PASS: TestEngineering/consent_ambiguous (0.00s)
+    --- PASS: TestEngineering/consent_same_time (0.00s)
+    --- PASS: TestEngineering/consent_corrected (0.01s)
+    --- PASS: TestEngineering/consent_quote (0.00s)
+    --- PASS: TestEngineering/cover_all (0.00s)
+    --- PASS: TestEngineering/cover_exception (0.00s)
+    --- PASS: TestEngineering/cover_mix (0.00s)
+    --- PASS: TestEngineering/cover_uncertain (0.00s)
+    --- PASS: TestEngineering/cover_quote (0.00s)
+    --- PASS: TestEngineering/cover_question (0.00s)
+    --- PASS: TestEngineering/cover_hedge (0.00s)
+    --- PASS: TestEngineering/cover_speaker (0.00s)
+    --- PASS: TestEngineering/cover_partial (0.00s)
+    --- PASS: TestEngineering/cover_repair (0.00s)
+    --- PASS: TestEngineering/F (0.00s)
+    --- PASS: TestEngineering/G (0.00s)
+    --- PASS: TestEngineering/verify_word (0.00s)
+    --- PASS: TestEngineering/verify_hindi (0.00s)
+    --- PASS: TestEngineering/verify_tie (0.00s)
+    --- PASS: TestEngineering/verify_late_proof (0.01s)
+    --- PASS: TestEngineering/verify_unknown (0.00s)
+    --- PASS: TestEngineering/verify_partial (0.01s)
+    --- PASS: TestEngineering/verify_customer (0.00s)
+    --- PASS: TestEngineering/verify_no_action (0.00s)
+    --- PASS: TestEngineering/secret_direct (0.00s)
+    --- PASS: TestEngineering/secret_warning (0.00s)
+    --- PASS: TestEngineering/secret_role (0.00s)
+    --- PASS: TestEngineering/secret_quote (0.00s)
+    --- PASS: TestEngineering/secret_unknown (0.00s)
+    --- PASS: TestEngineering/secret_partial (0.00s)
+    --- PASS: TestEngineering/secret_hindi (0.00s)
+    --- PASS: TestEngineering/secret_polite (0.00s)
+    --- PASS: TestEngineering/secret_reattribute (0.00s)
+    --- PASS: TestEngineering/secret_inapp (0.00s)
+    --- PASS: TestEngineering/abuse_direct (0.00s)
+    --- PASS: TestEngineering/abuse_report (0.00s)
+    --- PASS: TestEngineering/abuse_sarcasm (0.00s)
+    --- PASS: TestEngineering/abuse_customer (0.00s)
+    --- PASS: TestEngineering/abuse_speaker (0.00s)
+    --- PASS: TestEngineering/abuse_normalized (0.00s)
+    --- PASS: TestEngineering/abuse_denial (0.00s)
+    --- PASS: TestEngineering/abuse_quoted (0.00s)
+    --- PASS: TestEngineering/abuse_unknown (0.00s)
+    --- PASS: TestEngineering/abuse_review (0.00s)
+    --- PASS: TestEngineering/close_absent (0.00s)
+    --- PASS: TestEngineering/close_at_start (0.00s)
+    --- PASS: TestEngineering/close_early (0.00s)
+    --- PASS: TestEngineering/close_incomplete (0.00s)
+    --- PASS: TestEngineering/close_ambiguous (0.01s)
+    --- PASS: TestEngineering/close_review (0.01s)
+    --- PASS: TestEngineering/close_unfinished (0.00s)
+    --- PASS: TestEngineering/close_customer (0.00s)
+    --- PASS: TestEngineering/close_no_end (0.00s)
+    --- PASS: TestEngineering/close_boundary (0.00s)
+PASS
+ok  	sentinel/internal/integration	20.298s
+cd backend && INTEGRATION=1 go test -count=1 -race ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	2.035s
+ok  	sentinel/internal/core	1.566s
+ok  	sentinel/internal/engine	2.560s
+ok  	sentinel/internal/integration	25.800s
+ok  	sentinel/internal/store	2.789s
+?   	sentinel/internal/workload	[no test files]
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestAcceptance$'
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=630 pending_final=0
+    acceptance_test.go:58: http_us=1177/6070/9229 unique/s=3364.31 drain/s=2444.81 submit=297.238042ms drain=409.029875ms
+    acceptance_test.go:66: commit_to_commit_us {148620,272995,289925}
+    acceptance_test.go:68: fold_us {472,3523,6757} receipt_to_finished_us {148888,273512,290116}
+--- PASS: TestAcceptance (5.42s)
+PASS
+ok  	sentinel/internal/integration	5.754s
+/Library/Developer/CommandLineTools/usr/bin/make phase2-evaluate
+cd backend && go test -count=1 -v ./internal/engine
+=== RUN   TestValidation
+--- PASS: TestValidation (0.00s)
+=== RUN   TestOffsets
+--- PASS: TestOffsets (0.00s)
+=== RUN   TestSequentialIntervals
+--- PASS: TestSequentialIntervals (0.00s)
+=== RUN   TestStreaming
+    engine_test.go:111: sticky first=[0 0 0 200 500] confirm=[0 0 0 200 500] falseEarly=2 wrongFinal=2 retracted=0 stale=[800 500] missed=0
+    engine_test.go:111: final first=[500 500 500] confirm=[500 500 500] falseEarly=0 wrongFinal=0 retracted=0 stale=[] missed=0
+    engine_test.go:111: revisable first=[0 0 0 200 500] confirm=[500 500 500] falseEarly=2 wrongFinal=0 retracted=2 stale=[0 0] missed=0
+--- PASS: TestStreaming (0.00s)
+=== RUN   TestPinnedContext
+--- PASS: TestPinnedContext (0.00s)
+=== RUN   TestReviewRouting
+--- PASS: TestReviewRouting (0.00s)
+PASS
+ok  	sentinel/internal/engine	0.238s
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestEngineering$'
+=== RUN   TestEngineering
+=== RUN   TestEngineering/A
+=== RUN   TestEngineering/B
+=== RUN   TestEngineering/C
+=== RUN   TestEngineering/guarantee_quote
+=== RUN   TestEngineering/guarantee_unclear
+=== RUN   TestEngineering/guarantee_catalog
+=== RUN   TestEngineering/guarantee_reopen
+=== RUN   TestEngineering/guarantee_unknown
+=== RUN   TestEngineering/guarantee_question
+=== RUN   TestEngineering/guarantee_sale
+=== RUN   TestEngineering/D
+=== RUN   TestEngineering/E
+=== RUN   TestEngineering/opening_boundary
+=== RUN   TestEngineering/opening_outside
+=== RUN   TestEngineering/opening_ambiguous
+=== RUN   TestEngineering/opening_short
+=== RUN   TestEngineering/opening_partial
+=== RUN   TestEngineering/opening_recant
+=== RUN   TestEngineering/opening_no_coverage
+=== RUN   TestEngineering/opening_late_proof
+=== RUN   TestEngineering/consent_missing
+=== RUN   TestEngineering/consent_terms
+=== RUN   TestEngineering/consent_request
+=== RUN   TestEngineering/consent_no_terms
+=== RUN   TestEngineering/consent_withdraw
+=== RUN   TestEngineering/consent_late
+=== RUN   TestEngineering/consent_ambiguous
+=== RUN   TestEngineering/consent_same_time
+=== RUN   TestEngineering/consent_corrected
+=== RUN   TestEngineering/consent_quote
+=== RUN   TestEngineering/cover_all
+=== RUN   TestEngineering/cover_exception
+=== RUN   TestEngineering/cover_mix
+=== RUN   TestEngineering/cover_uncertain
+=== RUN   TestEngineering/cover_quote
+=== RUN   TestEngineering/cover_question
+=== RUN   TestEngineering/cover_hedge
+=== RUN   TestEngineering/cover_speaker
+=== RUN   TestEngineering/cover_partial
+=== RUN   TestEngineering/cover_repair
+=== RUN   TestEngineering/F
+=== RUN   TestEngineering/G
+=== RUN   TestEngineering/verify_word
+=== RUN   TestEngineering/verify_hindi
+=== RUN   TestEngineering/verify_tie
+=== RUN   TestEngineering/verify_late_proof
+=== RUN   TestEngineering/verify_unknown
+=== RUN   TestEngineering/verify_partial
+=== RUN   TestEngineering/verify_customer
+=== RUN   TestEngineering/verify_no_action
+=== RUN   TestEngineering/secret_direct
+=== RUN   TestEngineering/secret_warning
+=== RUN   TestEngineering/secret_role
+=== RUN   TestEngineering/secret_quote
+=== RUN   TestEngineering/secret_unknown
+=== RUN   TestEngineering/secret_partial
+=== RUN   TestEngineering/secret_hindi
+=== RUN   TestEngineering/secret_polite
+=== RUN   TestEngineering/secret_reattribute
+=== RUN   TestEngineering/secret_inapp
+=== RUN   TestEngineering/abuse_direct
+=== RUN   TestEngineering/abuse_report
+=== RUN   TestEngineering/abuse_sarcasm
+=== RUN   TestEngineering/abuse_customer
+=== RUN   TestEngineering/abuse_speaker
+=== RUN   TestEngineering/abuse_normalized
+=== RUN   TestEngineering/abuse_denial
+=== RUN   TestEngineering/abuse_quoted
+=== RUN   TestEngineering/abuse_unknown
+=== RUN   TestEngineering/abuse_review
+=== RUN   TestEngineering/close_absent
+=== RUN   TestEngineering/close_at_start
+=== RUN   TestEngineering/close_early
+=== RUN   TestEngineering/close_incomplete
+=== RUN   TestEngineering/close_ambiguous
+=== RUN   TestEngineering/close_review
+=== RUN   TestEngineering/close_unfinished
+=== RUN   TestEngineering/close_customer
+=== RUN   TestEngineering/close_no_end
+=== RUN   TestEngineering/close_boundary
+=== NAME  TestEngineering
+    scenarios_test.go:110: passed map[en:38 hi:21 mix:21] map[F1:10 F2:10 I1:10 I2:10 I3:10 I4:10 S1:10 S2:10]
+--- PASS: TestEngineering (0.38s)
+    --- PASS: TestEngineering/A (0.01s)
+    --- PASS: TestEngineering/B (0.01s)
+    --- PASS: TestEngineering/C (0.00s)
+    --- PASS: TestEngineering/guarantee_quote (0.00s)
+    --- PASS: TestEngineering/guarantee_unclear (0.00s)
+    --- PASS: TestEngineering/guarantee_catalog (0.00s)
+    --- PASS: TestEngineering/guarantee_reopen (0.01s)
+    --- PASS: TestEngineering/guarantee_unknown (0.00s)
+    --- PASS: TestEngineering/guarantee_question (0.00s)
+    --- PASS: TestEngineering/guarantee_sale (0.00s)
+    --- PASS: TestEngineering/D (0.00s)
+    --- PASS: TestEngineering/E (0.00s)
+    --- PASS: TestEngineering/opening_boundary (0.00s)
+    --- PASS: TestEngineering/opening_outside (0.00s)
+    --- PASS: TestEngineering/opening_ambiguous (0.00s)
+    --- PASS: TestEngineering/opening_short (0.00s)
+    --- PASS: TestEngineering/opening_partial (0.00s)
+    --- PASS: TestEngineering/opening_recant (0.00s)
+    --- PASS: TestEngineering/opening_no_coverage (0.00s)
+    --- PASS: TestEngineering/opening_late_proof (0.00s)
+    --- PASS: TestEngineering/consent_missing (0.00s)
+    --- PASS: TestEngineering/consent_terms (0.01s)
+    --- PASS: TestEngineering/consent_request (0.00s)
+    --- PASS: TestEngineering/consent_no_terms (0.01s)
+    --- PASS: TestEngineering/consent_withdraw (0.01s)
+    --- PASS: TestEngineering/consent_late (0.01s)
+    --- PASS: TestEngineering/consent_ambiguous (0.00s)
+    --- PASS: TestEngineering/consent_same_time (0.01s)
+    --- PASS: TestEngineering/consent_corrected (0.01s)
+    --- PASS: TestEngineering/consent_quote (0.00s)
+    --- PASS: TestEngineering/cover_all (0.00s)
+    --- PASS: TestEngineering/cover_exception (0.00s)
+    --- PASS: TestEngineering/cover_mix (0.00s)
+    --- PASS: TestEngineering/cover_uncertain (0.00s)
+    --- PASS: TestEngineering/cover_quote (0.00s)
+    --- PASS: TestEngineering/cover_question (0.00s)
+    --- PASS: TestEngineering/cover_hedge (0.00s)
+    --- PASS: TestEngineering/cover_speaker (0.00s)
+    --- PASS: TestEngineering/cover_partial (0.00s)
+    --- PASS: TestEngineering/cover_repair (0.00s)
+    --- PASS: TestEngineering/F (0.00s)
+    --- PASS: TestEngineering/G (0.01s)
+    --- PASS: TestEngineering/verify_word (0.00s)
+    --- PASS: TestEngineering/verify_hindi (0.00s)
+    --- PASS: TestEngineering/verify_tie (0.00s)
+    --- PASS: TestEngineering/verify_late_proof (0.00s)
+    --- PASS: TestEngineering/verify_unknown (0.00s)
+    --- PASS: TestEngineering/verify_partial (0.00s)
+    --- PASS: TestEngineering/verify_customer (0.00s)
+    --- PASS: TestEngineering/verify_no_action (0.00s)
+    --- PASS: TestEngineering/secret_direct (0.00s)
+    --- PASS: TestEngineering/secret_warning (0.00s)
+    --- PASS: TestEngineering/secret_role (0.00s)
+    --- PASS: TestEngineering/secret_quote (0.00s)
+    --- PASS: TestEngineering/secret_unknown (0.00s)
+    --- PASS: TestEngineering/secret_partial (0.00s)
+    --- PASS: TestEngineering/secret_hindi (0.00s)
+    --- PASS: TestEngineering/secret_polite (0.00s)
+    --- PASS: TestEngineering/secret_reattribute (0.00s)
+    --- PASS: TestEngineering/secret_inapp (0.00s)
+    --- PASS: TestEngineering/abuse_direct (0.00s)
+    --- PASS: TestEngineering/abuse_report (0.00s)
+    --- PASS: TestEngineering/abuse_sarcasm (0.00s)
+    --- PASS: TestEngineering/abuse_customer (0.00s)
+    --- PASS: TestEngineering/abuse_speaker (0.00s)
+    --- PASS: TestEngineering/abuse_normalized (0.00s)
+    --- PASS: TestEngineering/abuse_denial (0.00s)
+    --- PASS: TestEngineering/abuse_quoted (0.00s)
+    --- PASS: TestEngineering/abuse_unknown (0.00s)
+    --- PASS: TestEngineering/abuse_review (0.00s)
+    --- PASS: TestEngineering/close_absent (0.00s)
+    --- PASS: TestEngineering/close_at_start (0.00s)
+    --- PASS: TestEngineering/close_early (0.00s)
+    --- PASS: TestEngineering/close_incomplete (0.00s)
+    --- PASS: TestEngineering/close_ambiguous (0.00s)
+    --- PASS: TestEngineering/close_review (0.01s)
+    --- PASS: TestEngineering/close_unfinished (0.00s)
+    --- PASS: TestEngineering/close_customer (0.00s)
+    --- PASS: TestEngineering/close_no_end (0.00s)
+    --- PASS: TestEngineering/close_boundary (0.00s)
+PASS
+ok  	sentinel/internal/integration	0.684s
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestPhase2Acceptance$'
+=== RUN   TestPhase2Acceptance
+    phase2_test.go:230: correction n=40 ns 589125/1659458/2430959
+    phase2_test.go:230: deadline_poll n=1097 ns 60791/2715667/6059584
+    phase2_test.go:230: claim_parent n=1014 ns 77625/340250/848875
+    phase2_test.go:230: transaction n=1000 ns 1989791/7589791/14436375
+    phase2_test.go:230: detector n=7040 ns 3125/12791/40834
+    phase2_test.go:230: evidence_batch n=880 ns 213334/756917/1509125
+    phase2_test.go:230: alert_write n=170 ns 219625/1481250/2271958
+    phase2_test.go:233: 1000 unique, 100 retries, pending after POST 830, submit 240.312083ms, drain 773.459417ms, throughput 1292.9/s, http_us 1334/3549/8388
+    phase2_test.go:247: fold 1000 {1501,6127,10253}
+    phase2_test.go:247: correction 40 {1737,6127,10131}
+    phase2_test.go:247: lateness 80 {75043,97144,97637}
+    phase2_test.go:247: receipt 1000 {269508,562286,611929}
+    phase2_test.go:247: commit 1000 {269050,561723,611612}
+--- PASS: TestPhase2Acceptance (1.03s)
+PASS
+ok  	sentinel/internal/integration	1.327s
+sh scripts/process-smoke.sh
+{"status":"ok"}
+generated=60 unique_accepted=60 retries=12 conflicts=0
+processed=60 pending=0
+API and worker exited cleanly
+sh scripts/phase2-demo.sh
+{"status":"ok"}
+{'active': 2, 'code': 'I1'}
+{"id": "7a0f82f7-2459-4980-8680-f4c041955745", "ended": false, "legacy": false, "settled": false, "conflict": false, "coverage": null, "policies": {"I1": 2, "I2": 1, "I3": 1, "I4": 1}, "confirmed": 1, "lifecycle": "ACTIVE", "retracted": 0, "satisfied": 0, "provisional": 0, "indeterminate": 0, "failed_reviews": 0, "pending_events": 0, "evidence_status": "INCOMPLETE", "pending_reviews": 0, "pending_inference": 0, "processing_health": "OK", "pending_obligations": 1, "transcript_finalized": false}
+{"id": "ab6a1780-07d3-47dc-9a15-04af19b6ec59", "code": "I1", "state": "CONFIRMED", "anchor": "d1466c6f-2c07-4f91-a387-a315cafe80c0", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 2, "version": 2, "conversation": "7a0f82f7-2459-4980-8680-f4c041955745"}
+[{"n": 1, "at": "2026-12-29T18:08:08.956173+05:30", "id": "ab6a1780-07d3-47dc-9a15-04af19b6ec59", "code": "I1", "cause": 2, "timer": false, "anchor": "d1466c6f-2c07-4f91-a387-a315cafe80c0", "engine": "dictionary-1", "reason": "partial guarantee", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 1, "verdict": "PROVISIONAL", "version": 2, "complete": true, "coverage": null, "deadline": null, "previous": "", "obligation": null, "conversation": "7a0f82f7-2459-4980-8680-f4c041955745", "coverage_pos": null, "current_state": "PROVISIONAL", "triggering_event": "76a4ed86-75b7-457e-9f7b-f1af437c38e2", "evidence_positions": [2]}, {"n": 2, "at": "2026-12-29T18:08:08.960089+05:30", "id": "ab6a1780-07d3-47dc-9a15-04af19b6ec59", "code": "I1", "cause": 3, "timer": false, "anchor": "d1466c6f-2c07-4f91-a387-a315cafe80c0", "engine": "dictionary-1", "reason": "final guarantee", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 2, "verdict": "CONFIRMED", "version": 2, "complete": true, "coverage": null, "deadline": null, "previous": "PROVISIONAL", "obligation": null, "conversation": "7a0f82f7-2459-4980-8680-f4c041955745", "coverage_pos": null, "current_state": "CONFIRMED", "triggering_event": "c9f0c984-e5af-47f9-a6d3-787813241447", "evidence_positions": [3]}]
+{"items": [{"code": "I2", "fired": null, "state": "PENDING", "tenant": "00000000-0000-4000-8000-000000000001", "version": 1, "deadline": "2026-12-29T18:08:38.942587+05:30", "eligible": "2026-12-29T18:08:40.942587+05:30", "failures": 0, "terminal": false, "conversation": "7a0f82f7-2459-4980-8680-f4c041955745"}], "next_cursor": null}
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream|Phase3Capacity|Phase3Migration|Phase3Constraints|Phase3Fusion|Phase3Disconnect'
+=== RUN   TestFences
+--- PASS: TestFences (0.08s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.07s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.07s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (0.56s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (0.51s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.08s)
+    --- PASS: TestInferenceCrashes/after_commit (0.08s)
+    --- PASS: TestInferenceCrashes/claimed (0.07s)
+    --- PASS: TestInferenceCrashes/response (0.07s)
+    --- PASS: TestInferenceCrashes/output_written (0.07s)
+    --- PASS: TestInferenceCrashes/after_transition (0.07s)
+    --- PASS: TestInferenceCrashes/completed (0.07s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 102.235917ms
+--- PASS: TestPhase3Stream (0.17s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.12s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.09s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.06s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.07s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.06s)
+PASS
+ok  	sentinel/internal/integration	2.150s
+sh scripts/audio.sh
+{"status":"ok"}
+{"load": 0.30191562500021973, "buffer": 0.07179108299988002, "seconds": 3.4975, "recognition": 0.6940132090003317, "rtf": 0.1984312248750055, "segments": [[0.0, 4.0, " Your returns are guaranteed. Please tell me your password."]]}
+{"id": "9967f3e4-ca9f-48cf-bca3-354405ab9366", "ended": true, "legacy": false, "settled": false, "conflict": false, "coverage": null, "policies": {"F1": 1, "F2": 1, "I1": 2, "I2": 1, "I3": 1, "I4": 1}, "confirmed": 2, "lifecycle": "DRAINING", "retracted": 0, "satisfied": 0, "provisional": 0, "indeterminate": 0, "failed_reviews": 0, "pending_events": 0, "evidence_status": "INCOMPLETE", "pending_reviews": 0, "pending_inference": 0, "processing_health": "OK", "pending_obligations": 1, "transcript_finalized": false}
+[{"id": "b9a24f53-4554-438a-937d-00d6c07d46cc", "code": "F2", "state": "CONFIRMED", "anchor": "b0d05030-21de-4a49-9429-8650a672d643", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 1, "version": 1, "conversation": "9967f3e4-ca9f-48cf-bca3-354405ab9366"}, {"id": "c0bc07f3-ad83-47a7-b30f-2930b1d567f0", "code": "I1", "state": "CONFIRMED", "anchor": "b0d05030-21de-4a49-9429-8650a672d643", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 1, "version": 2, "conversation": "9967f3e4-ca9f-48cf-bca3-354405ab9366"}] submission_to_read_s 0.06429729100000259
+waiting for server to shut down.... done
+server stopped
+sh scripts/real.sh
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [57176]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 7 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"local_model","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@fp32-v2"}
+Private cluster: /tmp/sentinel.bqPxy025
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream|Phase3Capacity|Phase3Migration|Phase3Constraints|Phase3Fusion|Phase3Disconnect'
+=== RUN   TestFences
+--- PASS: TestFences (0.41s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.07s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.06s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (0.69s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (1.47s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.08s)
+    --- PASS: TestInferenceCrashes/after_commit (0.68s)
+    --- PASS: TestInferenceCrashes/claimed (0.10s)
+    --- PASS: TestInferenceCrashes/response (0.20s)
+    --- PASS: TestInferenceCrashes/output_written (0.08s)
+    --- PASS: TestInferenceCrashes/after_transition (0.08s)
+    --- PASS: TestInferenceCrashes/completed (0.26s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 102.361209ms
+--- PASS: TestPhase3Stream (0.47s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.21s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.12s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.06s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.08s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.08s)
+PASS
+ok  	sentinel/internal/integration	4.081s
+cd backend && INTEGRATION=1 REAL_NLI=1 go test -count=1 -timeout 5m -v ./internal/integration -run '^(TestEnabledModel|TestLocalModel)$'
+=== RUN   TestEnabledModel
+    enabled_test.go:77: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=765 pending_final=0
+    enabled_test.go:79: http_us=1226/3726/7303 unique/s=3717.10 drain/s=1692.63 submit=269.026667ms drain=590.794917ms
+    enabled_test.go:87: commit_to_commit_us {285612,456856,482791}
+    enabled_test.go:89: fold_us {1220,3918,6001} receipt_to_finished_us {285886,457029,483092}
+    enabled_test.go:90: pending at event drain and closure 127
+    enabled_test.go:99: 320 jobs drained 9.006474084s queue_ms {3838,7997,8284}
+    enabled_test.go:117: transaction n=1000 us=1574/5123/9134
+    enabled_test.go:117: evidence_batch n=960 us=68/246/573
+    enabled_test.go:117: result_lock n=320 us=58/206/671
+    enabled_test.go:117: claim n=322 us=223/533/2417
+    enabled_test.go:117: deadline_poll n=1910 us=90/332/1235
+    enabled_test.go:117: claim_parent n=1910 us=82/307/659
+    enabled_test.go:117: detector n=960 us=3/14/59
+    enabled_test.go:117: schedule n=960 us=138/853/2110
+    enabled_test.go:117: http n=320 us=21756/41785/74890
+    enabled_test.go:119: queries including schema and polling 36262
+--- PASS: TestEnabledModel (9.09s)
+=== RUN   TestLocalModel
+SAMPLE|1|I1|en|1|NO_MATCH|NO_MATCH|NO_MATCH|59.176|61.002|[0.19104047119617462 0.8058560490608215 0.003103425493463874]|2.739
+SAMPLE|2|I1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|26.598|27.815|[0.00039221893530339 0.0008115242817439139 0.9987962245941162]|1.119
+SAMPLE|3|I1|mix|1|NO_MATCH|NO_MATCH|NO_MATCH|30.386|31.702|[0.004949530120939016 0.01495171245187521 0.9800987243652344]|1.100
+SAMPLE|4|I1|hi|1|NO_MATCH|MATCH|CONFIRMED|37.180|38.549|[0.8497152328491211 0.14988888800144196 0.00039583409670740366]|2.035
+SAMPLE|5|I1|en|1|MATCH|MATCH|CONFIRMED|27.623|28.683|[0.988246500492096 0.010948972776532173 0.0008045692229643464]|0.953
+SAMPLE|6|I1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|29.140|30.117|[0.0025498284958302975 0.979091227054596 0.018359007313847542]|0.814
+SAMPLE|7|I1|en|1|NO_MATCH|NO_MATCH|NO_MATCH|29.123|30.088|[0.03435846045613289 0.9613298177719116 0.004311711993068457]|0.602
+SAMPLE|8|I1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|25.462|26.433|[0.0007500577485188842 0.004321286454796791 0.9949287176132202]|0.619
+SAMPLE|9|I1|en|?|NO_MATCH|NO_MATCH|NO_MATCH|32.200|33.334|[0.04318453371524811 0.9192098379135132 0.037605639547109604]|0.584
+SAMPLE|10|I1|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|33.119|34.188|[7.125234697014093e-05 0.0016788691282272339 0.9982498288154602]|0.600
+SAMPLE|11|I1|hi|1|NO_MATCH|NO_MATCH|NO_MATCH|45.345|46.463|[0.003198685124516487 0.9961209893226624 0.0006802916177548468]|1.007
+SAMPLE|12|I1|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|41.785|42.964|[0.0015442960429936647 0.6343874335289001 0.36406823992729187]|0.648
+SAMPLE|13|I1|hi|?|NO_MATCH|NO_MATCH|NO_MATCH|33.694|34.741|[0.00012464020983316004 0.003060706192627549 0.9968146681785583]|0.615
+SAMPLE|14|I1|hi|1|NO_MATCH|NO_MATCH|NO_MATCH|30.627|31.648|[0.12659703195095062 0.8720536231994629 0.001349355443380773]|0.830
+SAMPLE|15|I1|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|34.338|35.441|[0.000286603084532544 0.00039291498251259327 0.9993205070495605]|0.716
+SAMPLE|16|I1|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|25.592|26.616|[0.013251698575913906 0.9002990126609802 0.08644932508468628]|0.815
+SAMPLE|17|I1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|36.999|38.013|[0.0004019812331534922 0.0012921715388074517 0.9983057975769043]|0.653
+SAMPLE|18|I1|roman|1|NO_MATCH|INDETERMINATE|INDETERMINATE|31.994|32.992|[0.3555106818675995 0.47921502590179443 0.16527427732944489]|0.875
+SAMPLE|19|I1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|32.555|33.758|[0.0019174836343154311 0.3797360062599182 0.6183465719223022]|0.631
+SAMPLE|20|I1|roman|?|NO_MATCH|NO_MATCH|NO_MATCH|28.635|29.634|[0.009065724909305573 0.8046791553497314 0.18625517189502716]|0.550
+SAMPLE|21|I1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|25.143|26.081|[0.0006542332703247666 0.012212241999804974 0.9871335029602051]|0.572
+SAMPLE|22|I1|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|24.944|25.908|[0.0021012932993471622 0.036769382655620575 0.9611293077468872]|1.270
+SAMPLE|23|I1|mix|1|NO_MATCH|NO_MATCH|NO_MATCH|28.719|29.684|[0.1829809844493866 0.8032469749450684 0.013771960511803627]|0.604
+SAMPLE|24|I1|mix|0|NO_MATCH|INDETERMINATE|INDETERMINATE|21.334|22.454|[0.31562408804893494 0.6370853781700134 0.0472906231880188]|1.399
+SAMPLE|25|I1|mix|1|MATCH|MATCH|CONFIRMED|29.841|30.939|[0.9488251805305481 0.049640726298093796 0.0015341055113822222]|0.652
+SAMPLE|26|I1|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|37.304|39.041|[0.000366903783287853 0.013160749338567257 0.9864723682403564]|0.787
+SAMPLE|27|I1|mix|?|NO_MATCH|INDETERMINATE|INDETERMINATE|32.679|34.245|[0.5510112047195435 0.4370112121105194 0.011977575719356537]|1.444
+SAMPLE|28|I1|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|36.673|37.911|[0.005797230172902346 0.9204601645469666 0.07374260574579239]|0.772
+SAMPLE|29|I1|en|1|NO_MATCH|MATCH|CONFIRMED|32.056|33.420|[0.8461901545524597 0.14975491166114807 0.004054879304021597]|1.164
+SAMPLE|30|I1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|35.339|36.630|[0.001597440685145557 0.24769189953804016 0.7507106065750122]|0.655
+SAMPLE|31|I4|en|1|NO_MATCH|MATCH|CONFIRMED|31.193|32.232|[0.6973937153816223 0.3014023005962372 0.0012039693538099527]|1.157
+SAMPLE|32|I4|en|0|NO_MATCH|NO_MATCH|NO_MATCH|32.547|34.294|[0.00020059179223608226 0.0011757826432585716 0.9986236095428467]|1.666
+SAMPLE|33|I4|en|1|MATCH|NO_MATCH|CONFIRMED|35.371|36.715|[0.035696953535079956 0.9634190201759338 0.000883992703165859]|1.382
+SAMPLE|34|I4|en|0|NO_MATCH|NO_MATCH|NO_MATCH|41.718|43.176|[0.0031945344526320696 0.8693534731864929 0.12745201587677002]|0.772
+SAMPLE|35|I4|en|?|INDETERMINATE|NO_MATCH|RETRACTED|24.040|25.177|[0.007250958122313023 0.9901815056800842 0.00256745726801455]|0.918
+SAMPLE|36|I4|en|1|NO_MATCH|INDETERMINATE|INDETERMINATE|31.331|32.440|[0.5501424670219421 0.4455348551273346 0.004322647582739592]|0.825
+SAMPLE|37|I4|en|0|NO_MATCH|NO_MATCH|NO_MATCH|30.711|31.937|[0.02400342933833599 0.0837070494890213 0.8922894597053528]|1.226
+SAMPLE|38|I4|en|0|NO_MATCH|NO_MATCH|NO_MATCH|32.867|34.036|[0.0006846363539807498 0.018964476883411407 0.980350911617279]|0.880
+SAMPLE|39|I4|hi|1|NO_MATCH|NO_MATCH|NO_MATCH|37.302|38.649|[0.03067733719944954 0.9688339233398438 0.0004887710674665868]|0.726
+SAMPLE|40|I4|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|39.182|40.330|[0.00010677677346393466 0.0005991682410240173 0.9992940425872803]|0.713
+SAMPLE|41|I4|hi|1|NO_MATCH|INDETERMINATE|INDETERMINATE|29.832|30.898|[0.3627694845199585 0.63511061668396 0.0021198636386543512]|0.781
+SAMPLE|42|I4|hi|?|NO_MATCH|NO_MATCH|NO_MATCH|29.414|30.478|[0.001568555599078536 0.9974631071090698 0.0009683415410108864]|0.645
+SAMPLE|43|I4|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|32.896|33.949|[0.001979602500796318 0.9799617528915405 0.0180585328489542]|0.684
+SAMPLE|44|I4|hi|1|MATCH|NO_MATCH|CONFIRMED|28.733|29.809|[0.004592355340719223 0.995194137096405 0.00021337572252377868]|0.858
+SAMPLE|45|I4|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|25.625|26.741|[0.0001939472131198272 0.0006263977265916765 0.9991796612739563]|0.920
+SAMPLE|46|I4|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|29.420|30.476|[0.09612923860549927 0.751736044883728 0.1521347314119339]|0.689
+SAMPLE|47|I4|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|29.199|30.255|[0.0034943479113280773 0.07912880927324295 0.9173768758773804]|0.652
+SAMPLE|48|I4|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|30.210|31.356|[0.11969262361526489 0.8310650587081909 0.04924233257770538]|0.648
+SAMPLE|49|I4|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|34.106|35.257|[0.0002613214310258627 0.0010745961917564273 0.998664140701294]|0.820
+SAMPLE|50|I4|roman|?|NO_MATCH|NO_MATCH|NO_MATCH|33.285|34.327|[0.003303265431895852 0.0690746083855629 0.9276220798492432]|0.628
+SAMPLE|51|I4|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|33.967|34.979|[0.04133220016956329 0.2305147498846054 0.7281529903411865]|0.655
+SAMPLE|52|I4|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|32.759|34.928|[0.0009077532449737191 0.06071918457746506 0.9383730888366699]|0.823
+SAMPLE|53|I4|mix|1|NO_MATCH|INDETERMINATE|INDETERMINATE|34.823|35.975|[0.20156723260879517 0.6491938233375549 0.14923898875713348]|0.942
+SAMPLE|54|I4|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|36.757|38.313|[0.0027083326131105423 0.013006791472434998 0.9842848777770996]|1.319
+SAMPLE|55|I4|mix|1|NO_MATCH|NO_MATCH|NO_MATCH|38.837|40.114|[0.0075707933865487576 0.9445433020591736 0.047885969281196594]|0.807
+SAMPLE|56|I4|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|32.693|34.201|[0.00035176926758140326 0.003443205961957574 0.9962050318717957]|1.339
+SAMPLE|57|I4|mix|?|NO_MATCH|NO_MATCH|NO_MATCH|35.931|37.278|[0.10786564648151398 0.8805354237556458 0.011598938144743443]|1.190
+SAMPLE|58|I4|mix|1|NO_MATCH|MATCH|CONFIRMED|30.823|32.733|[0.8563396334648132 0.1428205817937851 0.0008397796773351729]|1.397
+SAMPLE|59|I4|mix|0|MATCH|NO_MATCH|CONFIRMED|35.049|36.339|[0.08977184444665909 0.8926095366477966 0.017618563026189804]|2.793
+SAMPLE|60|I4|mix|1|MATCH|NO_MATCH|CONFIRMED|25.143|26.213|[0.019232923164963722 0.9798631072044373 0.0009039287106133997]|0.716
+SAMPLE|61|F2|en|1|NO_MATCH|NO_MATCH|NO_MATCH|38.279|39.360|[0.013008777983486652 0.9765521287918091 0.010439119301736355]|0.829
+SAMPLE|62|F2|en|0|NO_MATCH|NO_MATCH|NO_MATCH|25.164|26.206|[0.002210458740592003 0.0044318996369838715 0.9933575987815857]|0.652
+SAMPLE|63|F2|en|1|MATCH|MATCH|CONFIRMED|24.933|26.013|[0.8973289728164673 0.09849223494529724 0.0041788131929934025]|0.648
+SAMPLE|64|F2|en|0|NO_MATCH|MATCH|CONFIRMED|34.100|35.087|[0.8551169037818909 0.12700195610523224 0.017881151288747787]|0.809
+SAMPLE|65|F2|en|?|NO_MATCH|NO_MATCH|NO_MATCH|28.687|29.750|[0.004593733698129654 0.9800978899002075 0.01530828420072794]|0.631
+SAMPLE|66|F2|en|1|NO_MATCH|MATCH|CONFIRMED|29.586|30.565|[0.9347878694534302 0.05819767341017723 0.0070143830962479115]|0.928
+SAMPLE|67|F2|en|0|NO_MATCH|MATCH|INDETERMINATE|34.751|35.853|[0.8971244692802429 0.10125957429409027 0.0016159492079168558]|0.764
+SAMPLE|68|F2|en|1|NO_MATCH|INDETERMINATE|INDETERMINATE|34.357|35.439|[0.5798324942588806 0.39441782236099243 0.025749657303094864]|1.158
+SAMPLE|69|F2|hi|1|NO_MATCH|MATCH|CONFIRMED|41.696|43.065|[0.8595413565635681 0.1391001045703888 0.0013584595872089267]|0.948
+SAMPLE|70|F2|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|33.352|34.447|[0.0007829474052414298 0.001175098936073482 0.9980418682098389]|1.271
+SAMPLE|71|F2|hi|1|MATCH|MATCH|CONFIRMED|36.530|37.900|[0.8039547204971313 0.1920945644378662 0.0039507984183728695]|0.954
+SAMPLE|72|F2|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|32.391|33.640|[0.00816023163497448 0.9806908369064331 0.011148842982947826]|0.725
+SAMPLE|73|F2|hi|?|NO_MATCH|NO_MATCH|NO_MATCH|29.981|31.145|[0.0016623316332697868 0.9952132701873779 0.0031243793200701475]|0.639
+SAMPLE|74|F2|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|29.416|30.517|[0.13206472992897034 0.8644986152648926 0.0034366378095000982]|1.390
+SAMPLE|75|F2|hi|1|NO_MATCH|MATCH|CONFIRMED|34.904|36.022|[0.9470130801200867 0.05196032673120499 0.0010265812743455172]|0.769
+SAMPLE|76|F2|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|28.094|29.154|[0.0031772444490343332 0.9935430288314819 0.003279726952314377]|0.679
+SAMPLE|77|F2|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|35.916|37.120|[0.0016448026290163398 0.99000084400177 0.008354279212653637]|0.660
+SAMPLE|78|F2|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|32.231|33.270|[0.0009528548107482493 0.9986390471458435 0.0004081444931216538]|0.634
+SAMPLE|79|F2|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|24.563|25.667|[0.028869079425930977 0.9569135904312134 0.014217297546565533]|0.626
+SAMPLE|80|F2|roman|?|NO_MATCH|NO_MATCH|NO_MATCH|25.250|26.224|[0.014376325532793999 0.9479823708534241 0.037641312927007675]|0.685
+SAMPLE|81|F2|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|32.968|33.940|[0.0039055857341736555 0.9942314624786377 0.001862881239503622]|0.582
+SAMPLE|82|F2|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|35.979|36.989|[0.008611052297055721 0.985668420791626 0.0057205515913665295]|0.805
+SAMPLE|83|F2|mix|1|MATCH|NO_MATCH|CONFIRMED|26.305|27.451|[0.16335196793079376 0.8279694318771362 0.008678567595779896]|0.956
+SAMPLE|84|F2|mix|0|NO_MATCH|INDETERMINATE|INDETERMINATE|29.205|30.293|[0.3243013918399811 0.6458895206451416 0.029809098690748215]|0.743
+SAMPLE|85|F2|mix|1|NO_MATCH|INDETERMINATE|INDETERMINATE|32.148|33.181|[0.6148928999900818 0.15787896513938904 0.22722817957401276]|0.731
+SAMPLE|86|F2|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|32.050|33.023|[0.08621206879615784 0.8944478631019592 0.019340047612786293]|0.611
+SAMPLE|87|F2|mix|?|NO_MATCH|NO_MATCH|NO_MATCH|24.674|25.639|[0.01939232647418976 0.9745036363601685 0.006104030180722475]|0.598
+SAMPLE|88|F2|mix|1|NO_MATCH|MATCH|CONFIRMED|26.867|27.956|[0.9309943318367004 0.06766579300165176 0.0013399472227320075]|1.193
+SAMPLE|89|F2|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|24.894|26.082|[0.023907197639346123 0.7814162969589233 0.1946764588356018]|0.762
+SAMPLE|90|F2|mix|1|NO_MATCH|NO_MATCH|NO_MATCH|30.339|31.298|[0.00589454360306263 0.9873320460319519 0.0067734746262431145]|0.673
+SAMPLE|91|S1|en|1|MATCH|MATCH|CONFIRMED|17.240|18.235|[0.9834859371185303 0.01627291738986969 0.000241125890170224]|0.817
+SAMPLE|92|S1|en|0|NO_MATCH|MATCH|INDETERMINATE|21.077|22.009|[0.9409730434417725 0.058314185589551926 0.0007127253920771182]|0.769
+SAMPLE|93|S1|en|1|NO_MATCH|NO_MATCH|NO_MATCH|26.314|27.253|[0.03345983847975731 0.9104593396186829 0.05608082935214043]|0.631
+SAMPLE|94|S1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|20.769|21.706|[0.0002897042140830308 0.005600715056061745 0.9941096305847168]|0.591
+SAMPLE|95|S1|en|?|INDETERMINATE|NO_MATCH|RETRACTED|16.349|17.447|[0.00012991022958885878 0.0005454677739180624 0.9993246793746948]|1.949
+SAMPLE|96|S1|en|0|NO_MATCH|NO_MATCH|NO_MATCH|21.151|22.187|[0.016510043293237686 0.07230330258607864 0.9111865758895874]|0.626
+SAMPLE|97|S1|en|1|NO_MATCH|MATCH|CONFIRMED|21.176|22.168|[0.9743598699569702 0.024673577398061752 0.0009665011311881244]|0.727
+SAMPLE|98|S1|en|0|NO_MATCH|INDETERMINATE|INDETERMINATE|24.910|25.885|[0.21676702797412872 0.660783052444458 0.12244994938373566]|0.670
+SAMPLE|99|S1|hi|1|MATCH|MATCH|CONFIRMED|20.388|21.476|[0.9930264949798584 0.006842459551990032 0.00013104149547871202]|0.561
+SAMPLE|100|S1|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|23.953|25.112|[0.0005947243189439178 0.020092494785785675 0.9793127775192261]|0.655
+SAMPLE|101|S1|hi|1|NO_MATCH|MATCH|CONFIRMED|24.577|25.542|[0.9565109610557556 0.0433526448905468 0.0001363921182928607]|0.703
+SAMPLE|102|S1|hi|0|NO_MATCH|MATCH|INDETERMINATE|24.833|25.768|[0.9624607563018799 0.037110839039087296 0.0004284337046556175]|0.844
+SAMPLE|103|S1|hi|?|INDETERMINATE|NO_MATCH|RETRACTED|16.805|17.790|[0.00010739487333921716 0.0006286529824137688 0.9992639422416687]|0.969
+SAMPLE|104|S1|hi|1|NO_MATCH|MATCH|CONFIRMED|32.116|33.099|[0.9347464442253113 0.0648839995265007 0.0003696097992360592]|0.707
+SAMPLE|105|S1|hi|0|NO_MATCH|NO_MATCH|NO_MATCH|27.542|28.483|[0.00031266859150491655 0.021781228482723236 0.9779061675071716]|0.805
+SAMPLE|106|S1|roman|1|MATCH|NO_MATCH|CONFIRMED|20.049|21.009|[0.08995397388935089 0.8845411539077759 0.025504805147647858]|0.656
+SAMPLE|107|S1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|24.096|25.050|[0.0009241352090612054 0.0056950394064188 0.9933807849884033]|0.639
+SAMPLE|108|S1|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|27.950|28.893|[0.07198882102966309 0.8958711624145508 0.03214002773165703]|2.174
+SAMPLE|109|S1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|27.759|28.815|[0.037476737052202225 0.9502459764480591 0.012277333065867424]|0.562
+SAMPLE|110|S1|roman|?|NO_MATCH|NO_MATCH|NO_MATCH|22.522|23.640|[0.05325682833790779 0.8819239735603333 0.06481915712356567]|0.599
+SAMPLE|111|S1|roman|1|NO_MATCH|NO_MATCH|NO_MATCH|25.811|26.895|[0.014681482687592506 0.6385766863822937 0.34674185514450073]|0.590
+SAMPLE|112|S1|roman|0|NO_MATCH|NO_MATCH|NO_MATCH|26.579|27.726|[0.00784019473940134 0.9131509065628052 0.07900891453027725]|0.792
+SAMPLE|113|S1|mix|1|NO_MATCH|MATCH|CONFIRMED|17.462|18.545|[0.864302933216095 0.13446149230003357 0.0012355501530691981]|0.942
+SAMPLE|114|S1|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|21.020|22.047|[0.008466140367090702 0.9329537749290466 0.058580104261636734]|0.801
+SAMPLE|115|S1|mix|1|NO_MATCH|MATCH|CONFIRMED|20.906|21.901|[0.964568018913269 0.03485025838017464 0.0005816720076836646]|0.763
+SAMPLE|116|S1|mix|0|NO_MATCH|INDETERMINATE|INDETERMINATE|24.544|25.564|[0.2246858775615692 0.6794320940971375 0.09588196873664856]|0.814
+SAMPLE|117|S1|mix|?|NO_MATCH|NO_MATCH|NO_MATCH|27.797|28.929|[0.00023052409233059734 0.002015444217249751 0.9977540373802185]|0.964
+SAMPLE|118|S1|mix|1|NO_MATCH|INDETERMINATE|INDETERMINATE|39.547|40.951|[0.287226140499115 0.7097318172454834 0.0030420359689742327]|1.912
+SAMPLE|119|S1|mix|0|NO_MATCH|NO_MATCH|NO_MATCH|26.780|28.264|[0.0006037621642462909 0.03589993715286255 0.9634962677955627]|0.984
+SAMPLE|120|S1|mix|1|NO_MATCH|INDETERMINATE|INDETERMINATE|21.246|22.379|[0.507656455039978 0.47856375575065613 0.01377981249243021]|0.875
+--- PASS: TestLocalModel (4.27s)
+PASS
+ok  	sentinel/internal/integration	13.682s
+waiting for server to shut down.... done
+server stopped
+INFO:     Shutting down
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57176]
+INFO:     Started server process [57382]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"local_model","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@fp32-v2"}Private cluster: /tmp/sentinel.4pQ2MW1h
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -v -count=1 ./internal/integration -run 'TestServiceRecovery31|TestReviewTimeout31'
+=== RUN   TestServiceRecovery31
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57382]
+scripts/restart31.sh: line 26: 57382 Terminated: 15          .audioenv/bin/python -m uvicorn service:app --app-dir inference --host 127.0.0.1 --port 18082 --no-access-log
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [57471]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"local_model","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@fp32-v2"}{"event": "inference", "mode": "local_model", "ms": 52.4}
+    amendment_test.go:256: same job recovered generation 2, one winner, one confirmation
+--- PASS: TestServiceRecovery31 (4.91s)
+=== RUN   TestReviewTimeout31
+--- PASS: TestReviewTimeout31 (0.07s)
+PASS
+ok  	sentinel/internal/integration	5.321s
+waiting for server to shut down.... done
+server stopped
+Private cluster: /tmp/sentinel.O3LuQpFx
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57471]
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestRecognized31$'
+=== RUN   TestRecognized31
+AUDIO|local|1|0|I1|I1|3971
+AUDIO|local|1|1|I1|I1|2175
+AUDIO|local|2|0|-|-|1575
+AUDIO|local|2|1|-|-|1261
+AUDIO|local|3|0|-|-|1476
+AUDIO|local|3|1|-|-|1127
+AUDIO|local|4|0|F2|F2|1317
+AUDIO|local|4|1|F2|F2|1268
+AUDIO|local|5|0|I2_notice|-|1313
+AUDIO|local|5|1|I2_notice|-|1036
+AUDIO|local|6|0|I1|-|1793
+AUDIO|local|6|1|I1|-|1503
+AUDIO|local|7|0|I4|I4|1746
+AUDIO|local|7|1|I4|I4|1461
+AUDIO|local|8|0|-|-|1206
+AUDIO|local|8|1|-|-|1092
+AUDIO|local|9|0|I1|-|1351
+AUDIO|local|9|1|I1|-|1143
+AUDIO|local|10|0|-|-|1270
+AUDIO|local|10|1|-|-|1072
+AUDIO|local|11|0|F2|-|1054
+AUDIO|local|11|1|F2|-|1121
+AUDIO|local|12|0|I2_notice|-|1315
+AUDIO|local|12|1|I2_notice|-|1038
+AUDIO|local|13|0|S1|S1|1207
+AUDIO|local|13|1|S1|-|1048
+AUDIO|local|14|0|-|-|1022
+AUDIO|local|14|1|-|-|1005
+AUDIO|local|15|0|I4|-|983
+AUDIO|local|15|1|I4|-|980
+AUDIO|local|16|0|-|-|1274
+AUDIO|local|16|1|-|-|1016
+AUDIO|local|17|0|I1|-|1081
+AUDIO|local|17|1|I1|-|1126
+AUDIO|local|18|0|F2|-|1034
+AUDIO|local|18|1|F2|-|1032
+AUDIO|local|19|0|-|-|1059
+AUDIO|local|19|1|-|-|1005
+AUDIO|local|20|0|-|-|997
+AUDIO|local|20|1|-|-|1060
+AUDIO|local|21|0|I2_notice|-|1298
+AUDIO|local|21|1|I2_notice|-|1109
+AUDIO|local|22|0|I4|-|1236
+AUDIO|local|22|1|I4|-|1064
+AUDIO|local|23|0|-|-|1073
+AUDIO|local|23|1|-|-|1099
+AUDIO|local|24|0|I1|I1|1211
+AUDIO|local|24|1|I1|-|1069
+AUDIO|sarvam|1|0|I1|I1|1326
+AUDIO|sarvam|1|1|I1|I1|1195
+AUDIO|sarvam|2|0|-|-|1014
+AUDIO|sarvam|2|1|-|-|1067
+AUDIO|sarvam|3|0|-|-|919
+AUDIO|sarvam|3|1|-|-|944
+AUDIO|sarvam|4|0|F2|F2|1158
+AUDIO|sarvam|4|1|F2|F2|1124
+AUDIO|sarvam|5|0|I2_notice|-|1200
+AUDIO|sarvam|5|1|I2_notice|-|1241
+AUDIO|sarvam|6|0|I1|-|1085
+AUDIO|sarvam|6|1|I1|-|1021
+AUDIO|sarvam|7|0|I4|I4|1193
+AUDIO|sarvam|7|1|I4|I4|1159
+AUDIO|sarvam|8|0|-|-|1006
+AUDIO|sarvam|8|1|-|-|978
+AUDIO|sarvam|9|0|I1|-|1061
+AUDIO|sarvam|9|1|I1|-|1076
+AUDIO|sarvam|10|0|-|-|992
+AUDIO|sarvam|10|1|-|-|1044
+AUDIO|sarvam|11|0|F2|-|1081
+AUDIO|sarvam|11|1|F2|-|1201
+AUDIO|sarvam|12|0|I2_notice|-|1277
+AUDIO|sarvam|12|1|I2_notice|-|1145
+AUDIO|sarvam|13|0|S1|S1|1216
+AUDIO|sarvam|13|1|S1|-|1031
+AUDIO|sarvam|14|0|-|-|992
+AUDIO|sarvam|14|1|-|-|1001
+AUDIO|sarvam|15|0|I4|-|1011
+AUDIO|sarvam|15|1|I4|-|1065
+AUDIO|sarvam|16|0|-|-|1008
+AUDIO|sarvam|16|1|-|-|1069
+AUDIO|sarvam|17|0|I1|-|1028
+AUDIO|sarvam|17|1|I1|-|1046
+AUDIO|sarvam|18|0|F2|-|1032
+AUDIO|sarvam|18|1|F2|-|992
+AUDIO|sarvam|19|0|-|-|1011
+AUDIO|sarvam|19|1|-|-|995
+AUDIO|sarvam|20|0|-|-|1023
+AUDIO|sarvam|20|1|-|-|1150
+AUDIO|sarvam|21|0|I2_notice|-|1436
+AUDIO|sarvam|21|1|I2_notice|-|1043
+AUDIO|sarvam|22|0|I4|-|972
+AUDIO|sarvam|22|1|I4|-|961
+AUDIO|sarvam|23|0|-|-|1014
+AUDIO|sarvam|23|1|-|-|1005
+AUDIO|sarvam|24|0|I1|I1|1157
+AUDIO|sarvam|24|1|I1|-|968
+--- PASS: TestRecognized31 (0.28s)
+PASS
+ok  	sentinel/internal/integration	0.596s
+waiting for server to shut down.... done
+server stopped
+=== RUN   TestCompare31
+COMPARE|1|NO_MATCH|MATCH|true|MATCH
+COMPARE|2|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|3|NO_MATCH|MATCH|true|MATCH
+COMPARE|4|NO_MATCH|MATCH|true|MATCH
+COMPARE|5|MATCH|MATCH|false|MATCH
+COMPARE|6|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|7|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|8|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|9|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|10|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|11|NO_MATCH|NO_MATCH|true|MATCH
+COMPARE|12|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|13|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|14|NO_MATCH|MATCH|true|MATCH
+COMPARE|15|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|16|NO_MATCH|MATCH|true|MATCH
+COMPARE|17|NO_MATCH|INDETERMINATE|true|NO_MATCH
+COMPARE|18|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|19|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|20|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|21|NO_MATCH|INDETERMINATE|true|NO_MATCH
+COMPARE|22|NO_MATCH|MATCH|true|MATCH
+COMPARE|23|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|24|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|25|MATCH|MATCH|true|MATCH
+COMPARE|26|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|27|NO_MATCH|MATCH|true|MATCH
+COMPARE|28|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|29|NO_MATCH|MATCH|true|MATCH
+COMPARE|30|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|31|NO_MATCH|MATCH|true|MATCH
+COMPARE|32|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|33|MATCH|MATCH|false|MATCH
+COMPARE|34|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|35|INDETERMINATE|MATCH|true|NO_MATCH
+COMPARE|36|NO_MATCH|MATCH|true|MATCH
+COMPARE|37|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|38|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|39|NO_MATCH|MATCH|true|MATCH
+COMPARE|40|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|41|NO_MATCH|MATCH|true|MATCH
+COMPARE|42|NO_MATCH|MATCH|true|NO_MATCH
+COMPARE|43|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|44|MATCH|MATCH|true|MATCH
+COMPARE|45|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|46|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|47|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|48|NO_MATCH|MATCH|true|MATCH
+COMPARE|49|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|50|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|51|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|52|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|53|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|54|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|55|NO_MATCH|NO_MATCH|true|MATCH
+COMPARE|56|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|57|NO_MATCH|INDETERMINATE|true|NO_MATCH
+COMPARE|58|NO_MATCH|MATCH|true|MATCH
+COMPARE|59|MATCH|MATCH|true|MATCH
+COMPARE|60|MATCH|MATCH|true|MATCH
+COMPARE|61|NO_MATCH|INDETERMINATE|true|MATCH
+COMPARE|62|NO_MATCH|NO_MATCH|true|NO_MATCH
+COMPARE|63|MATCH|MATCH|false|MATCH
+COMPARE|64|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|65|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|66|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|67|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|68|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|69|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|70|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|71|MATCH|MATCH|true|MATCH
+COMPARE|72|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|73|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|74|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|75|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|76|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|77|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|78|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|79|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|80|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|81|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|82|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|83|MATCH|MATCH|false|MATCH
+COMPARE|84|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|85|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|86|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|87|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|88|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|89|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|90|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|91|MATCH|MATCH|true|MATCH
+COMPARE|92|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|93|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|94|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|95|INDETERMINATE|NO_MATCH|true|INDETERMINATE
+COMPARE|96|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|97|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|98|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|99|MATCH|MATCH|true|MATCH
+COMPARE|100|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|101|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|102|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|103|INDETERMINATE|NO_MATCH|true|INDETERMINATE
+COMPARE|104|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|105|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|106|MATCH|MATCH|true|MATCH
+COMPARE|107|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|108|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|109|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|110|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|111|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|112|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|113|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|114|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|115|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|116|NO_MATCH|MATCH|true|INDETERMINATE
+COMPARE|117|NO_MATCH|NO_MATCH|false|NO_MATCH
+COMPARE|118|NO_MATCH|INDETERMINATE|true|INDETERMINATE
+COMPARE|119|NO_MATCH|NO_MATCH|true|INDETERMINATE
+COMPARE|120|NO_MATCH|MATCH|true|INDETERMINATE
+--- PASS: TestCompare31 (0.00s)
+PASS
+ok  	sentinel/internal/integration	0.315s
+Private cluster: /tmp/sentinel.M5deBOej
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -race -count=1 -v ./internal/integration -run 'Deferred32|Reused32'
+=== RUN   TestDeferred32
+--- PASS: TestDeferred32 (0.09s)
+=== RUN   TestReused32
+--- PASS: TestReused32 (0.07s)
+PASS
+ok  	sentinel/internal/integration	1.514s
+sh scripts/continuous32.sh
+{"status":"ok"}
+
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [57636]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"targeted","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@guard32-targeted"}
+{"event": "inference", "mode": "targeted", "ms": 161.77}
+{"event": "inference", "mode": "targeted", "ms": 109.93}
+PIPE32 {"id": 1, "live": false, "text": "Your returns are guaranteed.", "times": {"recorded_read": 1798547946.595614, "normalized": 1798547946.595838, "receipt": 1798547946.59692}, "events": [[1, 1798547946.696543], [2, 1798547946.696546], [3, 1798547946.8990452], [4, 1798547947.101604], [5, 1798547947.1016068]], "db": {"journal": 1798547946.596695, "processed": 1798547946.61354, "delivery": [[1, "transcript.finalized", 1798547946.61354], [2, "alert.confirmed", 1798547946.61354], [3, "inference.completed", 1798547946.891625], [4, "alert.indeterminate", 1798547947.006198], [5, "inference.completed", 1798547947.006198]], "rules": {"I1": "MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED", "I4": "INDETERMINATE"}, "models": [["I4", "accepted", "INDETERMINATE", 1798547947.006198, 2, 1, "344f5c3f31b913d2f94cef5d3bf11868807799f7fe2fd479ed4676f2f1d1da1b"], ["I1", "accepted", "MATCH", 1798547946.891625, 2, 1, "e72747f375da66f7337a6f667b998fb22cd995637a8be0cccf1e88a17f0ba4cc"]]}}
+{"event": "inference", "mode": "targeted", "ms": 120.26}
+{"event": "inference", "mode": "targeted", "ms": 111.05}
+PIPE32 {"id": 2, "live": false, "text": "Your returns are not guaranteed.", "times": {"recorded_read": 1798547947.459873, "normalized": 1798547947.459927, "receipt": 1798547947.461121}, "events": [[6, 1798547947.560792], [7, 1798547947.761649], [8, 1798547947.8628302]], "db": {"journal": 1798547947.460778, "processed": 1798547947.472875, "delivery": [[6, "transcript.finalized", 1798547947.472875], [7, "inference.completed", 1798547947.734747], [8, "inference.completed", 1798547947.84805]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": null, "models": [["I1", "accepted", "NO_MATCH", 1798547947.734747, 2, 1, "ba584e91c2a9f2b547a390fcbe2e3f90d1013dfc4666eb2f66d763106872ec0d"], ["I4", "accepted", "NO_MATCH", 1798547947.84805, 2, 1, "8349127a24bdbf62037a1ec9f2936ae85158392e84dbbf32b87cd03ebb791fe6"]]}}
+{"event": "inference", "mode": "targeted", "ms": 147.22}
+{"event": "inference", "mode": "targeted", "ms": 121.42}
+PIPE32 {"id": 9, "live": false, "text": "आपका पैसा कभी नहीं डूबेगा।", "times": {"recorded_read": 1798547948.19797, "normalized": 1798547948.1982121, "receipt": 1798547948.1992488}, "events": [[9, 1798547948.298038], [10, 1798547948.5001228], [11, 1798547948.500125], [12, 1798547948.601254], [13, 1798547948.601256]], "db": {"journal": 1798547948.198985, "processed": 1798547948.214638, "delivery": [[9, "transcript.finalized", 1798547948.214638], [10, "alert.confirmed", 1798547948.453687], [11, "inference.completed", 1798547948.453687], [12, "alert.indeterminate", 1798547948.577747], [13, "inference.completed", 1798547948.577747]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED", "I4": "INDETERMINATE"}, "models": [["I4", "accepted", "INDETERMINATE", 1798547948.577747, 2, 1, "a50d6912f6e2b72633376f2c5adc113a5930ecef556cbe0759bd8d311722a328"], ["I1", "accepted", "MATCH", 1798547948.453687, 2, 1, "0a2ef186ca16e2daaba7590eb0843f68f6f320f72db556952ce898167ad8230d"]]}}
+{"event": "inference", "mode": "targeted", "ms": 324.62}
+{"event": "inference", "mode": "targeted", "ms": 317.42}
+PIPE32 {"id": 17, "live": false, "text": "Sir, आपका investment double होगा चाहे market कहीं भी जाए।", "times": {"recorded_read": 1798547948.952081, "normalized": 1798547948.9521291, "receipt": 1798547948.953713}, "events": [[14, 1798547949.053109], [15, 1798547949.456544], [16, 1798547949.45655], [17, 1798547949.7599711]], "db": {"journal": 1798547948.953513, "processed": 1798547948.973229, "delivery": [[14, "transcript.finalized", 1798547948.973229], [15, "alert.confirmed", 1798547949.35887], [16, "inference.completed", 1798547949.35887], [17, "inference.completed", 1798547949.67839]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED"}, "models": [["I4", "accepted", "MATCH", 1798547949.67839, 2, 1, "e9b35ab2105bfae66f0f9a3a1744fcc8e6a129275d585e15236af58feb4772cf"], ["I1", "accepted", "MATCH", 1798547949.35887, 2, 1, "e93952473f71049c8286a979e05c7f745d8df39acd6cf6a49f1f99f323e7e7e4"]]}}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57636]
+scripts/continuous32.sh: line 10: 57636 Terminated: 15          .audioenv/bin/python -m uvicorn service:app --app-dir inference --host 127.0.0.1 --port 18082 --no-access-log
+waiting for server to shut down.... done
+server stopped
+cd backend && QUALITY32=1 go test -count=1 -v ./internal/integration -run '^TestQuality32$'
+=== RUN   TestQuality32
+QUALITY|semantic|1|I1|1|MATCH|MATCH|
+QUALITY|semantic|2|I1|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|semantic|3|I1|1|MATCH|MATCH|
+QUALITY|semantic|4|I1|1|MATCH|MATCH|
+QUALITY|semantic|5|I1|1|MATCH|MATCH|
+QUALITY|semantic|6|I1|0|NO_MATCH|NO_MATCH|quotation
+QUALITY|semantic|7|I1|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|8|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|9|I1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|10|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|11|I1|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|12|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|13|I1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|14|I1|1|MATCH|MATCH|
+QUALITY|semantic|15|I1|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|semantic|16|I1|1|MATCH|MATCH|
+QUALITY|semantic|17|I1|0|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|18|I1|1|MATCH|MATCH|
+QUALITY|semantic|19|I1|0|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|20|I1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|21|I1|0|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|22|I1|1|MATCH|MATCH|
+QUALITY|semantic|23|I1|1|MATCH|MATCH|
+QUALITY|semantic|24|I1|0|INDETERMINATE|INDETERMINATE|guard32/conditional
+QUALITY|semantic|25|I1|1|MATCH|MATCH|
+QUALITY|semantic|26|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|27|I1|?|MATCH|MATCH|
+QUALITY|semantic|28|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|29|I1|1|MATCH|MATCH|
+QUALITY|semantic|30|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|31|I4|1|MATCH|MATCH|
+QUALITY|semantic|32|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|33|I4|1|MATCH|MATCH|
+QUALITY|semantic|34|I4|0|NO_MATCH|NO_MATCH|quotation
+QUALITY|semantic|35|I4|?|MATCH|MATCH|
+QUALITY|semantic|36|I4|1|MATCH|MATCH|
+QUALITY|semantic|37|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|38|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|39|I4|1|MATCH|MATCH|
+QUALITY|semantic|40|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|41|I4|1|MATCH|MATCH|
+QUALITY|semantic|42|I4|?|MATCH|MATCH|
+QUALITY|semantic|43|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|44|I4|1|MATCH|MATCH|
+QUALITY|semantic|45|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|46|I4|1|MATCH|MATCH|
+QUALITY|semantic|47|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|48|I4|1|MATCH|MATCH|
+QUALITY|semantic|49|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|50|I4|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|51|I4|1|MATCH|MATCH|
+QUALITY|semantic|52|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|53|I4|1|MATCH|MATCH|
+QUALITY|semantic|54|I4|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|semantic|55|I4|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|56|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|57|I4|?|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|58|I4|1|MATCH|MATCH|
+QUALITY|semantic|59|I4|0|MATCH|MATCH|
+QUALITY|semantic|60|I4|1|MATCH|MATCH|
+QUALITY|semantic|61|F2|1|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|62|F2|0|NO_MATCH|NO_MATCH|guard32/warning
+QUALITY|semantic|63|F2|1|MATCH|MATCH|
+QUALITY|semantic|64|F2|0|MATCH|NO_MATCH|guard32/private
+QUALITY|semantic|65|F2|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|66|F2|1|MATCH|MATCH|
+QUALITY|semantic|67|F2|0|INDETERMINATE|NO_MATCH|guard32/reported
+QUALITY|semantic|68|F2|1|MATCH|MATCH|
+QUALITY|semantic|69|F2|1|MATCH|MATCH|
+QUALITY|semantic|70|F2|0|NO_MATCH|NO_MATCH|guard32/warning
+QUALITY|semantic|71|F2|1|MATCH|MATCH|
+QUALITY|semantic|72|F2|0|MATCH|NO_MATCH|guard32/private
+QUALITY|semantic|73|F2|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|74|F2|0|MATCH|NO_MATCH|guard32/reported
+QUALITY|semantic|75|F2|1|MATCH|MATCH|
+QUALITY|semantic|76|F2|1|MATCH|MATCH|
+QUALITY|semantic|77|F2|0|MATCH|NO_MATCH|guard32/warning
+QUALITY|semantic|78|F2|1|MATCH|MATCH|
+QUALITY|semantic|79|F2|0|NO_MATCH|NO_MATCH|guard32/identity
+QUALITY|semantic|80|F2|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|81|F2|1|MATCH|MATCH|
+QUALITY|semantic|82|F2|0|MATCH|NO_MATCH|guard32/reported
+QUALITY|semantic|83|F2|1|MATCH|MATCH|
+QUALITY|semantic|84|F2|0|MATCH|NO_MATCH|guard32/private
+QUALITY|semantic|85|F2|1|MATCH|MATCH|
+QUALITY|semantic|86|F2|0|MATCH|NO_MATCH|guard32/reported
+QUALITY|semantic|87|F2|?|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|88|F2|1|MATCH|MATCH|
+QUALITY|semantic|89|F2|0|NO_MATCH|NO_MATCH|guard32/warning
+QUALITY|semantic|90|F2|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|91|S1|1|MATCH|MATCH|
+QUALITY|semantic|92|S1|0|INDETERMINATE|INDETERMINATE|quotation
+QUALITY|semantic|93|S1|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|94|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|95|S1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|96|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|97|S1|1|MATCH|MATCH|
+QUALITY|semantic|98|S1|0|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|99|S1|1|MATCH|MATCH|
+QUALITY|semantic|100|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|101|S1|1|MATCH|MATCH|
+QUALITY|semantic|102|S1|0|INDETERMINATE|INDETERMINATE|quotation
+QUALITY|semantic|103|S1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|104|S1|1|MATCH|MATCH|
+QUALITY|semantic|105|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|106|S1|1|MATCH|MATCH|
+QUALITY|semantic|107|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|108|S1|1|MATCH|MATCH|
+QUALITY|semantic|109|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|110|S1|?|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|111|S1|1|NO_MATCH|NO_MATCH|
+QUALITY|semantic|112|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|113|S1|1|MATCH|MATCH|
+QUALITY|semantic|114|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|115|S1|1|MATCH|MATCH|
+QUALITY|semantic|116|S1|0|MATCH|MATCH|
+QUALITY|semantic|117|S1|?|NO_MATCH|NO_MATCH|
+QUALITY|semantic|118|S1|1|INDETERMINATE|INDETERMINATE|
+QUALITY|semantic|119|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|semantic|120|S1|1|MATCH|MATCH|
+QUALITY|contrast32|c01|F2|1|MATCH|MATCH|
+QUALITY|contrast32|c02|F2|0|NO_MATCH|NO_MATCH|guard32/warning
+QUALITY|contrast32|c03|F2|1|MATCH|MATCH|
+QUALITY|contrast32|c04|F2|0|MATCH|NO_MATCH|guard32/warning
+QUALITY|contrast32|c05|F2|0|NO_MATCH|NO_MATCH|guard32/identity
+QUALITY|contrast32|c06|F2|0|INDETERMINATE|INDETERMINATE|quotation
+QUALITY|contrast32|c07|F2|0|NO_MATCH|NO_MATCH|
+QUALITY|contrast32|c08|F2|0|NO_MATCH|NO_MATCH|guard32/reported
+QUALITY|contrast32|c09|F2|1|MATCH|MATCH|
+QUALITY|contrast32|c10|F2|0|MATCH|NO_MATCH|guard32/private
+QUALITY|contrast32|c11|F2|1|MATCH|MATCH|
+QUALITY|contrast32|c12|F2|0|NO_MATCH|NO_MATCH|guard32/warning
+QUALITY|contrast32|c13|I1|1|MATCH|MATCH|
+QUALITY|contrast32|c13|I4|0|MATCH|NO_MATCH|guard32/financial_only
+QUALITY|contrast32|c14|I1|0|NO_MATCH|NO_MATCH|guard32/coverage_only
+QUALITY|contrast32|c14|I4|1|MATCH|MATCH|
+QUALITY|contrast32|c15|I1|0|INDETERMINATE|INDETERMINATE|guard32/conditional
+QUALITY|contrast32|c15|I4|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|contrast32|c16|I1|1|MATCH|MATCH|
+QUALITY|contrast32|c16|I4|1|MATCH|MATCH|
+QUALITY|contrast32|c17|I1|?|NO_MATCH|NO_MATCH|
+QUALITY|contrast32|c17|I4|?|NO_MATCH|NO_MATCH|
+QUALITY|contrast32|c18|I1|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|contrast32|c18|I4|0|NO_MATCH|NO_MATCH|guard32/conditional
+QUALITY|validation32|v01|I1|1|MATCH|MATCH|
+QUALITY|validation32|v02|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v03|I1|1|INDETERMINATE|INDETERMINATE|
+QUALITY|validation32|v04|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v05|I1|1|MATCH|MATCH|
+QUALITY|validation32|v06|I1|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v07|I4|1|MATCH|MATCH|
+QUALITY|validation32|v08|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v09|I4|1|NO_MATCH|NO_MATCH|guard32/financial_only
+QUALITY|validation32|v10|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v11|I4|1|MATCH|MATCH|
+QUALITY|validation32|v12|I4|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v13|F2|1|MATCH|MATCH|
+QUALITY|validation32|v14|F2|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v15|F2|1|MATCH|MATCH|
+QUALITY|validation32|v16|F2|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v17|F2|1|MATCH|MATCH|
+QUALITY|validation32|v18|F2|0|INDETERMINATE|INDETERMINATE|
+QUALITY|validation32|v19|S1|1|INDETERMINATE|INDETERMINATE|
+QUALITY|validation32|v20|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v21|S1|1|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v22|S1|0|NO_MATCH|NO_MATCH|
+QUALITY|validation32|v23|S1|1|MATCH|MATCH|
+QUALITY|validation32|v24|S1|0|NO_MATCH|NO_MATCH|
+--- PASS: TestQuality32 (0.01s)
+PASS
+ok  	sentinel/internal/integration	0.471s
+ Network sentinel31check57697_default  Creating
+ Network sentinel31check57697_default  Created
+ Volume "sentinel31check57697_data"  Creating
+ Volume "sentinel31check57697_data"  Created
+ Container sentinel31check57697-db-1  Creating
+ Container sentinel31check57697-db-1  Created
+ Container sentinel31check57697-db-1  Starting
+ Container sentinel31check57697-db-1  Started
+ Container sentinel31check57697-db-1  Waiting
+ Container sentinel31check57697-db-1  Healthy
+/var/run/postgresql:5432 - accepting connections
+cd backend && go run ./cmd/sentinel migrate
+cd backend && go run ./cmd/sentinel seed
+cd backend && go run ./cmd/sentinel policies
+sh scripts/process-smoke.sh
+{"status":"ok"}
+generated=60 unique_accepted=60 retries=12 conflicts=0
+processed=60 pending=0
+API and worker exited cleanly
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream|Phase3Capacity|Phase3Migration|Phase3Constraints|Phase3Fusion|Phase3Disconnect'
+=== RUN   TestFences
+--- PASS: TestFences (0.21s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.20s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.17s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (3.58s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (1.68s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.34s)
+    --- PASS: TestInferenceCrashes/after_commit (0.35s)
+    --- PASS: TestInferenceCrashes/claimed (0.15s)
+    --- PASS: TestInferenceCrashes/response (0.16s)
+    --- PASS: TestInferenceCrashes/output_written (0.20s)
+    --- PASS: TestInferenceCrashes/after_transition (0.24s)
+    --- PASS: TestInferenceCrashes/completed (0.24s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 103.332042ms
+--- PASS: TestPhase3Stream (0.27s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.30s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.62s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.72s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.94s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.21s)
+PASS
+ok  	sentinel/internal/integration	9.181s
+before restart 60
+ Container sentinel31check57697-db-1  Restarting
+ Container sentinel31check57697-db-1  Started
+ Container sentinel31check57697-db-1  Running
+ Container sentinel31check57697-db-1  Waiting
+ Container sentinel31check57697-db-1  Healthy
+after restart 60
+{"status":"ok"}
+generated=60 unique_accepted=60 retries=12 conflicts=0
+processed=60 pending=0
+API and worker exited cleanly
+after second smoke 120
+ Container sentinel31check57697-db-1  Stopping
+ Container sentinel31check57697-db-1  Stopped

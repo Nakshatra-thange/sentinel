@@ -1,0 +1,27 @@
+File: probe
+Type: delay
+Time: 2026-12-29 22:35:09 IST
+Showing nodes accounting for 8.87ms, 100% of 8.87ms total
+Dropped 124 nodes (cum <= 0.04ms)
+Showing top 20 nodes out of 134
+      flat  flat%   sum%        cum   cum%
+    6.72ms 75.80% 75.80%     6.72ms 75.80%  runtime.unlock (inline)
+    1.45ms 16.37% 92.17%     1.45ms 16.37%  sync.(*Mutex).Unlock
+    0.69ms  7.83%   100%     0.69ms  7.83%  runtime._LostContendedRuntimeLock
+         0     0%   100%     0.05ms  0.55%  bufio.(*Reader).Peek
+         0     0%   100%     0.05ms  0.55%  bufio.(*Reader).fill
+         0     0%   100%     0.23ms  2.57%  bufio.(*Writer).Flush
+         0     0%   100%     0.05ms  0.53%  github.com/jackc/pgx/v5.(*Conn).BeginTx
+         0     0%   100%     0.34ms  3.88%  github.com/jackc/pgx/v5.(*Conn).Exec
+         0     0%   100%     0.08ms  0.85%  github.com/jackc/pgx/v5.(*Conn).Query
+         0     0%   100%     0.44ms  4.95%  github.com/jackc/pgx/v5.(*baseRows).Close
+         0     0%   100%     0.22ms  2.48%  github.com/jackc/pgx/v5.(*baseRows).Next
+         0     0%   100%     0.40ms  4.52%  github.com/jackc/pgx/v5.(*connRow).Scan
+         0     0%   100%     0.08ms  0.86%  github.com/jackc/pgx/v5.(*dbTx).Commit
+         0     0%   100%     0.22ms  2.48%  github.com/jackc/pgx/v5.(*dbTx).Exec
+         0     0%   100%     0.08ms  0.85%  github.com/jackc/pgx/v5.(*dbTx).Query
+         0     0%   100%     0.08ms  0.85%  github.com/jackc/pgx/v5.(*dbTx).QueryRow
+         0     0%   100%     0.96ms 10.82%  github.com/jackc/pgx/v5.BeginFunc
+         0     0%   100%     0.91ms 10.29%  github.com/jackc/pgx/v5.beginFuncExec
+         0     0%   100%     0.08ms  0.89%  github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecStatement
+         0     0%   100%     0.05ms  0.58%  github.com/jackc/pgx/v5/pgconn.(*PgConn).enterPotentialWriteReadDeadlock (inline)

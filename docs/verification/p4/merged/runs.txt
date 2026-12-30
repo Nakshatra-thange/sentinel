@@ -1,0 +1,251 @@
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.4149 accepted_s=4983.4 done_s=2409.9 sql_event=25.44 alloc_event=1607 bytes_event=88009 gc=53 wait_ms=37 goroutines=11
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 67 168 308
+    profile4_test.go:48: STAGE4 claim_parent 1013 58 149 290
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 92 219 356
+    profile4_test.go:48: STAGE4 sql_from_pins 1021 74 206 437
+    profile4_test.go:48: STAGE4 transaction 1000 1162 2710 4803
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 114 1181 1230
+    profile4_test.go:48: STAGE4 http 1000 982 2736 4572
+    profile4_test.go:48: STAGE4 sql_begin 2154 38 119 243
+    profile4_test.go:48: STAGE4 sql_from_conversations 3134 71 304 2287
+    profile4_test.go:48: STAGE4 sql_commit 2154 93 207 320
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 68 188 305
+    profile4_test.go:48: STAGE4 evidence_batch 960 70 188 380
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 45 133 316
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 50 161 327
+    profile4_test.go:48: STAGE4 alert_write 20 205 1309 1362
+    profile4_test.go:48: STAGE4 deadline_poll 1034 54 218 1357
+    profile4_test.go:48: STAGE4 detector 1920 2 10 26
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 108 323 449
+    profile4_test.go:48: STAGE4 sql_from_obligations 1034 49 199 718
+    profile4_test.go:48: STAGE4 sql_other 7205 61 197 385
+    profile4_test.go:48: STAGE4 sql_from_evidence 1021 62 199 412
+    profile4_test.go:48: STAGE4 sql_update_processing 1000 61 222 436
+    profile4_test.go:52: receipt_commit_ms {153.567,249.303,273.752}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.004 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.001..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = '78e81882-0916-4e9e-a189-a880432153fd'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.055 ms
+    profile4_test.go:60: Execution Time: 0.010 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = '78e81882-0916-4e9e-a189-a880432153fd'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = '78e81882-0916-4e9e-a189-a880432153fd'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.011 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+--- PASS: TestProfile4 (0.48s)
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.4304 accepted_s=4871.7 done_s=2323.3 sql_event=25.45 alloc_event=1607 bytes_event=87992 gc=51 wait_ms=38 goroutines=11
+    profile4_test.go:48: STAGE4 sql_from_conversations 3135 67 332 2097
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 64 185 385
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 67 182 309
+    profile4_test.go:48: STAGE4 detector 1920 2 12 45
+    profile4_test.go:48: STAGE4 sql_commit 2155 92 214 400
+    profile4_test.go:48: STAGE4 sql_other 7209 58 195 424
+    profile4_test.go:48: STAGE4 sql_from_evidence 1022 66 189 473
+    profile4_test.go:48: STAGE4 transaction 1000 1214 2757 5469
+    profile4_test.go:48: STAGE4 alert_write 20 232 1236 1445
+    profile4_test.go:48: STAGE4 sql_begin 2155 32 118 197
+    profile4_test.go:48: STAGE4 sql_from_obligations 1035 48 131 687
+    profile4_test.go:48: STAGE4 deadline_poll 1035 53 167 1248
+    profile4_test.go:48: STAGE4 claim_parent 1013 61 154 353
+    profile4_test.go:48: STAGE4 sql_from_pins 1022 76 231 513
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 46 129 243
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 50 154 293
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 137 1077 1200
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 89 214 392
+    profile4_test.go:48: STAGE4 sql_update_processing 1000 64 204 343
+    profile4_test.go:48: STAGE4 evidence_batch 960 73 205 399
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 104 338 497
+    profile4_test.go:48: STAGE4 http 1000 984 2814 4663
+    profile4_test.go:52: receipt_commit_ms {158.483,279.719,304.176}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.004 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.001..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = '19a3bba5-bd06-473a-aeaa-0cc955826fb5'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.053 ms
+    profile4_test.go:60: Execution Time: 0.010 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = '19a3bba5-bd06-473a-aeaa-0cc955826fb5'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.002 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = '19a3bba5-bd06-473a-aeaa-0cc955826fb5'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.011 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+--- PASS: TestProfile4 (0.49s)
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.5345 accepted_s=3369.7 done_s=1871.0 sql_event=25.49 alloc_event=1607 bytes_event=89412 gc=47 wait_ms=43 goroutines=11
+    profile4_test.go:48: STAGE4 sql_begin 2158 36 193 450
+    profile4_test.go:48: STAGE4 sql_from_obligations 1038 55 263 833
+    profile4_test.go:48: STAGE4 claim_parent 1012 67 225 482
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 98 286 722
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 77 254 480
+    profile4_test.go:48: STAGE4 http 1000 1193 5123 9657
+    profile4_test.go:48: STAGE4 deadline_poll 1038 60 356 1946
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 74 279 672
+    profile4_test.go:48: STAGE4 sql_from_pins 1026 87 378 938
+    profile4_test.go:48: STAGE4 sql_from_evidence 1026 73 309 816
+    profile4_test.go:48: STAGE4 detector 1920 3 18 95
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 52 195 508
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 56 271 737
+    profile4_test.go:48: STAGE4 alert_write 20 227 1394 1860
+    profile4_test.go:48: STAGE4 sql_from_conversations 3138 78 1115 3899
+    profile4_test.go:48: STAGE4 sql_other 7222 63 260 766
+    profile4_test.go:48: STAGE4 sql_update_processing 1000 74 269 595
+    profile4_test.go:48: STAGE4 transaction 1000 1422 3994 7904
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 133 1123 1362
+    profile4_test.go:48: STAGE4 sql_commit 2158 98 275 602
+    profile4_test.go:48: STAGE4 evidence_batch 960 82 277 638
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 120 407 569
+    profile4_test.go:52: receipt_commit_ms {188.535,293.513,318.153}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.004 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.001..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = 'bdbfd3e3-fa60-4a1e-85e2-1b7728cf5639'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.053 ms
+    profile4_test.go:60: Execution Time: 0.009 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = 'bdbfd3e3-fa60-4a1e-85e2-1b7728cf5639'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.002..0.002 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = 'bdbfd3e3-fa60-4a1e-85e2-1b7728cf5639'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.013 ms
+    profile4_test.go:60: Execution Time: 0.004 ms
+--- PASS: TestProfile4 (0.59s)
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.5349 accepted_s=3333.7 done_s=1869.6 sql_event=25.53 alloc_event=1608 bytes_event=88840 gc=47 wait_ms=38 goroutines=11
+    profile4_test.go:48: STAGE4 sql_begin 2165 37 157 702
+    profile4_test.go:48: STAGE4 deadline_poll 1045 56 322 2487
+    profile4_test.go:48: STAGE4 sql_other 7234 59 241 829
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 70 244 1016
+    profile4_test.go:48: STAGE4 sql_from_pins 1030 77 228 855
+    profile4_test.go:48: STAGE4 sql_update_processing 1000 66 272 698
+    profile4_test.go:48: STAGE4 sql_from_conversations 3145 73 776 3144
+    profile4_test.go:48: STAGE4 claim_parent 1015 64 174 724
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 93 303 905
+    profile4_test.go:48: STAGE4 sql_from_evidence 1030 66 227 897
+    profile4_test.go:48: STAGE4 transaction 1000 1238 3270 11354
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 70 180 518
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 47 148 478
+    profile4_test.go:48: STAGE4 sql_commit 2165 92 259 1164
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 51 187 514
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 120 365 509
+    profile4_test.go:48: STAGE4 sql_from_obligations 1045 51 255 1333
+    profile4_test.go:48: STAGE4 detector 1920 3 11 22
+    profile4_test.go:48: STAGE4 evidence_batch 960 76 219 442
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 139 1250 1321
+    profile4_test.go:48: STAGE4 alert_write 20 203 1447 1529
+    profile4_test.go:48: STAGE4 http 1000 1049 3924 11704
+    profile4_test.go:52: receipt_commit_ms {167.091,270.243,299.035}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.005 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.002..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = '0108c9f0-05f8-4e42-8437-9527f6ceb0e6'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.054 ms
+    profile4_test.go:60: Execution Time: 0.010 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = '0108c9f0-05f8-4e42-8437-9527f6ceb0e6'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = '0108c9f0-05f8-4e42-8437-9527f6ceb0e6'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.011 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+--- PASS: TestProfile4 (0.59s)
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.4281 accepted_s=4453.8 done_s=2335.9 sql_event=25.46 alloc_event=1607 bytes_event=87617 gc=47 wait_ms=41 goroutines=11
+    profile4_test.go:48: STAGE4 sql_from_obligations 1036 47 196 831
+    profile4_test.go:48: STAGE4 deadline_poll 1036 51 258 1368
+    profile4_test.go:48: STAGE4 transaction 1000 1175 2747 6262
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 67 172 290
+    profile4_test.go:48: STAGE4 evidence_batch 960 72 200 372
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 48 161 344
+    profile4_test.go:48: STAGE4 sql_from_conversations 3136 72 480 2270
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 91 205 315
+    profile4_test.go:48: STAGE4 sql_update_processing 1000 60 224 358
+    profile4_test.go:48: STAGE4 detector 1920 3 12 29
+    profile4_test.go:48: STAGE4 claim_parent 1012 59 153 360
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 68 184 365
+    profile4_test.go:48: STAGE4 sql_from_pins 1024 74 239 445
+    profile4_test.go:48: STAGE4 sql_from_evidence 1024 63 193 417
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 104 418 559
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 122 1160 1211
+    profile4_test.go:48: STAGE4 alert_write 20 203 1310 1442
+    profile4_test.go:48: STAGE4 sql_begin 2156 35 110 190
+    profile4_test.go:48: STAGE4 sql_commit 2156 92 197 416
+    profile4_test.go:48: STAGE4 sql_other 7213 58 192 470
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 45 142 382
+    profile4_test.go:48: STAGE4 http 1000 1034 3342 7288
+    profile4_test.go:52: receipt_commit_ms {164.511,265.467,292.110}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.004 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.001..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = '37accce1-e5f3-459b-aae8-3009edbbe5fa'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.053 ms
+    profile4_test.go:60: Execution Time: 0.009 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (conversation = '37accce1-e5f3-459b-aae8-3009edbbe5fa'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.002 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000001'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = '37accce1-e5f3-459b-aae8-3009edbbe5fa'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.011 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+--- PASS: TestProfile4 (0.49s)
+PASS

@@ -1,0 +1,19 @@
+name: sentinel-phase1
+services:
+  db:
+    image: postgres:17.5-bookworm
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel_local
+      POSTGRES_DB: sentinel
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  data:

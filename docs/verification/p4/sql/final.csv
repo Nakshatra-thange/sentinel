@@ -1,0 +1,59 @@
+calls,total_ms,avg_ms,rows,shared_blks_hit,shared_blks_read,wal_bytes,statement
+1100,270.195,0.2456,1100,9263,0,61730,"select spec,accepted,processed,end_seq from conversations where tenant=$1 and id=$2 for update"
+11649,105.823,0.0091,11649,49800,0,8311796,"insert into replay_changes(tenant,conversation,relation,operation,image) values((r->>$16)::uuid,c,tg_table_name,tg_op,r)"
+1000,78.586,0.0786,1000,26279,0,2367347,"insert into journal(tenant,conversation,pos,event,seq,body) values($1,$2,$3,$4,$5,$6) on conflict do nothing returning p"
+1000,77.585,0.0776,1000,27412,0,1442292,"update conversations set lifecycle=$3,started=$4,ended=$5,dropped=$6,checkpoint=accepted, processed=processed+$8,service"
+1000,63.852,0.0639,1000,36177,0,1636081,with buffered as (update processing set status=$6 where tenant=$1 and conversation=$2 and pos<>$3 and status=$7) update 
+1000,63.439,0.0634,1000,33862,0,925669,"insert into processing(tenant,conversation,pos) values($1,$2,$3)"
+1000,63.067,0.0631,1000,16671,0,1177168,"update conversations set accepted=$3,end_seq=$4,wake=case when gap_since is not null or accepted=processed then $5 else "
+1920,61.796,0.0322,1920,33198,0,2062594,"insert into evidence values($1,$2,$3,$4,$5,$6,$7)"
+960,48.086,0.0501,960,35794,0,1790488,"insert into revisions(tenant,conversation,pos,utterance,revision,final,speech,disposition) values($1,$2,$3,$4,$5,$6,$7,$"
+1029,35.987,0.0350,1029,160751,0,4002,"select coverage,coverage_pos,gap_since is not null,conflict or blocked or exists(select from journal where tenant=$1 and"
+960,28.963,0.0302,960,17041,1,778063,"insert into delivery(tenant,conversation,kind,body) values($1,$2,$3,jsonb_build_object($5,$4::bigint))"
+960,28.144,0.0293,960,16281,0,637088,"insert into heads values($1,$2,$3,$4) on conflict(tenant,conversation,utterance) do update set pos=excluded.pos"
+52,27.078,0.5207,52,156,0,2808,select $2 from tenants where tenant=$1 for update
+1013,24.541,0.0242,1000,25282,0,56612,"select tenant::text,id::text,lifecycle,accepted,processed,started,ended,dropped from conversations where not blocked and"
+640,24.321,0.0380,640,11623,1,492920,"insert into invalidations values($1,$2,$3,$4)"
+1029,23.125,0.0225,1029,17295,0,968,"select c.detection,coalesce(c.inference_config,$3),coalesce((select jsonb_agg(config order by code) from pins join polic"
+1000,22.593,0.0226,1000,58108,0,30490,"select pos,body,attempts from journal join processing using(tenant,conversation,pos) where tenant=$1 and conversation=$2"
+1029,18.902,0.0184,960,41769,0,826,"select r.utterance::text,r.pos,r.final,(speech->>$5)::timestamptz,(speech->>$6)::timestamptz,e.fact from evidence e join"
+1980,16.934,0.0086,1980,45737,0,106920,"SELECT $4 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""journal"" x WHERE ""tenant"" OPERATO"
+1042,15.653,0.0150,29,59314,0,1928,"select c.tenant::text,c.id::text,c.started,c.ended,c.dropped,c.blocked or c.accepted>c.processed,j.pos from conversation"
+20,10.660,0.5330,20,2000,0,34188,"insert into conversations(tenant,id,request_key,spec,detection,inference_config) values($1,$2,$3,$4,$5,case when $5=$7 t"
+3200,8.320,0.0026,3200,12490,0,69120,"SELECT $4 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""revisions"" x WHERE ""tenant"" OPERA"
+20,7.907,0.3954,20,366,0,19780,with due as (update obligations set fired=clock_timestamp() where tenant=$1 and conversation=$2 and code=$3 and not term
+2020,7.886,0.0039,2020,13370,0,3238,"SELECT $3 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""conversations"" x WHERE ""tenant"" O"
+20,5.520,0.2760,40,1761,2,29992,"insert into pins select a.tenant,$2,a.code,a.version from active_policy a join policies p using(tenant,code,version) whe"
+2020,3.902,0.0019,2020,6060,0,105840,"SELECT $5 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""pins"" x WHERE ""tenant"" OPERATOR(p"
+20,3.647,0.1823,20,1132,2,42236,"insert into transitions values($1,$2,$3,$4,$5,$6,$7,$8)"
+960,3.588,0.0037,640,4302,0,774,"select pos,revision,final from heads join revisions using(tenant,conversation,utterance,pos) where tenant=$1 and convers"
+1120,3.516,0.0031,1120,2240,0,0,select tenant::text from tenants where digest=$1
+1100,2.859,0.0026,100,2100,0,0,"select pos,received,body=$3::jsonb from journal where tenant=$1 and event=$2"
+20,2.505,0.1253,20,1490,3,30082,"insert into decisions(tenant,conversation,code,version,anchor,cause,timer,engine,reason,verdict,obligation,coverage,cove"
+980,2.458,0.0025,0,1803,0,0,"select id::text,state,ordinal from alerts where tenant=$1 and conversation=$2 and code=$3 and anchor=$4"
+49,2.297,0.0469,49,641,0,38875,"insert into obligations(tenant,conversation,code,version,deadline,eligible,state) values($1,$2,$3,$4,$5,$5::timestamptz+"
+960,1.995,0.0021,0,1850,0,0,select speech=$5::jsonb and final=$6 from revisions where tenant=$1 and conversation=$2 and utterance=$3 and revision=$4
+960,1.888,0.0020,960,3717,0,17280,"SELECT $5 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""revisions"" x WHERE ""tenant"" OPERA"
+22,1.831,0.0832,22,426,0,784,select count(*) from processing where status=$1
+20,1.430,0.0715,20,320,0,18950,"insert into alerts values($1,$2,$3,$4,$5,$6,$7,$8)"
+20,0.679,0.0339,20,332,0,13176,update obligations set state=$4 where tenant=$1 and conversation=$2 and code=$3
+20,0.555,0.0277,20,363,0,24040,"insert into delivery(tenant,conversation,kind,body) values(new.tenant,new.conversation,$17||lower(new.current_state),to_"
+1,0.547,0.5472,1,131,0,0,"select percentile_disc(array[$1,$2,$3]) within group(order by round(extract($4 from pg_xact_commit_timestamp(p.xmin)-j.r"
+2197,0.330,0.0002,0,0,0,0,commit
+16,0.276,0.0172,16,131,0,4266,"insert into active_policy values($1,$2,$3) on conflict(tenant,code) do update set version=excluded.version"
+16,0.261,0.0163,16,115,0,9610,"insert into policies select $1,$2,$3,$4 where $3::int=(select coalesce(max(version),$5)+$6 from policies where tenant=$1"
+56,0.185,0.0033,56,168,0,3024,"SELECT $4 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""policies"" x WHERE ""tenant"" OPERAT"
+2,0.100,0.0502,1,26,1,261,INSERT INTO sentinel_schema VALUES($1) ON CONFLICT DO NOTHING
+1,0.084,0.0836,1,0,0,0,select pg_stat_statements_reset()
+1,0.071,0.0705,1,3,1,213,INSERT INTO phase2 VALUES ($1)
+2,0.064,0.0321,2,17,0,820,"insert into tenants values($1,$2) on conflict(tenant) do update set digest=excluded.digest"
+36,0.059,0.0016,36,108,0,0,"SELECT $2 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""tenants"" x WHERE ""tenant"" OPERATO"
+20,0.055,0.0027,20,40,0,0,select exists(select $4 from journal where tenant=$1 and conversation=$2 and seq>$3)
+16,0.042,0.0026,16,49,0,0,"select coalesce((select version from active_policy where tenant=$1 and code=$2),$4),exists(select $5 from policies where"
+20,0.037,0.0019,20,60,0,1080,"SELECT $5 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""alerts"" x WHERE ""tenant"" OPERATOR"
+20,0.032,0.0016,20,60,0,1080,"SELECT $5 FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6464613630"".""decisions"" x WHERE ""tenant"" OPERA"
+6,0.025,0.0041,6,17,0,0,select to_regclass(current_schema()||$1) is not null
+1,0.017,0.0165,1,5,0,0,select version from sentinel_schema where version=$1 and not exists(select $2 from replay_changes where $3) and not exis
+1,0.006,0.0058,0,0,0,0,"SELECT fk.""tenant"", fk.""id"", fk.""coverage_pos"" FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d646461363"
+2,0.005,0.0024,2,0,0,0,select pg_advisory_xact_lock($1)
+1,0.002,0.0018,0,0,0,0,"SELECT fk.""tenant"", fk.""conversation"", fk.""dependency"" FROM ONLY ""test_66316336326339622d396665622d343065342d623637362d6"

@@ -1,0 +1,31 @@
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [43944]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 1 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"multiview","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@views31"}
+Private cluster: /tmp/sentinel.718ufFWR
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestRecognized31$'
+=== RUN   TestRecognized31
+AUDIO|sarvam|1|1|I1|I1|5198653
+AUDIO|sarvam|2|1|-|-|1783334
+AUDIO|sarvam|9|1|I1|I1|1277944
+AUDIO|sarvam|17|1|I1|I1,I4|2998488
+--- PASS: TestRecognized31 (11.55s)
+PASS
+ok  	sentinel/internal/integration	12.339s
+waiting for server to shut down.... done
+server stopped
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [43944]

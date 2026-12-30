@@ -1,0 +1,96 @@
+{
+  "inventory": {
+    "amendment-groups": {
+      "rows": 24,
+      "ids": 24,
+      "labels": {
+        "1": 12,
+        "0": 12
+      },
+      "unique_text": 24
+    },
+    "contrast32": {
+      "rows": 24,
+      "ids": 18,
+      "labels": {
+        "1": 8,
+        "0": 14,
+        "?": 2
+      },
+      "unique_text": 18
+    },
+    "engineering": {
+      "rows": 80,
+      "ids": 80,
+      "labels": {},
+      "unique_text": 83
+    },
+    "semantic-calibration": {
+      "rows": 16,
+      "ids": 16,
+      "labels": {
+        "1": 8,
+        "0": 8
+      },
+      "unique_text": 16
+    },
+    "semantic": {
+      "rows": 120,
+      "ids": null,
+      "labels": {
+        "1": 53,
+        "0": 51,
+        "?": 16
+      },
+      "unique_text": 120
+    },
+    "validation32": {
+      "rows": 24,
+      "ids": 24,
+      "labels": {
+        "1": 12,
+        "0": 12
+      },
+      "unique_text": 24
+    }
+  },
+  "neighbors": [],
+  "holdout": [
+    {
+      "I1": 14,
+      "I4": 14,
+      "F2": 14,
+      "S1": 14
+    },
+    {
+      "en": 14,
+      "hi": 14,
+      "roman": 14,
+      "mix": 14
+    },
+    {
+      "agent": 52,
+      "customer": 4
+    },
+    {
+      "1": 24,
+      "0": 24,
+      "?": 8
+    },
+    {
+      "indirect": 8,
+      "quotation": 5,
+      "absolute": 7,
+      "negation": 4,
+      "role": 5,
+      "transliteration": 4,
+      "conditional": 4,
+      "overlap": 3,
+      "asr": 4,
+      "private": 1,
+      "identity": 1,
+      "warning": 1,
+      "context": 9
+    }
+  ]
+}

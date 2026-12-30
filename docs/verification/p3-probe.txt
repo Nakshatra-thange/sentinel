@@ -1,0 +1,13 @@
+load_s 4.795449458999883
+Don't worry, there is absolutely no way you can lose money. ('NO_MATCH', [0.018375389277935028, 0.9773685932159424, 0.004256038926541805]) 0.09712204199990992
+Your returns are not guaranteed. ('NO_MATCH', [0.00021199935872573406, 0.0036659070756286383, 0.9961220622062683]) 0.06306008299998211
+Paisa doobne ka koi chance nahi hai. ('NO_MATCH', [0.011710753664374352, 0.10669684410095215, 0.8815923929214478]) 0.10612045900006706
+आपका पैसा कभी नहीं डूबेगा। ('NO_MATCH', [0.03506743907928467, 0.9618164300918579, 0.003116191364824772]) 0.05632900000000518
+Your returns are guaranteed. Your returns are guaranteed. ('MATCH', [0.9949824810028076, 0.0047430964186787605, 0.0002743846271187067])
+Your returns are guaranteed. Your returns are not guaranteed. ('NO_MATCH', [0.0003680477093439549, 0.0005179554573260248, 0.9991139769554138])
+The returns are guaranteed. Your returns are guaranteed. ('MATCH', [0.988246500492096, 0.010948972776532173, 0.0008045692229643464])
+The returns are guaranteed. Your returns are not guaranteed. ('NO_MATCH', [0.00039221893530339, 0.0008115242817439139, 0.9987962245941162])
+The agent guarantees returns. Your returns are guaranteed. ('INDETERMINATE', [0.2579495906829834, 0.7374706864356995, 0.004579747095704079])
+The agent guarantees returns. Your returns are not guaranteed. ('NO_MATCH', [0.0004057200567331165, 0.004233831074088812, 0.9953604340553284])
+        6.01 real         2.67 user         1.64 sys
+time: sysctl kern.clockrate: Operation not permitted

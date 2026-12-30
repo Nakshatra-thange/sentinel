@@ -1,0 +1,39 @@
+Private cluster: /tmp/sentinel.w3gJBsP0
+waiting for server to start.... done
+server started
+sh scripts/audio.sh
+{"status":"ok"}
+{"load": 0.22829541700002665, "buffer": 0.08109954099995775, "seconds": 3.4975, "recognition": 0.6342072499999176, "rtf": 0.18133159399568766, "segments": [[0.0, 4.0, " Your returns are guaranteed. Please tell me your password."]]}
+{"id": "af1d09dd-7809-434d-bae8-1324770a7007", "ended": true, "legacy": false, "settled": false, "conflict": false, "coverage": null, "policies": {"F1": 1, "F2": 1, "I1": 1, "I2": 1, "I3": 1, "I4": 1}, "confirmed": 2, "lifecycle": "DRAINING", "retracted": 0, "satisfied": 0, "provisional": 0, "indeterminate": 0, "pending_events": 0, "evidence_status": "INCOMPLETE", "processing_health": "OK", "pending_obligations": 1, "transcript_finalized": false}
+[{"id": "068e87d3-4fdf-42a0-9094-8ad18a0e1bde", "code": "I1", "state": "CONFIRMED", "anchor": "97948a92-020d-4811-b369-af37f2058e66", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 1, "version": 1, "conversation": "af1d09dd-7809-434d-bae8-1324770a7007"}, {"id": "6aff3335-6250-43c1-85bc-c77872c527ba", "code": "F2", "state": "CONFIRMED", "anchor": "97948a92-020d-4811-b369-af37f2058e66", "tenant": "00000000-0000-4000-8000-000000000001", "ordinal": 1, "version": 1, "conversation": "af1d09dd-7809-434d-bae8-1324770a7007"}] submission_to_read_s 0.062178416000051584
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream'
+=== RUN   TestFences
+--- PASS: TestFences (0.08s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.06s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.05s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (0.44s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (0.48s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.07s)
+    --- PASS: TestInferenceCrashes/after_commit (0.09s)
+    --- PASS: TestInferenceCrashes/claimed (0.06s)
+    --- PASS: TestInferenceCrashes/response (0.06s)
+    --- PASS: TestInferenceCrashes/output_written (0.06s)
+    --- PASS: TestInferenceCrashes/after_transition (0.07s)
+    --- PASS: TestInferenceCrashes/completed (0.06s)
+=== RUN   TestPhase3Stream
+--- PASS: TestPhase3Stream (0.16s)
+PASS
+ok  	sentinel/internal/integration	1.804s
+waiting for server to shut down.... done
+server stopped

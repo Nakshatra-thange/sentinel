@@ -1,0 +1,34 @@
+Private cluster: /tmp/sentinel.MynOWQBV
+waiting for server to start.... done
+server started
+cd backend && P4=1 INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestDense4$'
+=== RUN   TestDense4
+    profile4_test.go:131: DENSE4 8 1 5310 83 1 9
+    profile4_test.go:131: DENSE4 8 2 3787 81 1 9
+    profile4_test.go:131: DENSE4 8 3 5195 81 1 9
+    profile4_test.go:131: DENSE4 8 4 3657 81 1 9
+    profile4_test.go:131: DENSE4 8 5 3439 81 1 9
+    profile4_test.go:135: LEDGER4 8 556 192489
+    profile4_test.go:136: MATCH4 556 810739805fb3062bbaca8654726808db5940a192b446874acb19d56b7e46437e 10966 false
+    profile4_test.go:136: MATCH4 556 810739805fb3062bbaca8654726808db5940a192b446874acb19d56b7e46437e 8969 false
+    profile4_test.go:131: DENSE4 32 1 11855 203 4 33
+    profile4_test.go:131: DENSE4 32 2 10904 201 4 33
+    profile4_test.go:131: DENSE4 32 3 9739 201 4 33
+    profile4_test.go:131: DENSE4 32 4 11218 201 4 33
+    profile4_test.go:131: DENSE4 32 5 9543 201 4 33
+    profile4_test.go:135: LEDGER4 32 2992 889184
+    profile4_test.go:136: MATCH4 2992 e9a1d9509b6c446f58ce63bae2b639d339afd6426e82b4e8fce5efda106eba2a 43121 false
+    profile4_test.go:136: MATCH4 2992 e9a1d9509b6c446f58ce63bae2b639d339afd6426e82b4e8fce5efda106eba2a 42087 false
+    profile4_test.go:131: DENSE4 128 1 62073 683 16 129
+    profile4_test.go:131: DENSE4 128 2 84813 681 16 129
+    profile4_test.go:131: DENSE4 128 3 63838 681 16 129
+    profile4_test.go:131: DENSE4 128 4 82413 681 16 129
+    profile4_test.go:131: DENSE4 128 5 63901 681 16 129
+    profile4_test.go:135: LEDGER4 128 30016 7985822
+    profile4_test.go:136: MATCH4 30016 dda17ba411441e91c2694c972db622325dbe0589bb71799639916ac51fe3a3a2 441731 false
+    profile4_test.go:136: MATCH4 30016 dda17ba411441e91c2694c972db622325dbe0589bb71799639916ac51fe3a3a2 416510 false
+--- PASS: TestDense4 (4.87s)
+PASS
+ok  	sentinel/internal/integration	5.134s
+waiting for server to shut down.... done
+server stopped

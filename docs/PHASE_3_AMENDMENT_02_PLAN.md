@@ -1,0 +1,5 @@
+# Phase 3.2 plan
+
+Use the [Phase 3.1 report](PHASE_3_AMENDMENT_01_REPORT.md) and unchanged verification/p31 archive as baseline. Verified both credentials PRESENT, 120 rows, 49 distinct Gemini successes, 66 reservations, 71 missing, 59 unused and the previous 429. No new Gemini request or probe authorized. Use the saved results with a separate versioned resume manifest. Sarvam only has authorization for five new streams, at most 30 seconds and ₹1. Reserve before connecting. No other external inference.
+
+Measure repeated, mixed and unique inputs on the same S1 baseline. Test 5–20 unique jobs/s over extended intervals with PostgreSQL commit timestamps. Audit reuse and preserve independent validation. Build contrast cases and freeze targeted exceptions before separate grouped validation. Keep archival comparisons separate from live operation. Trace one continuous clock from WAV submission through Go and SSE. Repeat regression, recovery, Docker and secret checks. No holdout, Git operations or Phase 4 work.

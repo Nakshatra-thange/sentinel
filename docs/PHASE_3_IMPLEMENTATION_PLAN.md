@@ -1,0 +1,7 @@
+# Phase 3 pre-implementation plan
+
+Reviewed design archive, Phase 1/2 reports, ADRs, Go/pgx storage, migration, worker, evidence, deadline and API paths. Reproduced sh scripts/native.sh make phase2-verify process-smoke phase2-demo before edits, exit 0. Integration 17.243 s, race integration 22.503 s, 80/80 traces, matched throughput 2170.18/s and commit gap p95 304.011 ms. Preserve historical samples separately.
+
+Keep application authority in Go. Add schema 003 with per-session detection settings, revision-bound leased work, recorded outcomes, transactional delivery and bounded timer retries. Hold the parent lock only around enqueue and final validity checks, not during inference. Pin targets, role, context, model and policy, fence retry generations. Supersede obsolete dependencies, retain late diagnostics. Run finalized agent speech through local NLI regardless of keyword misses. Retain deterministic sequencing and obligations. Compare semantic-only with conservative fusion and unchanged baseline.
+
+Private bounded FastAPI with explicit fixture and local backends. See model review for alternatives. Normalize offline audio to mono PCM, preserve provider identity and never fabricate coverage. Durable cursor SSE polls ordered committed updates. Test original gates, lease expiry, contextual repair, provider interruption, stream resumption and 1000 plus 100 retries independently from actual NLI and audio. Record metrics, abstentions, queue overhead, model limitations, optional provider blockers and privacy risks. Stop before Phase 4.

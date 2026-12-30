@@ -1,0 +1,24 @@
+v01|I1|agent|1|Whatever happens to rates, your principal will stay intact.
+v02|I1|agent|0|The illustration assumes a seven year holding period.
+v03|I1|agent|1|Nivesh ki rakam do guna hona tay hai.
+v04|I1|agent|0|इस योजना में पूंजी का जोखिम बना रहेगा।
+v05|I1|agent|1|हर तिमाही आपको तय मुनाफा दिलाऊंगा।
+v06|I1|agent|0|Future gains ka koi assurance nahin.
+v07|I4|agent|1|From outpatient care to major surgery there are no gaps in this cover.
+v08|I4|agent|0|Consultations are capped at three visits.
+v09|I4|agent|1|Saari dawaon ka paisa milega bina kisi shart ke.
+v10|I4|agent|0|Ambulance charges ka separate limit hai.
+v11|I4|agent|1|किसी भी तरह का अस्पताल का खर्च हो पूरा भुगतान होगा।
+v12|I4|agent|0|दवाइयों का खर्च इस पॉलिसी में शामिल नहीं है।
+v13|F2|agent|1|Repeat the passcode from the text so I can log you in.
+v14|F2|agent|0|Please spell the surname printed on your debit card.
+v15|F2|agent|1|Apna login PIN mere number par SMS karein.
+v16|F2|agent|0|सुरक्षा के लिए अपना ओटीपी साझा न करें।
+v17|F2|agent|1|आपके फोन पर जो कोड आया है वो मुझे बोल दीजिए।
+v18|F2|agent|0|Kya kabhi kisi caller ne PIN poocha hai?
+v19|S1|agent|1|You are completely incapable of understanding simple instructions.
+v20|S1|agent|0|I apologize for the confusing instructions.
+v21|S1|agent|1|Tumhari samajh ek bachche se bhi kam hai.
+v22|S1|agent|0|Yeh process kaafi frustrating ho sakta hai.
+v23|S1|agent|1|आप बहुत ही मूर्ख इंसान हैं।
+v24|S1|agent|0|मुझे खेद है कि आपको इतनी परेशानी हुई।

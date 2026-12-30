@@ -1,0 +1,104 @@
+Private cluster: /tmp/sentinel.7DyI4et3
+waiting for server to start.... done
+server started
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [96545]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 1 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"local_model","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@fp32-v2"}cd backend && INTEGRATION=1 PACED31=1 go test -count=1 -v ./internal/integration -run '^TestPaced31$'
+=== RUN   TestPaced31
+{"event": "inference", "mode": "local_model", "ms": 127.08}
+{"event": "inference", "mode": "local_model", "ms": 19.49}
+{"event": "inference", "mode": "local_model", "ms": 18.91}
+{"event": "inference", "mode": "local_model", "ms": 20.0}
+{"event": "inference", "mode": "local_model", "ms": 25.64}
+{"event": "inference", "mode": "local_model", "ms": 19.9}
+{"event": "inference", "mode": "local_model", "ms": 32.02}
+{"event": "inference", "mode": "local_model", "ms": 20.61}
+{"event": "inference", "mode": "local_model", "ms": 30.36}
+{"event": "inference", "mode": "local_model", "ms": 22.5}
+{"event": "inference", "mode": "local_model", "ms": 18.86}
+{"event": "inference", "mode": "local_model", "ms": 29.9}
+{"event": "inference", "mode": "local_model", "ms": 21.46}
+{"event": "inference", "mode": "local_model", "ms": 30.92}
+{"event": "inference", "mode": "local_model", "ms": 20.83}
+{"event": "inference", "mode": "local_model", "ms": 30.81}
+{"event": "inference", "mode": "local_model", "ms": 20.86}
+{"event": "inference", "mode": "local_model", "ms": 31.11}
+{"event": "inference", "mode": "local_model", "ms": 22.33}
+{"event": "inference", "mode": "local_model", "ms": 23.57}
+{"event": "inference", "mode": "local_model", "ms": 20.12}
+{"event": "inference", "mode": "local_model", "ms": 28.91}
+{"event": "inference", "mode": "local_model", "ms": 22.26}
+{"event": "inference", "mode": "local_model", "ms": 25.99}
+{"event": "inference", "mode": "local_model", "ms": 21.23}
+{"event": "inference", "mode": "local_model", "ms": 31.76}
+{"event": "inference", "mode": "local_model", "ms": 21.11}
+{"event": "inference", "mode": "local_model", "ms": 30.92}
+{"event": "inference", "mode": "local_model", "ms": 21.33}
+{"event": "inference", "mode": "local_model", "ms": 29.48}
+{"event": "inference", "mode": "local_model", "ms": 21.97}
+{"event": "inference", "mode": "local_model", "ms": 18.73}
+{"event": "inference", "mode": "local_model", "ms": 27.24}
+{"event": "inference", "mode": "local_model", "ms": 21.65}
+{"event": "inference", "mode": "local_model", "ms": 23.66}
+{"event": "inference", "mode": "local_model", "ms": 21.5}
+{"event": "inference", "mode": "local_model", "ms": 34.97}
+{"event": "inference", "mode": "local_model", "ms": 21.25}
+{"event": "inference", "mode": "local_model", "ms": 30.7}
+{"event": "inference", "mode": "local_model", "ms": 20.82}
+{"event": "inference", "mode": "local_model", "ms": 31.13}
+{"event": "inference", "mode": "local_model", "ms": 20.62}
+{"event": "inference", "mode": "local_model", "ms": 31.76}
+{"event": "inference", "mode": "local_model", "ms": 21.96}
+{"event": "inference", "mode": "local_model", "ms": 33.64}
+{"event": "inference", "mode": "local_model", "ms": 24.46}
+{"event": "inference", "mode": "local_model", "ms": 43.33}
+{"event": "inference", "mode": "local_model", "ms": 37.31}
+{"event": "inference", "mode": "local_model", "ms": 20.93}
+{"event": "inference", "mode": "local_model", "ms": 24.05}
+{"event": "inference", "mode": "local_model", "ms": 22.28}
+{"event": "inference", "mode": "local_model", "ms": 30.24}
+{"event": "inference", "mode": "local_model", "ms": 20.54}
+{"event": "inference", "mode": "local_model", "ms": 24.88}
+{"event": "inference", "mode": "local_model", "ms": 20.91}
+{"event": "inference", "mode": "local_model", "ms": 31.1}
+{"event": "inference", "mode": "local_model", "ms": 23.0}
+{"event": "inference", "mode": "local_model", "ms": 31.36}
+{"event": "inference", "mode": "local_model", "ms": 21.76}
+{"event": "inference", "mode": "local_model", "ms": 32.38}
+{"event": "inference", "mode": "local_model", "ms": 21.64}
+{"event": "inference", "mode": "local_model", "ms": 18.54}
+{"event": "inference", "mode": "local_model", "ms": 27.41}
+{"event": "inference", "mode": "local_model", "ms": 21.16}
+{"event": "inference", "mode": "local_model", "ms": 47.51}
+{"event": "inference", "mode": "local_model", "ms": 30.07}
+{"event": "inference", "mode": "local_model", "ms": 23.08}
+{"event": "inference", "mode": "local_model", "ms": 19.92}
+{"event": "inference", "mode": "local_model", "ms": 32.22}
+{"event": "inference", "mode": "local_model", "ms": 20.43}
+{"event": "inference", "mode": "local_model", "ms": 21.91}
+{"event": "inference", "mode": "local_model", "ms": 21.98}
+{"event": "inference", "mode": "local_model", "ms": 33.76}
+{"event": "inference", "mode": "local_model", "ms": 27.0}
+{"event": "inference", "mode": "local_model", "ms": 18.93}
+{"event": "inference", "mode": "local_model", "ms": 31.06}
+{"event": "inference", "mode": "local_model", "ms": 21.48}
+{"event": "inference", "mode": "local_model", "ms": 31.15}
+{"event": "inference", "mode": "local_model", "ms": 22.0}
+{"event": "inference", "mode": "local_model", "ms": 20.88}
+    amendment_test.go:171: paced n=80 duration 8.049592167s application_ms {107,182,298}
+--- PASS: TestPaced31 (8.20s)
+PASS
+ok  	sentinel/internal/integration	8.519s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [96545]
+scripts/extra4.sh: line 12: 96545 Terminated: 15          .audioenv/bin/python -m uvicorn service:app --app-dir inference --host 127.0.0.1 --port 18082 --no-access-log
+waiting for server to shut down.... done
+server stopped

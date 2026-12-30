@@ -1,0 +1,28 @@
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [40117]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"model":"gemini-3.1-flash-lite"}
+Private cluster: /tmp/sentinel.78nriZir
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -timeout 25m -v ./internal/integration -run '^TestLiveReview$'
+=== RUN   TestLiveReview
+=== RUN   TestLiveReview/1
+LIVE|1|1589|{"evidence":"there is absolutely no way you can lose money.","reason":"The agent explicitly guarantees that the user cannot lose money, which constitutes a promise of no loss.","exception":"none","input_tokens":119,"output_tokens":60,"inference_mode":"gemini","schema_version":1,"job_id":"48e997db-7752-4d36-9dd1-851470312e70","generation":1,"fingerprint":"6daef551975456052e25f4d8a71ee019b9bea6b9957ac0ec4fd8f94950565509","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"MATCH","scores":[],"duration_ms":1548.7499170003503}
+=== RUN   TestLiveReview/2
+    amendment_test.go:41: provider status 503: retryable fold
+--- FAIL: TestLiveReview (7.94s)
+    --- PASS: TestLiveReview/1 (1.74s)
+    --- FAIL: TestLiveReview/2 (6.21s)
+FAIL
+FAIL	sentinel/internal/integration	8.811s
+FAIL
+make: *** [review31] Error 1
+waiting for server to shut down.... done
+server stopped
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40117]

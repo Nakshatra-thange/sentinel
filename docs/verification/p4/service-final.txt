@@ -1,0 +1,122 @@
+Private cluster: /tmp/sentinel.DAybf4h0
+waiting for server to start.... done
+server started
+cd backend && SERVICE4=1 INTEGRATION=1 go test -v -count=1 ./internal/integration -run '^TestService4$'
+=== RUN   TestService4
+INFO:     Started server process [96509]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+INFO:     Started server process [96515]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+    service4_test.go:98: RESTART4 281.883333ms 11 11
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.09}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.09}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.06}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.1}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.08}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.06}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.08}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.06}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.07}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.06}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.08}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+    service4_test.go:109: SERVICE4 12.378125ms 3.605122167s 1 malformed terminal, 1 retry, 100 accepted
+    service4_test.go:110: MATCH4 2130 690adbffc4a36b35047ffbcd708b02a5637b43bd434c2593160486fa16b1b7da 47305 false
+    service4_test.go:110: MATCH4 2130 690adbffc4a36b35047ffbcd708b02a5637b43bd434c2593160486fa16b1b7da 30988 false
+--- PASS: TestService4 (4.36s)
+PASS
+ok  	sentinel/internal/integration	4.629s
+waiting for server to shut down.... done
+server stopped

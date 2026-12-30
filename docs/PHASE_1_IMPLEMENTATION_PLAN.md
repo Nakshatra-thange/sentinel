@@ -1,0 +1,10 @@
+# Phase 1 implementation plan
+
+Baseline reviewed in README, architecture, ADRs 001–010, build gates, events, API, database, failure, security, evaluation and Phase 0 report. No change to the Go/PostgreSQL architecture. Preserve the historical documents as proposals.
+
+- One executable with migrate, seed, api and worker roles. Separate workload command. Typed config, wire validation, local authentication, HTTP and transactional store. No model, policy reducer, delivery or compliance timer.
+- T1 locks the tenant conversation, appends immutable input and advances receipt position before HTTP success. Unique constraints arbitrate concurrent submissions. T2 claims one conversation with SKIP LOCKED and folds only the contiguous producer prefix. Persist buffered disposition separately from application progress.
+- Resolve a conflict between Phase 0 quarantine-and-advance and Phase 1 safety by blocking a terminal conversation. After two seconds expose missing sequence uncertainty and preserve later inputs buffered. Do not project across missing lifecycle prerequisites. Use a single registered sequencer. Keep draining and idle lifecycle clocks separate from future compliance deadlines.
+- Use hashed local bearer keys for two tenants, composite database references and scoped transactions. Local operator is trusted. No production identity claim. Typed JSON equality for the restricted schema replaces general canonical hashing. No real data.
+- Test clean/repeated migrations, isolation, HTTP validation, races, retries, transitions, gaps, rollback and process termination against isolated real PostgreSQL. Require 1,000 unique receipts plus 100 retries, exact per-conversation projections, no duplicate effects or unexpected failures, then collect descriptive timings. Run formatting, vet, tests, race and build.
+- Risks include lock contention, clock drift, lost producer sequences, crash before retry accounting and database availability. Docker daemon initially unavailable. Use isolated native PostgreSQL if necessary. No Git operations.

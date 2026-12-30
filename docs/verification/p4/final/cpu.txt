@@ -1,0 +1,27 @@
+File: probe
+Type: cpu
+Time: 2026-12-29 22:39:31 IST
+Duration: 1.01s, Total samples = 780ms (77.59%)
+Showing nodes accounting for 780ms, 100% of 780ms total
+Showing top 20 nodes out of 207
+      flat  flat%   sum%        cum   cum%
+     400ms 51.28% 51.28%      400ms 51.28%  syscall.rawsyscalln
+     110ms 14.10% 65.38%      110ms 14.10%  runtime.kevent
+     110ms 14.10% 79.49%      110ms 14.10%  runtime.pthread_cond_wait
+      40ms  5.13% 84.62%       40ms  5.13%  runtime.pthread_cond_signal
+      30ms  3.85% 88.46%       30ms  3.85%  runtime.usleep
+      10ms  1.28% 89.74%       10ms  1.28%  internal/bytealg.MakeNoZero
+      10ms  1.28% 91.03%       10ms  1.28%  runtime.(*moduledata).textAddr
+      10ms  1.28% 92.31%       10ms  1.28%  runtime.bool2int
+      10ms  1.28% 93.59%       10ms  1.28%  runtime.concatstrings
+      10ms  1.28% 94.87%       10ms  1.28%  runtime.libcCall
+      10ms  1.28% 96.15%       10ms  1.28%  runtime.madvise
+      10ms  1.28% 97.44%       20ms  2.56%  runtime.nanotime1
+      10ms  1.28% 98.72%       10ms  1.28%  runtime.stackpoolalloc
+      10ms  1.28%   100%       10ms  1.28%  runtime.sweepone
+         0     0%   100%       30ms  3.85%  bufio.(*Reader).Peek
+         0     0%   100%       30ms  3.85%  bufio.(*Reader).fill
+         0     0%   100%       20ms  2.56%  bufio.(*Writer).Flush
+         0     0%   100%       30ms  3.85%  encoding/json.(*Decoder).Decode
+         0     0%   100%       30ms  3.85%  encoding/json.(*Decoder).Token
+         0     0%   100%       20ms  2.56%  encoding/json.(*Decoder).readValue

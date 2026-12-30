@@ -1,0 +1,22 @@
+
+> browser
+> node tests/browser.mjs
+
+overview OK
+monitor OK
+Live correction during disconnect recovered
+stale OK
+deadline OK
+B [ 'I1 · Unsupported guarantee v1', 'I4 · Universal coverage v1' ] [ 'CONFIRMED', 'INDETERMINATE' ]
+C [ 'I1 · Unsupported guarantee v1' ] [ 'CONFIRMED' ]
+D [] []
+A [ 'I1 · Unsupported guarantee v1', 'I4 · Universal coverage v1' ] [ 'CONFIRMED', 'INDETERMINATE' ]
+replay OK
+alternative OK
+history OK
+policies OK
+research OK
+infrastructure OK
+degraded OK
+mobile OK
+PASS authentication, SSE resume, revision, replay, service recovery, tenant denial, mobile

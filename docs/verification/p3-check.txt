@@ -1,0 +1,315 @@
+Private cluster: /tmp/sentinel.ulu7WN7Y
+waiting for server to start.... done
+server started
+cd backend && go fmt ./... && go vet ./... && go test -count=1 ./... && go build ./...
+cmd/sentinel/main.go
+internal/api/api.go
+internal/api/stream.go
+internal/store/compliance.go
+internal/store/jobs.go
+internal/store/store.go
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	1.209s
+ok  	sentinel/internal/core	2.083s
+ok  	sentinel/internal/engine	1.608s
+ok  	sentinel/internal/integration	2.533s
+?   	sentinel/internal/store	[no test files]
+?   	sentinel/internal/workload	[no test files]
+/Library/Developer/CommandLineTools/usr/bin/make integration race acceptance
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=508 pending_final=0
+    acceptance_test.go:58: http_us=2361/6385/8919 unique/s=2385.51 drain/s=1809.53 submit=419.196917ms drain=552.628375ms
+    acceptance_test.go:66: commit_to_commit_us {152036,276917,286595}
+    acceptance_test.go:68: fold_us {670,1435,2265} receipt_to_finished_us {152322,277063,286958}
+--- PASS: TestAcceptance (5.55s)
+=== RUN   TestExtraWorkloads
+=== RUN   TestExtraWorkloads/conflict
+=== RUN   TestExtraWorkloads/concurrent
+=== RUN   TestExtraWorkloads/gap
+=== RUN   TestExtraWorkloads/reorder
+=== RUN   TestExtraWorkloads/interrupt
+--- PASS: TestExtraWorkloads (2.42s)
+    --- PASS: TestExtraWorkloads/conflict (0.09s)
+    --- PASS: TestExtraWorkloads/concurrent (0.08s)
+    --- PASS: TestExtraWorkloads/gap (2.10s)
+    --- PASS: TestExtraWorkloads/reorder (0.09s)
+    --- PASS: TestExtraWorkloads/interrupt (0.06s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.57s)
+=== RUN   TestSchema
+--- PASS: TestSchema (0.08s)
+=== RUN   TestContended
+--- PASS: TestContended (0.08s)
+=== RUN   TestOrdering
+--- PASS: TestOrdering (5.09s)
+=== RUN   TestSkipLockedConversation
+--- PASS: TestSkipLockedConversation (0.05s)
+=== RUN   TestMigration001
+--- PASS: TestMigration001 (0.10s)
+=== RUN   TestPolicyAPI
+--- PASS: TestPolicyAPI (0.07s)
+=== RUN   TestPhase2Races
+--- PASS: TestPhase2Races (0.18s)
+=== RUN   TestCoverageRepair
+--- PASS: TestCoverageRepair (0.07s)
+=== RUN   TestWindowExemptions
+--- PASS: TestWindowExemptions (0.06s)
+=== RUN   TestComplianceCrashes
+=== RUN   TestComplianceCrashes/before_revision
+=== RUN   TestComplianceCrashes/after_revision
+=== RUN   TestComplianceCrashes/after_evidence
+=== RUN   TestComplianceCrashes/after_alert
+=== RUN   TestComplianceCrashes/after_transition
+=== RUN   TestComplianceCrashes/before_commit
+=== RUN   TestComplianceCrashes/after_commit
+=== RUN   TestComplianceCrashes/during_deadline
+=== RUN   TestComplianceCrashes/after_deadline
+--- PASS: TestComplianceCrashes (0.83s)
+    --- PASS: TestComplianceCrashes/before_revision (0.09s)
+    --- PASS: TestComplianceCrashes/after_revision (0.09s)
+    --- PASS: TestComplianceCrashes/after_evidence (0.13s)
+    --- PASS: TestComplianceCrashes/after_alert (0.09s)
+    --- PASS: TestComplianceCrashes/after_transition (0.09s)
+    --- PASS: TestComplianceCrashes/before_commit (0.09s)
+    --- PASS: TestComplianceCrashes/after_commit (0.09s)
+    --- PASS: TestComplianceCrashes/during_deadline (0.09s)
+    --- PASS: TestComplianceCrashes/after_deadline (0.08s)
+=== RUN   TestDeadlineGap
+--- PASS: TestDeadlineGap (0.06s)
+=== RUN   TestBlockedDeadline
+2026/12/29 15:06:38 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=1db23e1a-753f-40a5-a12d-bdafae7b2533 position=3 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestBlockedDeadline (0.06s)
+=== RUN   TestRevisionAuthority
+--- PASS: TestRevisionAuthority (0.09s)
+=== RUN   TestIndependentAlerts
+--- PASS: TestIndependentAlerts (0.07s)
+=== RUN   TestLateFinalAndCoverage
+--- PASS: TestLateFinalAndCoverage (0.06s)
+=== RUN   TestPhase2Acceptance
+    phase2_test.go:230: transaction n=1000 ns 1629375/5283000/8080958
+    phase2_test.go:230: detector n=7040 ns 3375/9958/23375
+    phase2_test.go:230: alert_write n=170 ns 173084/982208/1794750
+    phase2_test.go:233: 1000 unique, 100 retries, pending after POST 844, submit 191.991917ms, drain 559.354083ms, throughput 1787.8/s, http_us 1134/2643/7996
+    phase2_test.go:247: fold 1000 {1314,4631,7559}
+    phase2_test.go:247: correction 40 {1993,5740,10406}
+    phase2_test.go:247: lateness 80 {31630,39208,39525}
+    phase2_test.go:247: receipt 1000 {243749,417218,458581}
+    phase2_test.go:247: commit 1000 {243229,416956,458325}
+--- PASS: TestPhase2Acceptance (0.69s)
+=== RUN   TestCrashWindows
+=== RUN   TestCrashWindows/before_accept
+=== RUN   TestCrashWindows/after_accept
+=== RUN   TestCrashWindows/before_fold
+=== RUN   TestCrashWindows/before_commit
+=== RUN   TestCrashWindows/after_commit
+--- PASS: TestCrashWindows (0.32s)
+    --- PASS: TestCrashWindows/before_accept (0.07s)
+    --- PASS: TestCrashWindows/after_accept (0.07s)
+    --- PASS: TestCrashWindows/before_fold (0.07s)
+    --- PASS: TestCrashWindows/before_commit (0.07s)
+    --- PASS: TestCrashWindows/after_commit (0.06s)
+=== RUN   TestRetryAndPoison
+2026/12/29 15:06:39 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=f4409248-216d-4278-a164-d03b06ce2660 position=1 attempt=1 category=transient_fold status=retry
+2026/12/29 15:06:39 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=f4409248-216d-4278-a164-d03b06ce2660 position=1 attempt=2 category=transient_fold status=retry
+2026/12/29 15:06:39 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=f4409248-216d-4278-a164-d03b06ce2660 position=1 attempt=3 category=transient_fold status=terminal
+2026/12/29 15:06:39 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=24b2a091-7c95-4a56-9cb0-09db9b4781be position=2 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestRetryAndPoison (0.06s)
+=== RUN   TestCancellation
+--- PASS: TestCancellation (0.06s)
+=== RUN   TestDatabaseOutage
+2026/12/29 15:06:40 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 15:06:40 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 15:06:40 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 15:06:40 WARN worker unavailable category=transaction delay=50ms
+--- PASS: TestDatabaseOutage (0.49s)
+=== RUN   TestAbortedTransactionRetry
+2026/12/29 15:06:40 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=76cf56f3-34a4-41ec-9c4c-aaa45bb377a9 position=1 attempt=1 category=transient_fold status=retry
+--- PASS: TestAbortedTransactionRetry (0.12s)
+=== RUN   TestEngineering
+=== RUN   TestEngineering/A
+=== RUN   TestEngineering/B
+=== RUN   TestEngineering/C
+=== RUN   TestEngineering/guarantee_quote
+=== RUN   TestEngineering/guarantee_unclear
+=== RUN   TestEngineering/guarantee_catalog
+=== RUN   TestEngineering/guarantee_reopen
+=== RUN   TestEngineering/guarantee_unknown
+=== RUN   TestEngineering/guarantee_question
+=== RUN   TestEngineering/guarantee_sale
+=== RUN   TestEngineering/D
+=== RUN   TestEngineering/E
+=== RUN   TestEngineering/opening_boundary
+=== RUN   TestEngineering/opening_outside
+=== RUN   TestEngineering/opening_ambiguous
+=== RUN   TestEngineering/opening_short
+=== RUN   TestEngineering/opening_partial
+=== RUN   TestEngineering/opening_recant
+=== RUN   TestEngineering/opening_no_coverage
+=== RUN   TestEngineering/opening_late_proof
+=== RUN   TestEngineering/consent_missing
+=== RUN   TestEngineering/consent_terms
+=== RUN   TestEngineering/consent_request
+=== RUN   TestEngineering/consent_no_terms
+=== RUN   TestEngineering/consent_withdraw
+=== RUN   TestEngineering/consent_late
+=== RUN   TestEngineering/consent_ambiguous
+=== RUN   TestEngineering/consent_same_time
+=== RUN   TestEngineering/consent_corrected
+=== RUN   TestEngineering/consent_quote
+=== RUN   TestEngineering/cover_all
+=== RUN   TestEngineering/cover_exception
+=== RUN   TestEngineering/cover_mix
+=== RUN   TestEngineering/cover_uncertain
+=== RUN   TestEngineering/cover_quote
+=== RUN   TestEngineering/cover_question
+=== RUN   TestEngineering/cover_hedge
+=== RUN   TestEngineering/cover_speaker
+=== RUN   TestEngineering/cover_partial
+=== RUN   TestEngineering/cover_repair
+=== RUN   TestEngineering/F
+=== RUN   TestEngineering/G
+=== RUN   TestEngineering/verify_word
+=== RUN   TestEngineering/verify_hindi
+=== RUN   TestEngineering/verify_tie
+=== RUN   TestEngineering/verify_late_proof
+=== RUN   TestEngineering/verify_unknown
+=== RUN   TestEngineering/verify_partial
+=== RUN   TestEngineering/verify_customer
+=== RUN   TestEngineering/verify_no_action
+=== RUN   TestEngineering/secret_direct
+=== RUN   TestEngineering/secret_warning
+=== RUN   TestEngineering/secret_role
+=== RUN   TestEngineering/secret_quote
+=== RUN   TestEngineering/secret_unknown
+=== RUN   TestEngineering/secret_partial
+=== RUN   TestEngineering/secret_hindi
+=== RUN   TestEngineering/secret_polite
+=== RUN   TestEngineering/secret_reattribute
+=== RUN   TestEngineering/secret_inapp
+=== RUN   TestEngineering/abuse_direct
+=== RUN   TestEngineering/abuse_report
+=== RUN   TestEngineering/abuse_sarcasm
+=== RUN   TestEngineering/abuse_customer
+=== RUN   TestEngineering/abuse_speaker
+=== RUN   TestEngineering/abuse_normalized
+=== RUN   TestEngineering/abuse_denial
+=== RUN   TestEngineering/abuse_quoted
+=== RUN   TestEngineering/abuse_unknown
+=== RUN   TestEngineering/abuse_review
+=== RUN   TestEngineering/close_absent
+=== RUN   TestEngineering/close_at_start
+=== RUN   TestEngineering/close_early
+=== RUN   TestEngineering/close_incomplete
+=== RUN   TestEngineering/close_ambiguous
+=== RUN   TestEngineering/close_review
+=== RUN   TestEngineering/close_unfinished
+=== RUN   TestEngineering/close_customer
+=== RUN   TestEngineering/close_no_end
+=== RUN   TestEngineering/close_boundary
+=== NAME  TestEngineering
+    scenarios_test.go:110: passed map[en:38 hi:21 mix:21] map[F1:10 F2:10 I1:10 I2:10 I3:10 I4:10 S1:10 S2:10]
+--- PASS: TestEngineering (0.33s)
+    --- PASS: TestEngineering/A (0.02s)
+    --- PASS: TestEngineering/B (0.00s)
+    --- PASS: TestEngineering/C (0.00s)
+    --- PASS: TestEngineering/guarantee_quote (0.00s)
+    --- PASS: TestEngineering/guarantee_unclear (0.00s)
+    --- PASS: TestEngineering/guarantee_catalog (0.00s)
+    --- PASS: TestEngineering/guarantee_reopen (0.01s)
+    --- PASS: TestEngineering/guarantee_unknown (0.00s)
+    --- PASS: TestEngineering/guarantee_question (0.00s)
+    --- PASS: TestEngineering/guarantee_sale (0.00s)
+    --- PASS: TestEngineering/D (0.00s)
+    --- PASS: TestEngineering/E (0.00s)
+    --- PASS: TestEngineering/opening_boundary (0.00s)
+    --- PASS: TestEngineering/opening_outside (0.00s)
+    --- PASS: TestEngineering/opening_ambiguous (0.00s)
+    --- PASS: TestEngineering/opening_short (0.00s)
+    --- PASS: TestEngineering/opening_partial (0.00s)
+    --- PASS: TestEngineering/opening_recant (0.00s)
+    --- PASS: TestEngineering/opening_no_coverage (0.00s)
+    --- PASS: TestEngineering/opening_late_proof (0.00s)
+    --- PASS: TestEngineering/consent_missing (0.00s)
+    --- PASS: TestEngineering/consent_terms (0.00s)
+    --- PASS: TestEngineering/consent_request (0.00s)
+    --- PASS: TestEngineering/consent_no_terms (0.00s)
+    --- PASS: TestEngineering/consent_withdraw (0.00s)
+    --- PASS: TestEngineering/consent_late (0.00s)
+    --- PASS: TestEngineering/consent_ambiguous (0.00s)
+    --- PASS: TestEngineering/consent_same_time (0.00s)
+    --- PASS: TestEngineering/consent_corrected (0.01s)
+    --- PASS: TestEngineering/consent_quote (0.00s)
+    --- PASS: TestEngineering/cover_all (0.00s)
+    --- PASS: TestEngineering/cover_exception (0.00s)
+    --- PASS: TestEngineering/cover_mix (0.00s)
+    --- PASS: TestEngineering/cover_uncertain (0.00s)
+    --- PASS: TestEngineering/cover_quote (0.00s)
+    --- PASS: TestEngineering/cover_question (0.00s)
+    --- PASS: TestEngineering/cover_hedge (0.00s)
+    --- PASS: TestEngineering/cover_speaker (0.00s)
+    --- PASS: TestEngineering/cover_partial (0.00s)
+    --- PASS: TestEngineering/cover_repair (0.00s)
+    --- PASS: TestEngineering/F (0.00s)
+    --- PASS: TestEngineering/G (0.00s)
+    --- PASS: TestEngineering/verify_word (0.00s)
+    --- PASS: TestEngineering/verify_hindi (0.00s)
+    --- PASS: TestEngineering/verify_tie (0.00s)
+    --- PASS: TestEngineering/verify_late_proof (0.00s)
+    --- PASS: TestEngineering/verify_unknown (0.00s)
+    --- PASS: TestEngineering/verify_partial (0.00s)
+    --- PASS: TestEngineering/verify_customer (0.00s)
+    --- PASS: TestEngineering/verify_no_action (0.00s)
+    --- PASS: TestEngineering/secret_direct (0.00s)
+    --- PASS: TestEngineering/secret_warning (0.00s)
+    --- PASS: TestEngineering/secret_role (0.00s)
+    --- PASS: TestEngineering/secret_quote (0.00s)
+    --- PASS: TestEngineering/secret_unknown (0.00s)
+    --- PASS: TestEngineering/secret_partial (0.00s)
+    --- PASS: TestEngineering/secret_hindi (0.00s)
+    --- PASS: TestEngineering/secret_polite (0.00s)
+    --- PASS: TestEngineering/secret_reattribute (0.00s)
+    --- PASS: TestEngineering/secret_inapp (0.00s)
+    --- PASS: TestEngineering/abuse_direct (0.00s)
+    --- PASS: TestEngineering/abuse_report (0.00s)
+    --- PASS: TestEngineering/abuse_sarcasm (0.00s)
+    --- PASS: TestEngineering/abuse_customer (0.00s)
+    --- PASS: TestEngineering/abuse_speaker (0.00s)
+    --- PASS: TestEngineering/abuse_normalized (0.00s)
+    --- PASS: TestEngineering/abuse_denial (0.00s)
+    --- PASS: TestEngineering/abuse_quoted (0.00s)
+    --- PASS: TestEngineering/abuse_unknown (0.00s)
+    --- PASS: TestEngineering/abuse_review (0.00s)
+    --- PASS: TestEngineering/close_absent (0.00s)
+    --- PASS: TestEngineering/close_at_start (0.00s)
+    --- PASS: TestEngineering/close_early (0.00s)
+    --- PASS: TestEngineering/close_incomplete (0.00s)
+    --- PASS: TestEngineering/close_ambiguous (0.00s)
+    --- PASS: TestEngineering/close_review (0.00s)
+    --- PASS: TestEngineering/close_unfinished (0.00s)
+    --- PASS: TestEngineering/close_customer (0.00s)
+    --- PASS: TestEngineering/close_no_end (0.00s)
+    --- PASS: TestEngineering/close_boundary (0.00s)
+PASS
+ok  	sentinel/internal/integration	17.886s
+cd backend && INTEGRATION=1 go test -count=1 -race ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	1.529s
+ok  	sentinel/internal/core	2.477s
+ok  	sentinel/internal/engine	1.983s
+ok  	sentinel/internal/integration	21.888s
+?   	sentinel/internal/store	[no test files]
+?   	sentinel/internal/workload	[no test files]
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestAcceptance$'
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=580 pending_final=0
+    acceptance_test.go:58: http_us=1260/3499/5422 unique/s=3727.44 drain/s=2156.20 submit=268.280625ms drain=463.778333ms
+    acceptance_test.go:66: commit_to_commit_us {159008,263341,294747}
+    acceptance_test.go:68: fold_us {828,2071,3770} receipt_to_finished_us {159119,263629,295321}
+--- PASS: TestAcceptance (5.36s)
+PASS
+ok  	sentinel/internal/integration	5.885s
+waiting for server to shut down.... done
+server stopped

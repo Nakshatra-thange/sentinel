@@ -1,0 +1,147 @@
+Private cluster: /tmp/sentinel.bzG2DHmv
+waiting for server to start.... done
+server started
+=== RUN   TestDense4
+    profile4_test.go:131: DENSE4 8 1 8307 83 1 9
+    profile4_test.go:131: DENSE4 8 2 10321 81 1 9
+    profile4_test.go:131: DENSE4 8 3 6880 81 1 9
+    profile4_test.go:131: DENSE4 8 4 6875 81 1 9
+    profile4_test.go:131: DENSE4 8 5 6583 81 1 9
+    profile4_test.go:135: LEDGER4 8 556 192484
+    profile4_test.go:136: MATCH4 556 c91a757ed04e16eaf9827a7a11e2e6e410ffa216f01078a4cd6f3f882bbe1208 81373 false
+    profile4_test.go:136: MATCH4 556 c91a757ed04e16eaf9827a7a11e2e6e410ffa216f01078a4cd6f3f882bbe1208 79285 false
+    profile4_test.go:131: DENSE4 32 1 21623 203 4 33
+    profile4_test.go:131: DENSE4 32 2 17804 201 4 33
+    profile4_test.go:131: DENSE4 32 3 19796 201 4 33
+    profile4_test.go:131: DENSE4 32 4 17446 201 4 33
+    profile4_test.go:131: DENSE4 32 5 20190 201 4 33
+    profile4_test.go:135: LEDGER4 32 2992 889209
+    profile4_test.go:136: MATCH4 2992 40f6cb4a570e3f089071ec2fa6f648b62820952d806fe2ad1cd4411e8a423576 516662 false
+    profile4_test.go:136: MATCH4 2992 40f6cb4a570e3f089071ec2fa6f648b62820952d806fe2ad1cd4411e8a423576 420791 false
+    profile4_test.go:131: DENSE4 128 1 79491 683 16 129
+    profile4_test.go:131: DENSE4 128 2 98842 681 16 129
+    profile4_test.go:131: DENSE4 128 3 80527 681 16 129
+    profile4_test.go:131: DENSE4 128 4 99528 681 16 129
+    profile4_test.go:131: DENSE4 128 5 79680 681 16 129
+    profile4_test.go:135: LEDGER4 128 30016 7985794
+    profile4_test.go:136: MATCH4 30016 372650587d761b3509ff7ad7357a8826ab90d8bacb05b02abdf4756400a1a64d 4091712 false
+    profile4_test.go:136: MATCH4 30016 372650587d761b3509ff7ad7357a8826ab90d8bacb05b02abdf4756400a1a64d 4115205 false
+--- PASS: TestDense4 (13.95s)
+=== RUN   TestService4
+INFO:     Started server process [96782]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+INFO:     Started server process [96788]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+    service4_test.go:98: RESTART4 287.331875ms 11 11
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.01}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.1}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.04}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.05}
+{"event": "inference", "mode": "fixture", "ms": 0.03}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+{"event": "inference", "mode": "fixture", "ms": 0.02}
+    service4_test.go:109: SERVICE4 12.517875ms 3.656863291s 1 malformed terminal, 1 retry, 100 accepted
+    service4_test.go:110: MATCH4 2130 6d5b94bfd8825e3103e5b3a9efb558059e24a35f5fa767c4d68bcf331890425b 376149 false
+    service4_test.go:110: MATCH4 2130 6d5b94bfd8825e3103e5b3a9efb558059e24a35f5fa767c4d68bcf331890425b 319151 false
+--- PASS: TestService4 (5.14s)
+PASS
+ok  	sentinel/internal/integration	20.438s
+waiting for server to shut down.... done
+server stopped

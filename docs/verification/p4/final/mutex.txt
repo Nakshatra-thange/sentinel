@@ -1,0 +1,27 @@
+File: probe
+Type: delay
+Time: 2026-12-29 22:39:32 IST
+Showing nodes accounting for 8.77ms, 100% of 8.77ms total
+Dropped 160 nodes (cum <= 0.04ms)
+Showing top 20 nodes out of 130
+      flat  flat%   sum%        cum   cum%
+    5.71ms 65.02% 65.02%     5.71ms 65.02%  runtime.unlock (inline)
+    2.68ms 30.56% 95.58%     2.68ms 30.56%  sync.(*Mutex).Unlock
+    0.39ms  4.42%   100%     0.39ms  4.42%  runtime._LostContendedRuntimeLock
+         0     0%   100%     0.04ms   0.5%  bufio.(*Writer).Flush
+         0     0%   100%     0.30ms  3.42%  encoding/json.(*encodeState).marshal
+         0     0%   100%     0.30ms  3.42%  encoding/json.(*encodeState).reflectValue
+         0     0%   100%     0.30ms  3.42%  encoding/json.Marshal
+         0     0%   100%     0.28ms  3.14%  encoding/json.typeEncoder.OnceValue[go.shape.func].func3 (partial-inline)
+         0     0%   100%     0.24ms  2.78%  encoding/json.typeEncoder.func2
+         0     0%   100%     0.61ms  6.98%  github.com/jackc/pgx/v5.(*Conn).BeginTx
+         0     0%   100%     0.93ms 10.61%  github.com/jackc/pgx/v5.(*Conn).Exec
+         0     0%   100%     0.04ms  0.51%  github.com/jackc/pgx/v5.(*Conn).Query
+         0     0%   100%     0.87ms  9.94%  github.com/jackc/pgx/v5.(*baseRows).Close
+         0     0%   100%     0.12ms  1.38%  github.com/jackc/pgx/v5.(*baseRows).Next
+         0     0%   100%     0.85ms  9.69%  github.com/jackc/pgx/v5.(*connRow).Scan
+         0     0%   100%     0.22ms  2.55%  github.com/jackc/pgx/v5.(*dbTx).Commit
+         0     0%   100%     0.09ms  1.08%  github.com/jackc/pgx/v5.(*dbTx).Exec
+         0     0%   100%     0.04ms  0.51%  github.com/jackc/pgx/v5.(*dbTx).Query
+         0     0%   100%     0.04ms  0.51%  github.com/jackc/pgx/v5.(*dbTx).QueryRow
+         0     0%   100%     1.81ms 20.68%  github.com/jackc/pgx/v5.BeginFunc

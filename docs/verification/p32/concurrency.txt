@@ -1,0 +1,9 @@
+0 serial 18.85
+0 two 33.66
+0 batch4 21.87
+1 two 32.68
+1 batch4 33.55
+1 serial 29.34
+2 batch4 43.91
+2 serial 30.22
+2 two 35.32

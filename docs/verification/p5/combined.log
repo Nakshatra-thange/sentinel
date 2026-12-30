@@ -1,0 +1,79 @@
+sh scripts/verify5.sh
+Verification directory /tmp/sentinel-check.o4zp384S
+sh scripts/verify4.sh
+Verification output /tmp/sentinel-check.o4zp384S/backend
+sh -c cd backend && test -z "$(gofmt -l cmd internal)" && go vet ./... && go build ./... exit=0
+sh scripts/native.sh make replay4 exit=0
+env TRACE4=1 sh scripts/native.sh make timing4 exit=0
+sh scripts/native.sh make dense4 exit=0
+sh scripts/native.sh make accept4 exit=0
+env TRACE4=1 sh scripts/native.sh make faults4 exit=0
+env TRACE4=1 sh scripts/native.sh make service4 exit=0
+make verify32 exit=0
+env TRACE4=1 sh scripts/native.sh make audio32 exit=0
+make quality32 exit=0
+sh -c grep "^QUALITY|" "$1" >"$2/rows";grep "^QUALITY|" docs/verification/p32/quality.txt >"$2/expected";cmp "$2/rows" "$2/expected" sh /tmp/sentinel-check.o4zp384S/backend/quality.txt /tmp/sentinel-check.o4zp384S/backend exit=0
+af25e1a60412425d1aa9b26ae8a979c35191cf62b2730baba7e0ff9161fedfbc
+cases.psv: OK
+provenance.json: OK
+raw.jsonl: OK
+predictions.jsonl: OK
+results.json: OK
+schedules.json: OK
+{'Rules': {'n': 48, 'tp': 0, 'fp': 0, 'tn': 24, 'fn': 24, 'ap': 0, 'an': 0, 'P': None, 'R': 0.0, 'F1': 0.0, 'specificity': 1.0, 'coverage': 1.0, 'abstain': 0.0}, 'Original NLI': {'n': 48, 'tp': 5, 'fp': 1, 'tn': 21, 'fn': 13, 'ap': 6, 'an': 2, 'P': 0.8333333333333334, 'R': 0.20833333333333334, 'F1': 0.3333333333333333, 'specificity': 0.875, 'coverage': 0.8333333333333334, 'abstain': 0.16666666666666666}, 'Original hybrid': {'n': 48, 'tp': 5, 'fp': 1, 'tn': 21, 'fn': 13, 'ap': 6, 'an': 2, 'P': 0.8333333333333334, 'R': 0.20833333333333334, 'F1': 0.3333333333333333, 'specificity': 0.875, 'coverage': 0.8333333333333334, 'abstain': 0.16666666666666666}, 'Multiview': {'n': 48, 'tp': 14, 'fp': 4, 'tn': 16, 'fn': 5, 'ap': 5, 'an': 4, 'P': 0.7777777777777778, 'R': 0.5833333333333334, 'F1': 0.6666666666666666, 'specificity': 0.6666666666666666, 'coverage': 0.8125, 'abstain': 0.1875}, 'Prior hybrid': {'n': 48, 'tp': 14, 'fp': 4, 'tn': 16, 'fn': 5, 'ap': 5, 'an': 4, 'P': 0.7777777777777778, 'R': 0.5833333333333334, 'F1': 0.6666666666666666, 'specificity': 0.6666666666666666, 'coverage': 0.8125, 'abstain': 0.1875}, 'Targeted': {'n': 48, 'tp': 13, 'fp': 4, 'tn': 16, 'fn': 6, 'ap': 5, 'an': 4, 'P': 0.7647058823529411, 'R': 0.5416666666666666, 'F1': 0.6341463414634146, 'specificity': 0.6666666666666666, 'coverage': 0.8125, 'abstain': 0.1875}} {'P': [0.5384615384615384, 0.9473684210526315], 'R': [0.3333333333333333, 0.75], 'F1': [0.4375, 0.7894736842105263], 'specificity': [0.47619047619047616, 0.85], 'coverage': [0.6875, 0.9166666666666666], 'abstain': [0.08333333333333333, 0.3125]} {'Sticky': {'early': 4, 'falseEarly': 3, 'wrong': 5, 'retracted': 0, 'miss': 0, 'first': '1s (n=9)', 'confirmation': '5.0s (n=4)'}, 'First final': {'early': 0, 'falseEarly': 0, 'wrong': 2, 'retracted': 0, 'miss': 1, 'first': '4s (n=5)', 'confirmation': '4s (n=3)'}, 'Current': {'early': 4, 'falseEarly': 3, 'wrong': 0, 'retracted': 5, 'miss': 0, 'first': '1s (n=9)', 'confirmation': '5.0s (n=4)'}}
+Predictions, schedules, analysis, dashboard and report match. Fresh timings in /tmp/sentinel-eval.rbd38dEQ
+
+> test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ code points preserve original script (1.135375ms)
+✔ insert and deletion (0.100292ms)
+✔ ignore duplicate, old and heartbeat (0.165125ms)
+✔ discard stale fetch (0.091625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.54775
+
+> build
+> tsc --noEmit && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 1743 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.44 kB │ gzip:  0.29 kB
+dist/assets/index-DcWpQNEQ.css    5.64 kB │ gzip:  2.09 kB
+dist/assets/index-BGvw1Hcb.js   228.86 kB │ gzip: 72.32 kB
+✓ built in 1.34s
+
+> browser
+> node tests/browser.mjs
+
+overview OK
+monitor OK
+Live correction during disconnect recovered
+stale OK
+deadline OK
+B [ 'I4 · Universal coverage v1', 'I1 · Unsupported guarantee v1' ] [ 'INDETERMINATE', 'CONFIRMED' ]
+C [ 'I1 · Unsupported guarantee v1' ] [ 'CONFIRMED' ]
+D [] []
+A [ 'I1 · Unsupported guarantee v1', 'I4 · Universal coverage v1' ] [ 'CONFIRMED', 'INDETERMINATE' ]
+replay OK
+alternative OK
+history OK
+policies OK
+research OK
+infrastructure OK
+degraded OK
+mobile OK
+PASS authentication, SSE resume, revision, replay, service recovery, tenant denial, mobile
+Credential scan clean 594 files 4 nonempty local reference values
+Phase 5 local links resolved
+15 blocks checked structurally only
+Dashboard matches analysis

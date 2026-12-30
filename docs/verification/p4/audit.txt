@@ -1,0 +1,6 @@
+Linked local Python requests 8 stages ['alert_write', 'claim', 'deadline', 'http_ingest', 'journal_commit', 'model_request', 'schedule', 'sse_flush', 'validation_accepted', 'validation_obsolete', 'validation_unavailable', 'worker_commit']
+Unchanged classification decisions 168
+Recorded projection replay n=80 us 41749 46590 70286
+Phase 4 local links verified
+Exact provider credential matches: 0 across 424 files
+Amendment document local links resolved

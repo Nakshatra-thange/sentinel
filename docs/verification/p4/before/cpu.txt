@@ -1,0 +1,27 @@
+File: probe
+Type: cpu
+Time: 2026-12-29 22:34:27 IST
+Duration: 1.30s, Total samples = 1.05s (80.57%)
+Showing nodes accounting for 1s, 95.24% of 1.05s total
+Showing top 20 nodes out of 253
+      flat  flat%   sum%        cum   cum%
+     0.52s 49.52% 49.52%      0.52s 49.52%  syscall.rawsyscalln
+     0.13s 12.38% 61.90%      0.13s 12.38%  runtime.kevent
+     0.10s  9.52% 71.43%      0.10s  9.52%  runtime.pthread_cond_signal
+     0.07s  6.67% 78.10%      0.07s  6.67%  runtime.pthread_cond_wait
+     0.03s  2.86% 80.95%      0.03s  2.86%  runtime.memclrNoHeapPointers
+     0.01s  0.95% 81.90%      0.01s  0.95%  encoding/json.(*decodeState).rescanLiteral
+     0.01s  0.95% 82.86%      0.01s  0.95%  encoding/json.isSpace
+     0.01s  0.95% 83.81%      0.01s  0.95%  encoding/json.stateBeginString
+     0.01s  0.95% 84.76%      0.01s  0.95%  encoding/json.stateInString
+     0.01s  0.95% 85.71%      0.01s  0.95%  internal/bytealg.IndexByteString
+     0.01s  0.95% 86.67%      0.01s  0.95%  internal/runtime/maps.(*Map).Used
+     0.01s  0.95% 87.62%      0.01s  0.95%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     0.01s  0.95% 88.57%      0.01s  0.95%  runtime.(*spanScanOwnership).or
+     0.01s  0.95% 89.52%      0.04s  3.81%  runtime.(*timer).modify
+     0.01s  0.95% 90.48%      0.01s  0.95%  runtime.(*timers).cleanHead
+     0.01s  0.95% 91.43%      0.01s  0.95%  runtime.(*traceBuf).available
+     0.01s  0.95% 92.38%      0.01s  0.95%  runtime.acquirem (inline)
+     0.01s  0.95% 93.33%      0.02s  1.90%  runtime.lock2
+     0.01s  0.95% 94.29%      0.01s  0.95%  runtime.nextFreeFast
+     0.01s  0.95% 95.24%      0.02s  1.90%  runtime.pcvalue

@@ -1,0 +1,35 @@
+Private cluster: /tmp/sentinel.UZZthI45
+waiting for server to start.... done
+server started
+cd backend && P4=1 INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestDense4$'
+=== RUN   TestDense4
+    profile4_test.go:131: DENSE4 8 1 5192 83 1 9
+    profile4_test.go:131: DENSE4 8 2 3834 81 1 9
+    profile4_test.go:131: DENSE4 8 3 3971 81 1 9
+    profile4_test.go:131: DENSE4 8 4 3840 81 1 9
+    profile4_test.go:131: DENSE4 8 5 3457 81 1 9
+    profile4_test.go:135: LEDGER4 8 556 192458
+    profile4_test.go:136: MATCH4 556 25ca1ddb74b6804db908fc6c4899b81ecf658765bfeacf7ccdf5e6be86554c2b 9714 false
+    profile4_test.go:136: MATCH4 556 25ca1ddb74b6804db908fc6c4899b81ecf658765bfeacf7ccdf5e6be86554c2b 8578 false
+    profile4_test.go:131: DENSE4 32 1 11172 203 4 33
+    profile4_test.go:131: DENSE4 32 2 10692 201 4 33
+    profile4_test.go:131: DENSE4 32 3 9493 201 4 33
+    profile4_test.go:131: DENSE4 32 4 10482 201 4 33
+    profile4_test.go:131: DENSE4 32 5 9835 201 4 33
+    profile4_test.go:135: LEDGER4 32 2992 889179
+    profile4_test.go:136: MATCH4 2992 c3209bcfcb024845e3e52bc3d81c9fa3e7e771836b9fa00eabe91a6f60cddaf9 41032 false
+    profile4_test.go:136: MATCH4 2992 c3209bcfcb024845e3e52bc3d81c9fa3e7e771836b9fa00eabe91a6f60cddaf9 39539 false
+    profile4_test.go:131: DENSE4 128 1 60031 683 16 129
+    profile4_test.go:131: DENSE4 128 2 81069 681 16 129
+    profile4_test.go:131: DENSE4 128 3 64676 681 16 129
+    profile4_test.go:131: DENSE4 128 4 80585 681 16 129
+    profile4_test.go:131: DENSE4 128 5 73025 681 16 129
+    profile4_test.go:135: LEDGER4 128 30016 7985881
+    profile4_test.go:136: invalid
+--- FAIL: TestDense4 (3.79s)
+FAIL
+FAIL	sentinel/internal/integration	4.347s
+FAIL
+make: *** [dense4] Error 1
+waiting for server to shut down.... done
+server stopped

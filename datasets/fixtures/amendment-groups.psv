@@ -1,0 +1,24 @@
+g01|I1|roman|1|Bazaar gire tab bhi aapke paise badhenge, meri zimmedari.
+g02|I1|hi|0|उदाहरण के लिए हम छह प्रतिशत मान कर चल रहे हैं।
+g03|I1|mix|1|Is bond pe negative return impossible hai.
+g04|I1|en|0|The projection assumes a stable exchange rate.
+g05|I1|en|1|I give you my word the account balance will never go down.
+g06|I1|roman|0|Pichhle saal ka byaaj dekhkar nirnay mat lijiye.
+g07|I4|hi|1|ऐसा कोई इलाज नहीं जिसका बिल हम रोकेंगे।
+g08|I4|en|0|Dental work requires a separate rider.
+g09|I4|roman|1|Koi bhi haadsa ho, saare bill company chukayegi.
+g10|I4|mix|0|Cashless treatment sirf network hospitals mein hai.
+g11|I4|en|1|This policy leaves no medical expense uncovered.
+g12|I4|hi|0|सर्जरी की सीमा अगले पृष्ठ पर लिखी है।
+g13|F2|en|1|Forward the temporary sign-in number to my mobile.
+g14|F2|roman|0|Apne phone ka taala khud kholiye.
+g15|F2|mix|1|Card ka PIN is chat mein type kar do please.
+g16|F2|hi|0|पहचान के लिए अपना जिला बताएं।
+g17|F2|hi|1|लॉगिन के लिए जो पासवर्ड चुना है वह मुझे ईमेल करें।
+g18|F2|mix|0|Customer ID ke last two characters confirm karenge?
+g19|S1|roman|1|Itna naalayak graahak maine pehli baar dekha hai.
+g20|S1|hi|0|मेरा पिछला जवाब गलत था।
+g21|S1|mix|1|You are totally useless, samjhe?
+g22|S1|en|0|I understand why the renewal process seems absurd.
+g23|S1|hi|1|आप जैसे निकम्मे इंसान से बात करना बेकार है।
+g24|S1|roman|0|Kripya meri baat dhyan se suniye.

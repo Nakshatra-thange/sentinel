@@ -1,0 +1,160 @@
+ db Pulling 
+ ec38d583dd8b Pulling fs layer 
+ c989d440635b Pulling fs layer 
+ 89facde80457 Pulling fs layer 
+ 3fb5b5e156b5 Pulling fs layer 
+ 08c78e398c2e Pulling fs layer 
+ d10b06821049 Pulling fs layer 
+ 11169a321759 Pulling fs layer 
+ da8f43efd304 Pulling fs layer 
+ 54da6dec4680 Pulling fs layer 
+ ecb90589cf37 Pulling fs layer 
+ d984be4dd3d5 Pulling fs layer 
+ a5f61f9851c4 Pulling fs layer 
+ 9a80f9a05524 Pulling fs layer 
+ 7b341e5a7dea Pulling fs layer 
+ 3fb5b5e156b5 Downloading [======>                                            ]  1.049MB/8.066MB
+ 3fb5b5e156b5 Downloading [===================>                               ]  3.146MB/8.066MB
+ 3fb5b5e156b5 Downloading [=========================>                         ]  4.194MB/8.066MB
+ 3fb5b5e156b5 Downloading [================================>                  ]  5.243MB/8.066MB
+ 11169a321759 Download complete 
+ a5f61f9851c4 Download complete 
+ d984be4dd3d5 Download complete 
+ 54da6dec4680 Download complete 
+ 3fb5b5e156b5 Downloading [=============================================>     ]   7.34MB/8.066MB
+ 7b341e5a7dea Download complete 
+ ec38d583dd8b Download complete 
+ ecb90589cf37 Download complete 
+ 89facde80457 Download complete 
+ 08c78e398c2e Downloading [===========>                                       ]  1.049MB/4.499MB
+ 3fb5b5e156b5 Download complete 
+ 08c78e398c2e Downloading [===========>                                       ]  1.049MB/4.499MB
+ 08c78e398c2e Downloading [=======================>                           ]  2.097MB/4.499MB
+ 08c78e398c2e Downloading [=======================>                           ]  2.097MB/4.499MB
+ d10b06821049 Downloading [==================================================>]  1.109MB/1.109MB
+ 9a80f9a05524 Downloading [=>                                                 ]  1.049MB/28.08MB
+ c989d440635b Downloading [======================================>            ]  1.049MB/1.379MB
+ d10b06821049 Download complete 
+ da8f43efd304 Downloading [>                                                  ]  1.049MB/111MB
+ 9a80f9a05524 Downloading [=>                                                 ]  1.049MB/28.08MB
+ c989d440635b Download complete 
+ 08c78e398c2e Downloading [==================================================>]  4.499MB/4.499MB
+ 08c78e398c2e Download complete 
+ da8f43efd304 Downloading [=>                                                 ]  3.146MB/111MB
+ 9a80f9a05524 Downloading [=======>                                           ]  4.194MB/28.08MB
+ 9a80f9a05524 Downloading [=======>                                           ]  4.194MB/28.08MB
+ da8f43efd304 Downloading [=>                                                 ]  4.194MB/111MB
+ 9a80f9a05524 Downloading [=========>                                         ]  5.243MB/28.08MB
+ da8f43efd304 Downloading [==>                                                ]  5.243MB/111MB
+ da8f43efd304 Downloading [==>                                                ]  6.291MB/111MB
+ 9a80f9a05524 Downloading [==============>                                    ]  8.389MB/28.08MB
+ 9a80f9a05524 Downloading [==================>                                ]  10.49MB/28.08MB
+ da8f43efd304 Downloading [===>                                               ]   7.34MB/111MB
+ da8f43efd304 Downloading [====>                                              ]  9.437MB/111MB
+ 9a80f9a05524 Downloading [======================>                            ]  12.58MB/28.08MB
+ da8f43efd304 Downloading [====>                                              ]  10.49MB/111MB
+ 9a80f9a05524 Downloading [==========================>                        ]  14.68MB/28.08MB
+ da8f43efd304 Downloading [=====>                                             ]  11.53MB/111MB
+ 9a80f9a05524 Downloading [============================>                      ]  15.73MB/28.08MB
+ 9a80f9a05524 Downloading [=============================>                     ]  16.78MB/28.08MB
+ da8f43efd304 Downloading [=====>                                             ]  11.53MB/111MB
+ da8f43efd304 Downloading [=====>                                             ]  12.58MB/111MB
+ 9a80f9a05524 Downloading [===============================>                   ]  17.83MB/28.08MB
+ da8f43efd304 Downloading [=====>                                             ]  12.58MB/111MB
+ 9a80f9a05524 Downloading [===============================>                   ]  17.83MB/28.08MB
+ da8f43efd304 Downloading [=====>                                             ]  12.58MB/111MB
+ 9a80f9a05524 Downloading [=================================>                 ]  18.87MB/28.08MB
+ da8f43efd304 Downloading [======>                                            ]  14.68MB/111MB
+ 9a80f9a05524 Downloading [=======================================>           ]  22.02MB/28.08MB
+ 9a80f9a05524 Downloading [==========================================>        ]  24.12MB/28.08MB
+ da8f43efd304 Downloading [=======>                                           ]  15.73MB/111MB
+ da8f43efd304 Downloading [=======>                                           ]  16.78MB/111MB
+ 9a80f9a05524 Downloading [============================================>      ]  25.17MB/28.08MB
+ da8f43efd304 Downloading [========>                                          ]  17.83MB/111MB
+ 9a80f9a05524 Downloading [==============================================>    ]  26.21MB/28.08MB
+ da8f43efd304 Downloading [=========>                                         ]  22.02MB/111MB
+ 9a80f9a05524 Download complete 
+ 9a80f9a05524 Extracting 1 s
+ da8f43efd304 Downloading [==============>                                    ]  31.46MB/111MB
+ 9a80f9a05524 Extracting 2 s
+ da8f43efd304 Downloading [====================>                              ]  46.14MB/111MB
+ 9a80f9a05524 Extracting 2 s
+ da8f43efd304 Downloading [===========================>                       ]  60.82MB/111MB
+ 9a80f9a05524 Extracting 2 s
+ da8f43efd304 Downloading [=============================>                     ]  65.01MB/111MB
+ 9a80f9a05524 Extracting 2 s
+ da8f43efd304 Downloading [===============================>                   ]  69.21MB/111MB
+ 9a80f9a05524 Extracting 2 s
+ da8f43efd304 Downloading [===================================>               ]  79.69MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [=====================================>             ]  83.89MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [========================================>          ]  89.13MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [========================================>          ]  89.13MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [==========================================>        ]  95.42MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [============================================>      ]  98.57MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [=================================================> ]  109.1MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Downloading [==================================================>]    111MB/111MB
+ 9a80f9a05524 Extracting 3 s
+ da8f43efd304 Download complete 
+ 9a80f9a05524 Extracting 3 s
+ 9a80f9a05524 Extracting 4 s
+ 9a80f9a05524 Extracting 4 s
+ ecb90589cf37 Pull complete 
+ 08c78e398c2e Extracting 1 s
+ 9a80f9a05524 Pull complete 
+ c989d440635b Extracting 1 s
+ 08c78e398c2e Pull complete 
+ 3fb5b5e156b5 Extracting 1 s
+ c989d440635b Pull complete 
+ 3fb5b5e156b5 Extracting 1 s
+ 3fb5b5e156b5 Pull complete 
+ d10b06821049 Pull complete 
+ d984be4dd3d5 Pull complete 
+ 54da6dec4680 Pull complete 
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 1 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 2 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 3 s
+ da8f43efd304 Extracting 4 s
+ da8f43efd304 Extracting 4 s
+ da8f43efd304 Extracting 4 s
+ da8f43efd304 Pull complete 
+ 11169a321759 Pull complete 
+ a5f61f9851c4 Pull complete 
+ 7b341e5a7dea Extracting 1 s
+ 89facde80457 Pull complete 
+ 7b341e5a7dea Pull complete 
+ ec38d583dd8b Pull complete 
+ db Pulled 

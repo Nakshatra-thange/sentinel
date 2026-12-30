@@ -1,0 +1,70 @@
+ Network sentinel31check42072_default  Creating
+ Network sentinel31check42072_default  Created
+ Volume "sentinel31check42072_data"  Creating
+ Volume "sentinel31check42072_data"  Created
+ Container sentinel31check42072-db-1  Creating
+ Container sentinel31check42072-db-1  Created
+ Container sentinel31check42072-db-1  Starting
+ Container sentinel31check42072-db-1  Started
+ Container sentinel31check42072-db-1  Waiting
+ Container sentinel31check42072-db-1  Healthy
+/var/run/postgresql:5432 - accepting connections
+cd backend && go run ./cmd/sentinel migrate
+cd backend && go run ./cmd/sentinel seed
+cd backend && go run ./cmd/sentinel policies
+sh scripts/process-smoke.sh
+{"status":"ok"}
+generated=60 unique_accepted=60 retries=12 conflicts=0
+processed=60 pending=0
+API and worker exited cleanly
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream|Phase3Capacity|Phase3Migration|Phase3Constraints|Phase3Fusion|Phase3Disconnect'
+=== RUN   TestFences
+--- PASS: TestFences (0.23s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.17s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.13s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (5.24s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (1.34s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.18s)
+    --- PASS: TestInferenceCrashes/after_commit (0.21s)
+    --- PASS: TestInferenceCrashes/claimed (0.23s)
+    --- PASS: TestInferenceCrashes/response (0.20s)
+    --- PASS: TestInferenceCrashes/output_written (0.17s)
+    --- PASS: TestInferenceCrashes/after_transition (0.17s)
+    --- PASS: TestInferenceCrashes/completed (0.17s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 102.104292ms
+--- PASS: TestPhase3Stream (0.26s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.22s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.16s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.14s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.51s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.29s)
+PASS
+ok  	sentinel/internal/integration	9.279s
+before restart 60
+ Container sentinel31check42072-db-1  Restarting
+ Container sentinel31check42072-db-1  Started
+ Container sentinel31check42072-db-1  Running
+ Container sentinel31check42072-db-1  Waiting
+ Container sentinel31check42072-db-1  Healthy
+after restart 60
+{"status":"ok"}
+expected 202 got 409
+ Container sentinel31check42072-db-1  Stopping
+ Container sentinel31check42072-db-1  Stopped

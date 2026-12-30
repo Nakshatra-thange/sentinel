@@ -1,0 +1,13 @@
+.audioenv/bin/ruff check inference
+All checks passed!
+.audioenv/bin/ruff format --check inference
+9 files already formatted
+.audioenv/bin/python -m pytest -q inference
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+.audioenv/lib/python3.12/site-packages/starlette/testclient.py:40
+  /Users/nakshatravijaythange/Downloads/sentinel/.audioenv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 0.41s

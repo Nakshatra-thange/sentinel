@@ -1,0 +1,1 @@
+make verify32 0

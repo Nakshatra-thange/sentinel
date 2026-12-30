@@ -1,0 +1,27 @@
+File: probe
+Type: alloc_space
+Time: 2026-12-29 22:34:28 IST
+Showing nodes accounting for 78.39MB, 71.27% of 109.98MB total
+Dropped 77 nodes (cum <= 0.55MB)
+Showing top 20 nodes out of 169
+      flat  flat%   sum%        cum   cum%
+   11.50MB 10.46% 10.46%    12.50MB 11.37%  encoding/json.(*scanner).error (inline)
+    8.51MB  7.74% 18.19%     8.51MB  7.74%  encoding/json.(*Decoder).refill
+    7.50MB  6.82% 25.01%       13MB 11.82%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Watch
+    6.50MB  5.91% 30.92%     6.50MB  5.91%  encoding/json.(*decodeState).literalStore
+       5MB  4.55% 35.47%        5MB  4.55%  encoding/json.NewDecoder (inline)
+    4.50MB  4.09% 39.56%     5.50MB  5.00%  context.AfterFunc
+    3.50MB  3.19% 42.75%     3.50MB  3.19%  runtime.mallocgc
+    3.50MB  3.18% 45.93%     3.50MB  3.18%  github.com/jackc/pgx/v5.(*Conn).getRows
+    3.50MB  3.18% 49.12%     3.50MB  3.18%  encoding/json.(*RawMessage).UnmarshalJSON
+    3.50MB  3.18% 52.30%     3.50MB  3.18%  encoding/json.Marshal
+    3.50MB  3.18% 55.48%    24.50MB 22.28%  encoding/json.(*Decoder).Token
+    2.88MB  2.62% 58.10%     2.88MB  2.62%  runtime/trace.(*traceMultiplexer).startLocked
+    2.50MB  2.28% 60.37%    16.01MB 14.56%  sentinel/internal/store.(*fold).revise
+    2.50MB  2.27% 62.65%     2.50MB  2.27%  sentinel/internal/store.(*fold).args (inline)
+       2MB  1.82% 64.47%        2MB  1.82%  github.com/jackc/pgx/v5.(*ExtendedQueryBuilder).reset
+    1.72MB  1.57% 66.03%     1.72MB  1.57%  runtime/pprof.StartCPUProfile
+    1.60MB  1.45% 67.49%     6.10MB  5.55%  sentinel/internal/workload.Options.Run.func1
+    1.50MB  1.36% 68.85%    46.52MB 42.29%  sentinel/internal/store.(*DB).Step.func1
+    1.50MB  1.36% 70.21%     1.50MB  1.36%  strings.FieldsFunc
+    1.17MB  1.06% 71.27%     1.70MB  1.54%  compress/flate.(*compressor).init

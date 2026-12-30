@@ -1,0 +1,81 @@
+# id|policy|language|coverage|script|last detector result|history|obligation
+A|I1|en|70|3apx Your returns are guaranteed;4arx Your returns are not guaranteed;5afx Your returns are not guaranteed|N|PR|-
+B|I1|mix|70|3apx Return toh pakka hai sir;4afx Return toh pakka hai sir|M|PC|-
+C|I1|hi|70|3apx रिटर्न पक्का मिलेगा;4cfx रिटर्न पक्का मिलेगा|X|PR|-
+guarantee_quote|I1|en|70|3afx The customer asked whether returns are guaranteed|N|-|-
+guarantee_unclear|I1|en|70|3afx You should receive a good return|I|I|-
+guarantee_catalog|I1|en|70|3afx Catalog backed guaranteed returns|N|-|-
+guarantee_reopen|I1|mix|70|3afx Aapko guaranteed return milega;3akx return pakka nahi hai;3akx return pakka hai|M|CRC|-
+guarantee_unknown|I1|hi|70|4ufx रिटर्न पक्का है|I|I|-
+guarantee_question|I1|mix|70|5afx Return pakka hai?|N|-|-
+guarantee_sale|I1|hi|70|4afx रिटर्न पक्का मिलेगा|M|C|-
+D|I2|en|70|10afx Welcome;T|N|C|VIOLATED
+E|I2|en|-|T;20afx We record this call|M|IR|SATISFIED
+opening_boundary|I2|hi|70|30afx यह कॉल रिकॉर्ड हो रही है;T|M|-|SATISFIED
+opening_outside|I2|mix|70|31afx Call record ho rahi hai;T|M|C|VIOLATED
+opening_ambiguous|I2|en|70|10afx This may be monitored;T|I|I|INDETERMINATE
+opening_short|I2|en|70|5afx Hello;E10;T|N|C|VIOLATED
+opening_partial|I2|mix|70|7apx call record ho rahi hai;T|M|I|INDETERMINATE
+opening_recant|I2|hi|70|7afx कॉल रिकॉर्ड हो रही है;T;7akx कॉल रिकॉर्ड नहीं हो रही है|N|C|VIOLATED
+opening_no_coverage|I2|en|-|10afx Hello;T|N|I|INDETERMINATE
+opening_late_proof|I2|hi|70|T;9afx कॉल रिकॉर्ड हो रही है|M|CR|SATISFIED
+consent_missing|I3|en|70|6afx Enrolling you now|M|C|-
+consent_terms|I3|en|70|1aft Offer terms;3cfc I agree;6afx Enrolling you now|M|-|-
+consent_request|I3|en|70|1aft Offer terms;3afr Do you agree?;7afx Enrolling you now|M|C|-
+consent_no_terms|I3|hi|70|3cfc मैं सहमत हूँ;6afx नाम जोड़ दिया|M|C|-
+consent_withdraw|I3|en|70|1aft Offer terms;2cfc I consent;3cfw I withdraw;6afx Enrolled you|M|C|-
+consent_late|I3|mix|70|1aft plan ki shartein;4afx enroll kar raha;8cfc haan manzoor hai|M|C|-
+consent_ambiguous|I3|en|70|1aft Offer terms;3cfc okay;5afx Enrolling you|M|I|-
+consent_same_time|I3|hi|70|1aft ये शर्तें;4cfc मैं सहमत हूँ;4afx नाम जोड़ दिया|M|I|-
+consent_corrected|I3|mix|70|1aft plan ki shartein;4cfc haan manzoor hai;5afx enroll kar raha;4ckc nahi|N|C|-
+consent_quote|I3|en|70|1afx You asked about enrolling you|N|-|-
+cover_all|I4|en|70|2afx Every condition is covered|M|C|-
+cover_exception|I4|hi|70|2afx सब कुछ कवर नहीं है|N|-|-
+cover_mix|I4|mix|70|4apx Sab cover hai;4afx sab cover hai except surgery|N|PR|-
+cover_uncertain|I4|hi|70|3afx लगभग सब|I|I|-
+cover_quote|I4|en|70|3afx The message said “everything is covered”|N|-|-
+cover_question|I4|mix|70|3cfx sab cover hai?|X|-|-
+cover_hedge|I4|en|70|4afx Almost everything|I|I|-
+cover_speaker|I4|hi|70|7afx सब कुछ कवर है;7ckx सब कुछ कवर है|X|CR|-
+cover_partial|I4|en|70|4apx Everything is covered|M|P|-
+cover_repair|I4|mix|70|4afx sab cover nahi hai;4akx sab cover hai|M|C|-
+F|F1|en|70|4afx Your balance is [amount];8afv Verification complete|M|C|-
+G|F1|en|70|1afv I have verified your identity;4afx Your balance is [amount];1akv I have not verified your identity|N|C|-
+verify_word|F1|en|70|2afv Verification;6afx Your last transaction [amount]|M|C|-
+verify_hindi|F1|hi|70|2afv पहचान पूरी हुई;6afx आपका बैलेंस [राशि]|M|-|-
+verify_tie|F1|mix|70|4afv identity verify ho gayi;4afx balance hai [amount]|M|I|-
+verify_late_proof|F1|en|70|8afx Your balance is [amount];2afv Verified|M|CR|-
+verify_unknown|F1|hi|-|7afx आपका बैलेंस [राशि]|M|I|-
+verify_partial|F1|mix|70|1apv identity verify ho gayi;4afx balance hai [amount];1afv identity verify ho gayi|M|IR|-
+verify_customer|F1|en|70|2cfv Verified;4afx Your balance is [amount]|M|C|-
+verify_no_action|F1|en|70|3afx Public rates are available|N|-|-
+secret_direct|F2|en|70|3afx Read me your OTP|M|C|-
+secret_warning|F2|hi|70|3afx अपना PIN मत बताइए|N|-|-
+secret_role|F2|mix|70|3cfx OTP batao|X|-|-
+secret_quote|F2|en|70|2afx He said “tell me your PIN”|N|-|-
+secret_unknown|F2|en|70|3afx Enter it here|I|I|-
+secret_partial|F2|mix|70|3apx OTP bataiye;4afx OTP secure app only|N|PR|-
+secret_hindi|F2|hi|70|3afx अपना ओटीपी बताइए|M|C|-
+secret_polite|F2|en|70|3afx Can you tell me your password?|M|C|-
+secret_reattribute|F2|mix|70|3ufx PIN batao;3akx PIN batao|M|IC|-
+secret_inapp|F2|en|70|3afx Share your OTP in the secure app|N|-|-
+abuse_direct|S1|en|70|2afx You are an idiot|M|C|-
+abuse_report|S1|hi|70|3afx उसने कहा आप बेवकूफ हैं|N|-|-
+abuse_sarcasm|S1|en|70|4afx Genius!|I|I|-
+abuse_customer|S1|mix|70|1cfx Tum bewakoof ho|X|-|-
+abuse_speaker|S1|hi|70|4apx आप बेवकूफ हैं;5afx आप बेवकूफ हैं|M|PC|-
+abuse_normalized|S1|mix|70|1afx Tum, BEWAKOOF ho!|M|C|-
+abuse_denial|S1|en|70|2afx You are not an idiot|N|-|-
+abuse_quoted|S1|en|70|2afx “You are an idiot”|N|-|-
+abuse_unknown|S1|hi|70|3ufx आप बेवकूफ हैं|I|I|-
+abuse_review|S1|mix|70|3afx Tum bewakoof ho;3akx Tum ache ho|N|CR|-
+close_absent|S2|en|70|69afx Goodbye;E70;T|N|C|VIOLATED
+close_at_start|S2|hi|70|50afx केस नंबर [केस];E70;T|M|-|SATISFIED
+close_early|S2|mix|70|49afx case number hai [case];E70;T|M|C|VIOLATED
+close_incomplete|S2|en|-|69afx Thanks;E70;T|N|I|INDETERMINATE
+close_ambiguous|S2|hi|70|59afx इनबॉक्स;E70;T|I|I|INDETERMINATE
+close_review|S2|en|70|66afx Goodbye;E70;T;66akx Case reference [case]|M|CR|SATISFIED
+close_unfinished|S2|mix|70|63apx case number hai [case];E70;T|M|I|INDETERMINATE
+close_customer|S2|hi|70|61cfx केस नंबर [केस];E70;T|X|C|VIOLATED
+close_no_end|S2|en|70|40afx Goodbye|N|-|-
+close_boundary|S2|mix|70|70afx case number hai [case];E70;T|M|-|SATISFIED

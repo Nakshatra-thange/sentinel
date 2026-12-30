@@ -1,0 +1,22 @@
+sh scripts/verify5.sh
+Verification directory /tmp/sentinel-check.PIERNue2
+sh scripts/verify4.sh
+Verification output /tmp/sentinel-check.PIERNue2/backend
+sh -c cd backend && test -z "$(gofmt -l cmd internal)" && go vet ./... && go build ./... exit=0
+sh scripts/native.sh make replay4 exit=0
+env TRACE4=1 sh scripts/native.sh make timing4 exit=0
+sh scripts/native.sh make dense4 exit=2
+    profile4_test.go:131: DENSE4 32 5 10217 201 4 33
+    profile4_test.go:135: LEDGER4 32 2992 889193
+    profile4_test.go:136: MATCH4 2992 5a0f1951650d24705b6d737210471b4f126907036c6910129fa1ed8f5f9435aa 39826 false
+    profile4_test.go:136: MATCH4 2992 5a0f1951650d24705b6d737210471b4f126907036c6910129fa1ed8f5f9435aa 40475 false
+    profile4_test.go:129: sequential effects
+--- FAIL: TestDense4 (5.91s)
+FAIL
+FAIL	sentinel/internal/integration	6.174s
+FAIL
+make[2]: *** [dense4] Error 1
+waiting for server to shut down.... done
+server stopped
+make[1]: *** [verify4] Error 2
+make: *** [verify5] Error 2

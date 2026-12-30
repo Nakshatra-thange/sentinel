@@ -1,0 +1,76 @@
+Private cluster: /tmp/sentinel.JKhgH8WO
+waiting for server to start.... done
+server started
+cd backend && go run ./cmd/sentinel migrate
+cd backend && go run ./cmd/sentinel seed
+cd backend && go run ./cmd/sentinel policies
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'PolicyAPI|Migration001|RevisionAuthority|IndependentAlerts|Phase2Races|DeadlineGap|BlockedDeadline|LateFinalAndCoverage|CoverageRepair|WindowExemptions'
+=== RUN   TestMigration001
+--- PASS: TestMigration001 (0.08s)
+=== RUN   TestPolicyAPI
+--- PASS: TestPolicyAPI (0.05s)
+=== RUN   TestPhase2Races
+--- PASS: TestPhase2Races (0.10s)
+=== RUN   TestCoverageRepair
+--- PASS: TestCoverageRepair (0.05s)
+=== RUN   TestWindowExemptions
+--- PASS: TestWindowExemptions (0.04s)
+=== RUN   TestDeadlineGap
+--- PASS: TestDeadlineGap (0.05s)
+=== RUN   TestBlockedDeadline
+2026/12/29 14:39:40 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=4a0b4f15-f3ed-49ea-9a9a-59cd746798f4 position=3 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestBlockedDeadline (0.04s)
+=== RUN   TestRevisionAuthority
+--- PASS: TestRevisionAuthority (0.05s)
+=== RUN   TestIndependentAlerts
+--- PASS: TestIndependentAlerts (0.05s)
+=== RUN   TestLateFinalAndCoverage
+--- PASS: TestLateFinalAndCoverage (0.05s)
+PASS
+ok  	sentinel/internal/integration	1.109s
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Crashes|CrashWindows|DatabaseOutage|BlockedDeadline'
+=== RUN   TestComplianceCrashes
+=== RUN   TestComplianceCrashes/before_revision
+=== RUN   TestComplianceCrashes/after_revision
+=== RUN   TestComplianceCrashes/after_evidence
+=== RUN   TestComplianceCrashes/after_alert
+=== RUN   TestComplianceCrashes/after_transition
+=== RUN   TestComplianceCrashes/before_commit
+=== RUN   TestComplianceCrashes/after_commit
+=== RUN   TestComplianceCrashes/during_deadline
+=== RUN   TestComplianceCrashes/after_deadline
+--- PASS: TestComplianceCrashes (0.65s)
+    --- PASS: TestComplianceCrashes/before_revision (0.08s)
+    --- PASS: TestComplianceCrashes/after_revision (0.07s)
+    --- PASS: TestComplianceCrashes/after_evidence (0.07s)
+    --- PASS: TestComplianceCrashes/after_alert (0.07s)
+    --- PASS: TestComplianceCrashes/after_transition (0.07s)
+    --- PASS: TestComplianceCrashes/before_commit (0.07s)
+    --- PASS: TestComplianceCrashes/after_commit (0.06s)
+    --- PASS: TestComplianceCrashes/during_deadline (0.09s)
+    --- PASS: TestComplianceCrashes/after_deadline (0.07s)
+=== RUN   TestBlockedDeadline
+2026/12/29 14:39:42 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=3a13a86b-eb8f-46e2-87a7-6039c698370c position=3 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestBlockedDeadline (0.05s)
+=== RUN   TestCrashWindows
+=== RUN   TestCrashWindows/before_accept
+=== RUN   TestCrashWindows/after_accept
+=== RUN   TestCrashWindows/before_fold
+=== RUN   TestCrashWindows/before_commit
+=== RUN   TestCrashWindows/after_commit
+--- PASS: TestCrashWindows (0.27s)
+    --- PASS: TestCrashWindows/before_accept (0.06s)
+    --- PASS: TestCrashWindows/after_accept (0.06s)
+    --- PASS: TestCrashWindows/before_fold (0.06s)
+    --- PASS: TestCrashWindows/before_commit (0.06s)
+    --- PASS: TestCrashWindows/after_commit (0.05s)
+=== RUN   TestDatabaseOutage
+2026/12/29 14:39:42 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:39:42 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:39:42 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:39:42 WARN worker unavailable category=transaction delay=50ms
+--- PASS: TestDatabaseOutage (0.40s)
+PASS
+ok  	sentinel/internal/integration	1.647s
+waiting for server to shut down.... done
+server stopped

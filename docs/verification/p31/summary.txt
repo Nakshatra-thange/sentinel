@@ -1,0 +1,45 @@
+live 49 routed 103 routed_available 40
+input_tokens 5392 110.00/120.00/129.00
+output_tokens 2526 51.00/63.00/66.00
+duration_ms 89300.0337110002 1198.81/4777.70/6322.71
+elapsed 93876 1330.00/5218.00/6428.00
+views 712 342.69/2265.69/3596.53
+calibration 16|8|0|0|1.000|1.000|1.000|0.000|1.000
+before queue/app/receipt 4882.50/8806.50/9917.28 4905.14/8829.08/9938.37 5357.95/9536.41/10670.00
+model calls 1600 20.88/39.85/90.27
+rates peak busy 239 27.6 306 0.906 7027.65/9938.37/10202.95
+rates peak busy 312 38.7 300 0.888 4133.86/6889.38/7171.02
+rates peak busy 682 36.6 309 0.881 4582.92/7903.42/8204.13
+rates peak busy 575 33.5 312 0.886 5167.67/8658.32/8935.62
+rates peak busy 417 38.6 300 0.886 3987.51/7185.51/7453.65
+resource median cpu peak rss 180.8 774384.0
+http 43492.0
+claim 559.0
+schedule 1427.0
+deadline_poll 537.0
+claim_parent 367.0
+transaction 5932.0
+after queue/app/receipt 753.51/1072.77/1130.99 756.46/1073.48/1131.61 1141.71/1682.41/1760.92
+model calls 160 23.74/107.07/292.94
+rates peak busy 458 177.5 303 0.707 941.22/1131.61/1142.83
+rates peak busy 278 150.7 289 0.77 915.53/1012.38/1026.66
+rates peak busy 565 208.5 301 0.709 826.27/1008.28/1010.78
+rates peak busy 439 225.0 250 0.708 573.08/713.61/727.30
+rates peak busy 454 207.1 302 0.701 689.02/845.24/847.34
+resource median cpu peak rss 0.6000000000000001 648128.0
+http 109695.0
+claim 575.0
+schedule 1121.0
+deadline_poll 529.0
+claim_parent 434.0
+transaction 6933.0
+evidence_batch 344.0
+sarvam2 24 66.026375 3052.38/4296.52/5065.93 [0.0, 0.653, 0.605]
+fold 4.73/12.88/21.09
+local 24 66.026375 1284.56/12211.35/15524.10 [0.029, 1.226, 1.086]
+fold 3.84/9.25/13.73
+agreed negatives 48 gold positive 6 routed 35 missed positives [7, 90, 93]
+new parents original 24|2|0|10|1.000|0.167|0.286|0.167|0.833
+new parents multi 24|7|1|5|0.875|0.583|0.700|0.125|0.875
+Romanized misses [(16, 0.996), (18, 0.98), (22, 0.937), (46, 0.998), (48, 0.999), (51, 0.998), (76, 0.655), (78, 0.992), (81, 0.998), (106, 0.998), (108, 0.998), (111, 0.061)]
+Gemini reservation and seconds 66 68.4794375

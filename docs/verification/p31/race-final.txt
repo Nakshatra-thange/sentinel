@@ -1,0 +1,14 @@
+Private cluster: /tmp/sentinel.ZPVMQ83T
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -race ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	1.455s
+ok  	sentinel/internal/core	1.722s
+ok  	sentinel/internal/engine	1.897s
+ok  	sentinel/internal/integration	25.021s
+ok  	sentinel/internal/store	1.675s
+?   	sentinel/internal/workload	[no test files]
+waiting for server to shut down.... done
+server stopped

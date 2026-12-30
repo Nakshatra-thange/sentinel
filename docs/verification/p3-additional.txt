@@ -1,0 +1,45 @@
+Private cluster: /tmp/sentinel.I86HJ2e7
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Fences|ContextFence|TimerBudget|Phase3Acceptance|InferenceCrashes|Phase3Stream|Phase3Capacity|Phase3Migration|Phase3Constraints|Phase3Fusion|Phase3Disconnect'
+=== RUN   TestFences
+--- PASS: TestFences (0.11s)
+=== RUN   TestContextFence
+--- PASS: TestContextFence (0.07s)
+=== RUN   TestTimerBudget
+--- PASS: TestTimerBudget (0.06s)
+=== RUN   TestPhase3Acceptance
+--- PASS: TestPhase3Acceptance (0.50s)
+=== RUN   TestInferenceCrashes
+=== RUN   TestInferenceCrashes/jobs_written
+=== RUN   TestInferenceCrashes/after_commit
+=== RUN   TestInferenceCrashes/claimed
+=== RUN   TestInferenceCrashes/response
+=== RUN   TestInferenceCrashes/output_written
+=== RUN   TestInferenceCrashes/after_transition
+=== RUN   TestInferenceCrashes/completed
+--- PASS: TestInferenceCrashes (0.52s)
+    --- PASS: TestInferenceCrashes/jobs_written (0.07s)
+    --- PASS: TestInferenceCrashes/after_commit (0.07s)
+    --- PASS: TestInferenceCrashes/claimed (0.07s)
+    --- PASS: TestInferenceCrashes/response (0.08s)
+    --- PASS: TestInferenceCrashes/output_written (0.07s)
+    --- PASS: TestInferenceCrashes/after_transition (0.07s)
+    --- PASS: TestInferenceCrashes/completed (0.08s)
+=== RUN   TestPhase3Stream
+    phase3_test.go:376: claim to live confirmation 101.309791ms
+--- PASS: TestPhase3Stream (0.17s)
+=== RUN   TestPhase3Capacity
+--- PASS: TestPhase3Capacity (0.13s)
+=== RUN   TestPhase3Migration
+--- PASS: TestPhase3Migration (0.11s)
+=== RUN   TestPhase3Constraints
+--- PASS: TestPhase3Constraints (0.10s)
+=== RUN   TestPhase3Fusion
+--- PASS: TestPhase3Fusion (0.07s)
+=== RUN   TestPhase3Disconnect
+--- PASS: TestPhase3Disconnect (0.06s)
+PASS
+ok  	sentinel/internal/integration	2.553s
+waiting for server to shut down.... done
+server stopped

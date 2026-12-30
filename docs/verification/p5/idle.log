@@ -1,0 +1,52 @@
+Private cluster: /tmp/sentinel.ABE5NJa6
+waiting for server to start.... done
+server started
+cd backend && P4=1 INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestDense4$'
+=== RUN   TestDense4
+    profile4_test.go:152: DENSE4 8 1 5104 83 1 9
+    profile4_test.go:152: DENSE4 8 2 3859 81 1 9
+    profile4_test.go:152: DENSE4 8 3 3465 81 1 9
+    profile4_test.go:152: DENSE4 8 4 3982 81 1 9
+    profile4_test.go:152: DENSE4 8 5 3583 81 1 9
+    profile4_test.go:156: LEDGER4 8 556 192475
+    profile4_test.go:157: MATCH4 556 32da642cceaeb57d4e825fd7dc08c2789d473772f777bbbcd40b5c74aea0583a 9799 false
+    profile4_test.go:157: MATCH4 556 32da642cceaeb57d4e825fd7dc08c2789d473772f777bbbcd40b5c74aea0583a 8208 false
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:152: DENSE4 32 1 632 12 4 33
+    profile4_test.go:152: DENSE4 32 2 13453 201 4 33
+    profile4_test.go:152: DENSE4 32 3 12454 201 4 33
+    profile4_test.go:152: DENSE4 32 4 13878 201 4 33
+    profile4_test.go:152: DENSE4 32 5 47136 201 4 33
+    profile4_test.go:156: LEDGER4 32 2992 889170
+    profile4_test.go:157: MATCH4 2992 8a40bf038a500f80996aed314026d5c49da780e84381341788b66fc37cc49326 111492 false
+    profile4_test.go:157: MATCH4 2992 8a40bf038a500f80996aed314026d5c49da780e84381341788b66fc37cc49326 52536 false
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:147: intervening worker step, exclude this sample from performance comparisons
+    profile4_test.go:152: DENSE4 128 1 661 12 16 129
+    profile4_test.go:152: DENSE4 128 2 74608 681 16 129
+    profile4_test.go:152: DENSE4 128 3 59548 681 16 129
+    profile4_test.go:152: DENSE4 128 4 78424 681 16 129
+    profile4_test.go:152: DENSE4 128 5 58761 681 16 129
+    profile4_test.go:156: LEDGER4 128 30016 7985821
+    profile4_test.go:157: MATCH4 30016 c3f50e43f8189603859ed01ad3912945c883696367df6df667fa4d774a5e5c8c 417177 false
+    profile4_test.go:157: MATCH4 30016 c3f50e43f8189603859ed01ad3912945c883696367df6df667fa4d774a5e5c8c 399231 false
+--- PASS: TestDense4 (4.67s)
+PASS
+ok  	sentinel/internal/integration	5.313s
+waiting for server to shut down.... done
+server stopped

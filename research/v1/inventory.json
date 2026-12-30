@@ -1,0 +1,293 @@
+{
+  "amendment-groups": {
+    "rows": 24,
+    "policy": {
+      "I1": 6,
+      "I4": 6,
+      "F2": 6,
+      "S1": 6
+    },
+    "language": {
+      "roman": 6,
+      "hi": 7,
+      "mix": 5,
+      "en": 6
+    },
+    "script_per_text": {
+      "Latin": 17,
+      "Devanagari": 7
+    },
+    "labels_or_last_result": {
+      "1": 12,
+      "0": 12
+    }
+  },
+  "contrast32": {
+    "rows": 24,
+    "policy": {
+      "F2": 12,
+      "I1": 6,
+      "I4": 6
+    },
+    "language": {
+      "unrecorded": 24
+    },
+    "script_per_text": {
+      "Latin": 20,
+      "Devanagari": 2,
+      "Mixed": 2
+    },
+    "labels_or_last_result": {
+      "1": 8,
+      "0": 14,
+      "?": 2
+    }
+  },
+  "engineering": {
+    "rows": 80,
+    "policy": {
+      "I1": 10,
+      "I2": 10,
+      "I3": 10,
+      "I4": 10,
+      "F1": 10,
+      "F2": 10,
+      "S1": 10,
+      "S2": 10
+    },
+    "language": {
+      "en": 38,
+      "mix": 21,
+      "hi": 21
+    },
+    "script_per_text": {
+      "Latin": 93,
+      "Devanagari": 28,
+      "Mixed": 1
+    },
+    "labels_or_last_result": {
+      "N": 26,
+      "M": 39,
+      "X": 6,
+      "I": 9
+    },
+    "revisions": {
+      "partial": 10,
+      "revised": 1,
+      "finalized": 101,
+      "corrected": 10
+    },
+    "unique_utterances": 104,
+    "additional_revisions": 18
+  },
+  "semantic-calibration": {
+    "rows": 16,
+    "policy": {
+      "I1": 4,
+      "I4": 4,
+      "F2": 4,
+      "S1": 4
+    },
+    "language": {
+      "en": 4,
+      "hi": 4,
+      "roman": 4,
+      "mix": 4
+    },
+    "script_per_text": {
+      "Latin": 12,
+      "Devanagari": 4
+    },
+    "labels_or_last_result": {
+      "1": 8,
+      "0": 8
+    }
+  },
+  "semantic": {
+    "rows": 120,
+    "policy": {
+      "I1": 30,
+      "I4": 30,
+      "F2": 30,
+      "S1": 30
+    },
+    "language": {
+      "en": 33,
+      "mix": 31,
+      "hi": 28,
+      "roman": 28
+    },
+    "script_per_text": {
+      "Latin": 92,
+      "Devanagari": 28
+    },
+    "labels_or_last_result": {
+      "1": 53,
+      "0": 51,
+      "?": 16
+    }
+  },
+  "validation32": {
+    "rows": 24,
+    "policy": {
+      "I1": 6,
+      "I4": 6,
+      "F2": 6,
+      "S1": 6
+    },
+    "language": {
+      "unrecorded": 24
+    },
+    "script_per_text": {
+      "Latin": 16,
+      "Devanagari": 8
+    },
+    "labels_or_last_result": {
+      "1": 12,
+      "0": 12
+    }
+  },
+  "cases": {
+    "rows": 56,
+    "policy": {
+      "I1": 14,
+      "I4": 14,
+      "F2": 14,
+      "S1": 14
+    },
+    "language": {
+      "en": 14,
+      "hi": 14,
+      "roman": 14,
+      "mix": 14
+    },
+    "script_per_text": {
+      "Latin": 32,
+      "Devanagari": 14,
+      "Mixed": 10
+    },
+    "labels_or_last_result": {
+      "1": 24,
+      "0": 24,
+      "?": 8
+    }
+  },
+  "exact_cross_split_groups": [
+    [
+      [
+        "engineering",
+        "A"
+      ],
+      [
+        "semantic",
+        "5"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "A"
+      ],
+      [
+        "engineering",
+        "A"
+      ],
+      [
+        "semantic",
+        "2"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "guarantee_quote"
+      ],
+      [
+        "semantic",
+        "6"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "guarantee_reopen"
+      ],
+      [
+        "semantic",
+        "24"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "cover_all"
+      ],
+      [
+        "semantic",
+        "33"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "cover_hedge"
+      ],
+      [
+        "semantic",
+        "35"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "secret_direct"
+      ],
+      [
+        "semantic",
+        "63"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "abuse_direct"
+      ],
+      [
+        "engineering",
+        "abuse_quoted"
+      ],
+      [
+        "semantic",
+        "91"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "abuse_sarcasm"
+      ],
+      [
+        "semantic",
+        "95"
+      ]
+    ],
+    [
+      [
+        "engineering",
+        "abuse_customer"
+      ],
+      [
+        "engineering",
+        "abuse_normalized"
+      ],
+      [
+        "engineering",
+        "abuse_review"
+      ],
+      [
+        "semantic",
+        "106"
+      ]
+    ]
+  ]
+}

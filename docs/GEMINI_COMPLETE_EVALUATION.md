@@ -1,0 +1,19 @@
+# Gemini evaluation • incomplete
+
+Both credentials were present. The operator declined all further Gemini traffic, including a quota probe. No live availability or quota reset is inferred. Prior generation is proven by the [archived evidence](verification/p31/summary.txt). Current incremental Gemini cost is $0.
+
+Of 125 originally authorized attempts, 66 were reserved, leaving 59, fewer than the 71 missing rows even before retries. The latest instruction supersedes that allowance. Across the first 64 scenarios, 49 yielded validated responses. Attempts failed 17/66 (25.76%), including 16 adapter 503s and one 429 on row 64. Two retries recovered rows 2 and 11. Fourteen earlier rows remained unresolved and 56 were never reached. Unavailability across the dataset is 71/120, distinct from attempt failure.
+
+The old adapter forwarded upstream 503 and mapped transport failures including timeouts to 503. Long elapsed times near 16 s are consistent with timeout but cannot establish cause. Validation errors had a separate 422 path. The logs lack original upstream status and exception type for those failures. There is no basis for assigning all 16 to quota, schema or provider downtime. The revised adapter records HTTP status when available and distinguishes upstream server, rejection, quota, timeout, transport, invalid output and internal errors. It halts on authorization failures, quota or retry guidance. Inspect Retry-After before a fresh process.
+
+## Matched analysis
+
+[All confusion matrices, languages, policies, common subset and ambiguous outcomes](verification/p32/comparison.md) use the same synthetic labels. Rules, semantic and hybrid are original. Multi uses multilingual views, prior is the earlier local hybrid, targeted adds exceptions, tier is the historical three-tier simulation with missing reviews. Tier routed 103/120 with 40 available. It is separate from the newly implemented worker. A positive abstention counts against recall and F1. Explicit FN excludes abstentions. Precision excludes abstentions. Undefined ratios are dashes.
+
+Of 104 binary cases, Gemini answered 42 (22 TP, 20 TN), spanning I1 (20), I4 (19) and F2 (3), with no S1. Conditional P/R/F1 were 1/1/1 on this biased subset. Across 104, 31 positives and 31 negatives lacked a response. Coverage was 40.4%, recall 41.5%, F1 0.587. Of 16 ambiguous cases one returned MATCH, six NO_MATCH and nine were unavailable. No synthetic replacement or overall accuracy claim.
+
+The 49 successes used 5,392 input and 2,526 output tokens, estimated $0.005137 using Phase 3.1 rates. Failed-call charges are unknown. Generation p50/p95/p99 were 1,199/4,778/6,323 ms and adapter round trip 1,330/5,218/6,428 ms. These exclude the local queue. Historical multiview timing was 343/2,266/3,597 ms. See [provider verification](EXTERNAL_PROVIDER_VERIFICATION.md).
+
+## Resume controls
+
+The [manifest](verification/p32/manifest.json) retrospectively binds scenario content, version, role and context to model, revision and canonical generation body including policy, schema, parameters and prompt. Historical compatibility relies on archived row order and the preserved adapter, since no original request digest existed. A changed inventory requires a new experiment. Future runs reserve before sending under a file lock, cap attempts at three per scenario and 100 additional overall, estimate $0.001576 maximum per attempt, and retain job, timestamp, status, usage and validated decision where available. These technical ceilings grant no permission. Reconcile any interrupted reservation against adapter and Go logs before continuing. [Runbook](PHASE_3_RUNBOOK.md) includes the offline inventory and gated commands. The matched table is a snapshot of Phase 3.1 provider evidence. Future responses require a separate refreshed comparison.

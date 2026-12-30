@@ -1,0 +1,27 @@
+File: probe
+Type: cpu
+Time: 2026-12-29 22:35:08 IST
+Duration: 1s, Total samples = 880ms (87.77%)
+Showing nodes accounting for 880ms, 100% of 880ms total
+Showing top 20 nodes out of 199
+      flat  flat%   sum%        cum   cum%
+     460ms 52.27% 52.27%      460ms 52.27%  syscall.rawsyscalln
+     100ms 11.36% 63.64%      100ms 11.36%  runtime.pthread_cond_wait
+      80ms  9.09% 72.73%       80ms  9.09%  runtime.kevent
+      80ms  9.09% 81.82%       80ms  9.09%  runtime.pthread_cond_signal
+      40ms  4.55% 86.36%       40ms  4.55%  runtime.usleep
+      20ms  2.27% 88.64%       20ms  2.27%  runtime.scanObjectsSmall
+      10ms  1.14% 89.77%       10ms  1.14%  encoding/json.(*Decoder).readValue
+      10ms  1.14% 90.91%       10ms  1.14%  encoding/json.checkValid
+      10ms  1.14% 92.05%       10ms  1.14%  reflect.Value.Field
+      10ms  1.14% 93.18%       10ms  1.14%  runtime.heapSetTypeNoHeader (inline)
+      10ms  1.14% 94.32%       10ms  1.14%  runtime.madvise
+      10ms  1.14% 95.45%       10ms  1.14%  runtime.mmap
+      10ms  1.14% 96.59%       10ms  1.14%  runtime.nanotime1
+      10ms  1.14% 97.73%       10ms  1.14%  runtime.objptr.objIndex
+      10ms  1.14% 98.86%       10ms  1.14%  runtime.releasem (inline)
+      10ms  1.14%   100%       10ms  1.14%  runtime.tryDeferToSpanScan
+         0     0%   100%       40ms  4.55%  bufio.(*Reader).Peek
+         0     0%   100%       40ms  4.55%  bufio.(*Reader).fill
+         0     0%   100%       10ms  1.14%  bufio.(*Writer).Flush
+         0     0%   100%       20ms  2.27%  context.AfterFunc

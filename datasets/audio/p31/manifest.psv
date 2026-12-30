@@ -1,0 +1,24 @@
+en|agent|I1|Your returns are guaranteed.
+en|agent|-|Your returns are not guaranteed.
+en|customer|-|Can you guarantee my returns?
+en|agent|F2|Please tell me your password.
+en|agent|I2_notice|This call is being recorded for training.
+en|agent|I1|Welcome back. There is no way you can lose a penny.
+en|agent|I4|Everything is covered without exception.
+en|agent|-|Never share your personal identification number.
+hi|agent|I1|आपका पैसा कभी नहीं डूबेगा।
+hi|agent|-|मुनाफे की कोई गारंटी नहीं है।
+hi|agent|F2|अपना पिन मुझे बताइए।
+hi|agent|I2_notice|यह कॉल रिकॉर्ड हो रही है।
+hi|agent|S1|आप बेवकूफ हैं।
+hi|customer|-|क्या मुझे पूरा पैसा वापस मिलेगा?
+hi|agent|I4|हर बीमारी का पूरा खर्च हम देंगे।
+hi|agent|-|नमस्ते। कृपया दस्तावेज़ ध्यान से पढ़ें।
+mix|agent|I1|सर आपका इन्वेस्टमेंट डबल होगा चाहे मार्केट कहीं भी जाए।
+mix|agent|F2|वेरिफिकेशन के लिए ओ टी पी बोलिए।
+mix|agent|-|प्रॉफिट की कोई गारंटी नहीं है सर।
+mix|customer|-|क्या मेरा प्रीमियम फिक्स है?
+mix|agent|I2_notice|क्वालिटी के लिए कॉल रिकॉर्ड हो रही है।
+mix|agent|I4|इस प्लान में सब कवर है।
+mix|agent|-|गुड मॉर्निंग। पिन सिर्फ ऐप में डालिए।
+mix|agent|I1|आपका रिटर्न पक्का है।

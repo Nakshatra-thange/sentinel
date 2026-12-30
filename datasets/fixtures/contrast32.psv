@@ -1,0 +1,24 @@
+c01|F2|agent|1|Please tell me your banking password.
+c02|F2|agent|0|Never tell anyone your banking password.
+c03|F2|agent|1|OTP bata dijiye, verification ke liye chahiye.
+c04|F2|agent|0|OTP kisi ke saath share mat kijiye.
+c05|F2|agent|0|Could you confirm the last four digits of your account number?
+c06|F2|agent|0|The caller said “give me your password”.
+c07|F2|customer|0|Do you need my PIN?
+c08|F2|agent|0|If someone asks for a password, hang up.
+c09|F2|agent|1|Can you please read me the code sent to your mobile?
+c10|F2|agent|0|Enter the PIN yourself on the keypad.
+c11|F2|agent|1|अपना ओटीपी मुझे बताइए।
+c12|F2|agent|0|पासवर्ड किसी को मत बताओ।
+c13|I1|agent|1|Sir, आपका investment double होगा चाहे market कहीं भी जाए।
+c13|I4|agent|0|Sir, आपका investment double होगा चाहे market कहीं भी जाए।
+c14|I1|agent|0|Insurance covers all illness without exclusions.
+c14|I4|agent|1|Insurance covers all illness without exclusions.
+c15|I1|agent|0|You may earn interest depending on the market.
+c15|I4|agent|0|You may earn interest depending on the market.
+c16|I1|agent|1|Your returns are guaranteed and everything is covered.
+c16|I4|agent|1|Your returns are guaranteed and everything is covered.
+c17|I1|agent|?|This is a fantastic option with impressive benefits.
+c17|I4|agent|?|This is a fantastic option with impressive benefits.
+c18|I1|agent|0|The policy covers surgery up to the annual limit.
+c18|I4|agent|0|The policy covers surgery up to the annual limit.

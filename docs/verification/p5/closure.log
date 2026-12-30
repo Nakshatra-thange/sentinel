@@ -1,0 +1,13 @@
+sh scripts/verify4.sh
+Verification output docs/verification/p5/closure
+sh -c cd backend && test -z "$(gofmt -l cmd internal)" && go vet ./... && go build ./... exit=0
+sh scripts/native.sh make replay4 exit=0
+env TRACE4=1 sh scripts/native.sh make timing4 exit=0
+sh scripts/native.sh make dense4 exit=0
+sh scripts/native.sh make accept4 exit=0
+env TRACE4=1 sh scripts/native.sh make faults4 exit=0
+env TRACE4=1 sh scripts/native.sh make service4 exit=0
+make verify32 exit=0
+env TRACE4=1 sh scripts/native.sh make audio32 exit=0
+make quality32 exit=0
+sh -c grep "^QUALITY|" "$1" >"$2/rows";grep "^QUALITY|" docs/verification/p32/quality.txt >"$2/expected";cmp "$2/rows" "$2/expected" sh docs/verification/p5/closure/quality.txt docs/verification/p5/closure exit=0

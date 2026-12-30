@@ -1,0 +1,42 @@
+Private cluster: /tmp/sentinel.OGb7kHQ9
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run 'Test(Replay4|Legacy4|Threshold4|Deferred32|Fences|ContextFence)$'
+=== RUN   TestFences
+    phase3_test.go:62: MATCH4 44 53a76bd1bb9624a38bb5366a93a5d33ce3cf2d364b13b16e42950e5eb14d68e6 6700 false
+    phase3_test.go:62: MATCH4 44 53a76bd1bb9624a38bb5366a93a5d33ce3cf2d364b13b16e42950e5eb14d68e6 2632 false
+--- PASS: TestFences (0.25s)
+=== RUN   TestContextFence
+    phase3_test.go:92: MATCH4 62 2356e9928d17c0397072e960384fa4ef3c1a38856c8cf8471be8e54a416cede4 6680 false
+    phase3_test.go:92: MATCH4 62 2356e9928d17c0397072e960384fa4ef3c1a38856c8cf8471be8e54a416cede4 4975 false
+--- PASS: TestContextFence (0.19s)
+=== RUN   TestDeferred32
+    repair32_test.go:101: MATCH4 48 a04bc1730e6a0a58a91166855c9e0b43163e98e8c48c4fe02b40600c712278b6 2376 false
+    repair32_test.go:101: MATCH4 48 a04bc1730e6a0a58a91166855c9e0b43163e98e8c48c4fe02b40600c712278b6 1652 false
+--- PASS: TestDeferred32 (0.10s)
+=== RUN   TestReplay4
+    replay4_test.go:82: WINDOW_CHANGE4 &{SATISFIED VIOLATED CONFIRMED covered window missing notice 2042-01-01 00:00:30 +0000 +0000 2042-01-01 00:00:02 +0000 +0000 []}
+    replay4_test.go:83: MATCH4 165 335d1ce1621748ac3e09cb572c3eb2192e580f4990235b468081f441b767d9d3 2831 false
+    replay4_test.go:83: MATCH4 165 335d1ce1621748ac3e09cb572c3eb2192e580f4990235b468081f441b767d9d3 3224 false
+    replay4_test.go:99: POLICY4 e2a2a7297249092aa2c7de3f9caf686aa3972bbbc8d54fd8346cf24295439a30
+    replay4_test.go:102: MATCH4 165 335d1ce1621748ac3e09cb572c3eb2192e580f4990235b468081f441b767d9d3 3490 false
+    replay4_test.go:102: MATCH4 165 335d1ce1621748ac3e09cb572c3eb2192e580f4990235b468081f441b767d9d3 2778 false
+    replay4_test.go:108: === RUN   TestRestartChild4
+            replay4_test.go:48: restart 335d1ce1621748ac3e09cb572c3eb2192e580f4990235b468081f441b767d9d3
+        --- PASS: TestRestartChild4 (0.01s)
+        PASS
+        
+    replay4_test.go:114: MATCH4 174 ed605e6734c68e145c22d436c08d33802338bc58c38627688f3dbae0292e3db3 3972 false
+    replay4_test.go:114: MATCH4 174 ed605e6734c68e145c22d436c08d33802338bc58c38627688f3dbae0292e3db3 2691 false
+--- PASS: TestReplay4 (0.14s)
+=== RUN   TestThreshold4
+    replay4_test.go:131: THRESHOLD4 178ae47f787b551bd80657982f5fc8d392bdcab3a9bec7010e85e8b981fa52a8
+    replay4_test.go:132: MATCH4 27 2efeb6f44bd494fb1d64172c554579dd042c2ab77de2e9e75efb0719fe4cf41a 1268 false
+    replay4_test.go:132: MATCH4 27 2efeb6f44bd494fb1d64172c554579dd042c2ab77de2e9e75efb0719fe4cf41a 1212 false
+--- PASS: TestThreshold4 (0.08s)
+=== RUN   TestLegacy4
+--- PASS: TestLegacy4 (0.12s)
+PASS
+ok  	sentinel/internal/integration	1.532s
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,8 @@
+{"event": "inference", "mode": "local_model", "ms": 384.3}
+{"event": "inference", "mode": "local_model", "ms": 41.98}
+{"event": "inference", "mode": "local_model", "ms": 56.37}
+{"event": "inference", "mode": "local_model", "ms": 43.92}
+{"event": "inference", "mode": "local_model", "ms": 36.41}
+{"event": "inference", "mode": "local_model", "ms": 21.79}
+{"event": "inference", "mode": "local_model", "ms": 31.67}
+{"event": "inference", "mode": "local_model", "ms": 36.03}

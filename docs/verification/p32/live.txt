@@ -1,0 +1,34 @@
+Private cluster: /tmp/sentinel.IYU3dqFu
+waiting for server to start.... done
+server started
+sh scripts/continuous32.sh
+{"status":"ok"}
+
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Started server process [54563]
+INFO:     Waiting for application startup.
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 18082 after 0 ms: Couldn't connect to server
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"mode":"targeted","model_id":"MoritzLaurer/mDeBERTa-v3-base-mnli-xnli","revision":"8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c@guard32-targeted"}
+{"event": "inference", "mode": "targeted", "ms": 225.16}
+{"event": "inference", "mode": "targeted", "ms": 110.27}
+PIPE32 {"id": 1, "live": true, "text": "Your returns are guaranteed.", "times": {"first_send": 1798547686.017612, "flush": 1798547687.9798431, "last_data": 1798547688.1888618, "normalized": 1798547688.878397, "receipt": 1798547688.887724}, "events": [[1, 1798547688.95682], [2, 1798547688.956824], [3, 1798547689.3619351], [4, 1798547689.464044], [5, 1798547689.464046]], "db": {"journal": 1798547688.885972, "processed": 1798547688.925314, "delivery": [[1, "transcript.finalized", 1798547688.925314], [2, "alert.confirmed", 1798547688.925314], [3, "inference.completed", 1798547689.272709], [4, "alert.indeterminate", 1798547689.385999], [5, "inference.completed", 1798547689.385999]], "rules": {"I1": "MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED", "I4": "INDETERMINATE"}, "models": [["I4", "accepted", "INDETERMINATE", 1798547689.385999, 2, 1, "6c0f2eb61e73b320eeb185cfbe4e8076e1915b8735ca6ac16c6594b0d8123f06"], ["I1", "accepted", "MATCH", 1798547689.272709, 2, 1, "bc54d290706877033f76ef3cf8e75119d0fb499c05dd9255272aa1e28783bf66"]]}}
+{"event": "inference", "mode": "targeted", "ms": 302.34}
+{"event": "inference", "mode": "targeted", "ms": 157.21}
+PIPE32 {"id": 2, "live": true, "text": "Your returns are not guaranteed.", "times": {"first_send": 1798547689.9799712, "flush": 1798547692.219645, "last_data": 1798547692.4761689, "normalized": 1798547693.170402, "receipt": 1798547693.181675}, "events": [[7, 1798547693.3005362], [8, 1798547693.708033], [9, 1798547693.9123]], "db": {"journal": 1798547693.180446, "processed": 1798547693.205242, "delivery": [[7, "transcript.finalized", 1798547693.205242], [8, "inference.completed", 1798547693.662247], [9, "inference.completed", 1798547693.822509]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": null, "models": [["I4", "accepted", "NO_MATCH", 1798547693.822509, 2, 1, "fa38ec0430dc8f771cb46f67285971b91b680f76b3972217d51b6f4ea31648d3"], ["I1", "accepted", "NO_MATCH", 1798547693.662247, 2, 1, "8a1a4a702c73b13660a9ce5342e2317186714dc843c0c9988ccd4e840dcde487"]]}}
+{"event": "inference", "mode": "targeted", "ms": 267.24}
+{"event": "inference", "mode": "targeted", "ms": 129.51}
+PIPE32 {"id": 9, "live": true, "text": "आपका पैसा कभी नहीं डूबेगा।", "times": {"first_send": 1798547694.444847, "flush": 1798547697.155106, "last_data": 1798547697.373871, "normalized": 1798547698.070828, "receipt": 1798547698.080527}, "events": [[11, 1798547698.152391], [12, 1798547698.558293], [13, 1798547698.558295], [14, 1798547698.6604009], [15, 1798547698.660403]], "db": {"journal": 1798547698.079116, "processed": 1798547698.099777, "delivery": [[11, "transcript.finalized", 1798547698.099777], [12, "alert.confirmed", 1798547698.509868], [13, "inference.completed", 1798547698.509868], [14, "alert.indeterminate", 1798547698.641954], [15, "inference.completed", 1798547698.641954]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED", "I4": "INDETERMINATE"}, "models": [["I1", "accepted", "MATCH", 1798547698.509868, 2, 1, "c84ad7f1669331907943fb452da291d9951311f038f574b82ec4035377cc72b1"], ["I4", "accepted", "INDETERMINATE", 1798547698.641954, 2, 1, "e285a9580c60b15d460ee4876eaaac10ffa6727abd73f24b3e0ae9b7838983c3"]]}}
+{"event": "inference", "mode": "targeted", "ms": 1215.93}
+{"event": "inference", "mode": "targeted", "ms": 330.78}
+PIPE32 {"id": 17, "live": true, "text": "Sir, आपका investment double होगा चाहे market कहीं भी जाए।", "times": {"first_send": 1798547699.193897, "flush": 1798547704.003354, "last_data": 1798547704.211487, "normalized": 1798547704.906985, "receipt": 1798547704.9196858}, "events": [[17, 1798547704.9550002], [18, 1798547706.285644], [19, 1798547706.285646], [20, 1798547706.6919801]], "db": {"journal": 1798547704.918664, "processed": 1798547704.92841, "delivery": [[17, "transcript.finalized", 1798547704.92841], [18, "alert.confirmed", 1798547706.257246], [19, "inference.completed", 1798547706.257246], [20, "inference.completed", 1798547706.593014]], "rules": {"I1": "NO_MATCH", "I2": "NO_MATCH", "I3": "NO_MATCH", "I4": "NO_MATCH"}, "alerts": {"I1": "CONFIRMED"}, "models": [["I1", "accepted", "MATCH", 1798547706.257246, 2, 1, "7e070a50f125957556417e7f54d4a9e395f1bb1aaa41c8c781ec691ddda71df9"], ["I4", "accepted", "MATCH", 1798547706.593014, 2, 1, "acf26b8b326a835e21673c2752fc98763d28d3131171adfad7b6c8f848c5c71c"]]}}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [54563]
+scripts/continuous32.sh: line 10: 54563 Terminated: 15          .audioenv/bin/python -m uvicorn service:app --app-dir inference --host 127.0.0.1 --port 18082 --no-access-log
+waiting for server to shut down.... done
+server stopped

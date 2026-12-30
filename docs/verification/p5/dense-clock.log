@@ -1,0 +1,12 @@
+2026-12-30 10:17:52.730 IST [18370] LOG:  starting PostgreSQL 17.5 on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+2026-12-30 10:17:52.730 IST [18370] LOG:  listening on Unix socket "/tmp/sentinel.DrvheLER/.s.PGSQL.5432"
+2026-12-30 10:17:52.733 IST [18373] LOG:  database system was shut down at 2026-12-30 10:17:52 IST
+2026-12-30 10:17:52.735 IST [18370] LOG:  database system is ready to accept connections
+2026-12-30 10:17:54.522 IST [18387] ERROR:  relation "sentinel_schema" does not exist at character 21
+2026-12-30 10:17:54.522 IST [18387] STATEMENT:  select version from sentinel_schema where version=1 and not exists(select 1 from replay_changes where false) and not exists(select 1 from jobs where false) and exists(select 1 from phase2 where version=2) and (select count(*) from sentinel_schema)=1 and not pg_is_in_recovery() and current_setting('transaction_read_only')='off' and not exists(select c.checkpoint,j.body,p.status,t.digest from conversations c,journal j,processing p,tenants t where false)
+2026-12-30 10:17:54.660 IST [18391] ERROR:  relation "sentinel_schema" does not exist at character 21
+2026-12-30 10:17:54.660 IST [18391] STATEMENT:  select version from sentinel_schema where version=1 and not exists(select 1 from replay_changes where false) and not exists(select 1 from jobs where false) and exists(select 1 from phase2 where version=2) and (select count(*) from sentinel_schema)=1 and not pg_is_in_recovery() and current_setting('transaction_read_only')='off' and not exists(select c.checkpoint,j.body,p.status,t.digest from conversations c,journal j,processing p,tenants t where false)
+2026-12-30 10:17:54.967 IST [18393] ERROR:  relation "sentinel_schema" does not exist at character 21
+2026-12-30 10:17:54.967 IST [18393] STATEMENT:  select version from sentinel_schema where version=1 and not exists(select 1 from replay_changes where false) and not exists(select 1 from jobs where false) and exists(select 1 from phase2 where version=2) and (select count(*) from sentinel_schema)=1 and not pg_is_in_recovery() and current_setting('transaction_read_only')='off' and not exists(select c.checkpoint,j.body,p.status,t.digest from conversations c,journal j,processing p,tenants t where false)
+2026-12-30 10:22:22.174 IST [18370] LOG:  received fast shutdown request
+2026-12-30 10:22:22.175 IST [18370] LOG:  aborting any active transactions

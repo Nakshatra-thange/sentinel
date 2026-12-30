@@ -1,0 +1,9 @@
+# Resumable event stream
+
+GET /v1/conversations/{id}/stream requires the same tenant bearer as other reads. The conversation is checked before any feed data. Fetch clients can send Authorization and Last-Event-ID. Start at zero, apply a frame locally, then store its decimal id with tenant and conversation. Deduplicate repeated ids on reconnect. IDs may have gaps from unrelated commits and rollbacks.
+
+Selection writes transcript.partial, transcript.revised, transcript.finalized or transcript.corrected with journal position. A transition trigger emits alert plus lowercase state with transition identifiers. Completion writes inference.completed with job and status. The feed excludes raw transcript text, logits and internal reasons. Read the scoped views to resolve details. No historical backfill, heartbeat cursor or exactly-once client guarantee.
+
+A single ordered PostgreSQL poll follows both historical and live events, strictly after the last id. Writers hold the conversation lock across identity allocation and commit. A global merge across conversations would lose this ordering guarantee. Poll idle every 100 ms. At most 32 rows are copied and the connection released before network writes. Heartbeats are comments every five seconds. Per-batch write deadline two seconds, request lifetime one minute, 64 concurrent clients per process. Reconnect with the last applied id. Shutdown cancels request contexts.
+
+Malformed or negative cursor returns 400, future 409, unknown in-range 410, foreign conversation 404 and exhausted capacity 429. No retention expiry job exists. On 410 refresh scoped state and restart with deduplication. A 410 can also reflect a failed cursor existence query. Stream interruption is recoverable. TestPhase3Stream holds one writer blocked while a second reader resumes, drains to a heartbeat and receives a new confirmation. The writer double tests isolation. It does not test kernel socket eviction.

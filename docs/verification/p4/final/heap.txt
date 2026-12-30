@@ -1,0 +1,26 @@
+File: probe
+Type: alloc_space
+Time: 2026-12-29 22:39:32 IST
+Showing nodes accounting for 66.75MB, 68.06% of 98.08MB total
+Showing top 20 nodes out of 255
+      flat  flat%   sum%        cum   cum%
+   11.51MB 11.74% 11.74%    11.51MB 11.74%  encoding/json.(*Decoder).refill
+       8MB  8.16% 19.89%     9.50MB  9.69%  encoding/json.(*scanner).error (inline)
+       5MB  5.10% 24.99%     6.50MB  6.63%  context.AfterFunc
+       4MB  4.08% 29.07%        4MB  4.08%  encoding/json.(*decodeState).literalStore
+    3.50MB  3.57% 32.64%    12.01MB 12.24%  sentinel/internal/store.(*fold).revise
+    3.50MB  3.57% 36.21%     3.50MB  3.57%  github.com/jackc/pgx/v5.(*Conn).getRows
+    3.50MB  3.57% 39.78%       10MB 10.20%  github.com/jackc/pgx/v5/pgconn/ctxwatch.(*ContextWatcher).Watch
+       3MB  3.06% 42.84%        3MB  3.06%  encoding/json.NewDecoder
+       3MB  3.06% 45.90%        3MB  3.06%  sentinel/internal/store.(*fold).args (inline)
+    2.50MB  2.55% 48.45%     2.50MB  2.55%  runtime.mallocgc
+    2.50MB  2.55% 51.00%     2.50MB  2.55%  io.ReadAll
+    2.50MB  2.55% 53.55%     2.50MB  2.55%  log/slog.argsToAttrSlice
+    2.01MB  2.04% 55.59%     2.01MB  2.04%  github.com/jackc/pgx/v5/pgproto3.(*Bind).Encode
+       2MB  2.04% 57.63%        2MB  2.04%  reflect.growslice
+       2MB  2.04% 59.67%        2MB  2.04%  context.(*cancelCtx).propagateCancel
+       2MB  2.04% 61.71%    19.50MB 19.89%  encoding/json.(*Decoder).Token
+    1.72MB  1.76% 63.47%     1.72MB  1.76%  runtime/trace.(*traceMultiplexer).startLocked
+    1.50MB  1.53% 65.00%     1.50MB  1.53%  net/textproto.MIMEHeader.Set
+    1.50MB  1.53% 66.53%        8MB  8.16%  github.com/jackc/pgx/v5.(*baseRows).Scan
+    1.50MB  1.53% 68.06%     1.50MB  1.53%  unicode/utf8.AppendRune (inline)

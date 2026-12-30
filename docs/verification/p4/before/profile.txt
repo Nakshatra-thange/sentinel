@@ -1,0 +1,68 @@
+=== RUN   TestProfile4
+    profile4_test.go:44: BENCH4 offered=1100 accepted=1000 seconds=0.6029 accepted_s=3400.2 done_s=1658.6 sql_event=27.44 alloc_event=1641 bytes_event=88002 gc=19 wait_ms=74 goroutines=13
+    profile4_test.go:48: STAGE4 sql_commit 2158 146 413 759
+    profile4_test.go:48: STAGE4 sql_from_pins 1024 77 272 604
+    profile4_test.go:48: STAGE4 evidence_batch 960 94 314 699
+    profile4_test.go:48: STAGE4 alert_write 20 262 1500 1543
+    profile4_test.go:48: STAGE4 deadline_poll 1038 70 396 2047
+    profile4_test.go:48: STAGE4 sql_update_conversations 2000 115 345 540
+    profile4_test.go:48: STAGE4 transaction 1000 1645 4713 7020
+    profile4_test.go:48: STAGE4 sql_into_decisions 20 149 386 558
+    profile4_test.go:48: STAGE4 sql_other 7223 80 288 590
+    profile4_test.go:48: STAGE4 sql_from_journal 2120 92 278 585
+    profile4_test.go:48: STAGE4 sql_from_evidence 1024 81 274 635
+    profile4_test.go:48: STAGE4 sql_update_processing 2000 60 243 404
+    profile4_test.go:48: STAGE4 http 1000 1371 4340 7538
+    profile4_test.go:48: STAGE4 sql_begin 2158 52 203 354
+    profile4_test.go:48: STAGE4 sql_from_conversations 4098 83 396 3130
+    profile4_test.go:48: STAGE4 detector 1920 3 13 29
+    profile4_test.go:48: STAGE4 sql_into_delivery 960 60 222 596
+    profile4_test.go:48: STAGE4 sql_into_invalidations 640 67 299 750
+    profile4_test.go:48: STAGE4 sql_into_transitions 20 157 1311 1385
+    profile4_test.go:48: STAGE4 sql_into_revisions 960 86 272 557
+    profile4_test.go:48: STAGE4 sql_from_obligations 1038 64 281 1179
+    profile4_test.go:48: STAGE4 claim_parent 1014 75 256 509
+    profile4_test.go:52: receipt_commit_ms {243.778,392.177,421.780}
+    profile4_test.go:60: Nested Loop  (cost=0.30..19.55 rows=1 width=64) (actual time=0.003..0.005 rows=2 loops=1)
+    profile4_test.go:60: Buffers: shared hit=6
+    profile4_test.go:60: ->  Index Only Scan using pins_tenant_conversation_code_version_key on pins  (cost=0.15..8.17 rows=1 width=52) (actual time=0.002..0.002 rows=2 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = 'f859c48a-09fc-4fc2-a79b-483bd45fbf32'::uuid))
+    profile4_test.go:60: Heap Fetches: 2
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: ->  Index Scan using policies_pkey on policies  (cost=0.15..8.17 rows=1 width=84) (actual time=0.001..0.001 rows=1 loops=2)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (code = pins.code) AND (version = pins.version))
+    profile4_test.go:60: Buffers: shared hit=4
+    profile4_test.go:60: Planning Time: 0.054 ms
+    profile4_test.go:60: Execution Time: 0.011 ms
+    profile4_test.go:60: Index Scan using fact_context on evidence  (cost=0.12..8.14 rows=1 width=109) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (conversation = 'f859c48a-09fc-4fc2-a79b-483bd45fbf32'::uuid))
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning:
+    profile4_test.go:60: Buffers: shared hit=1
+    profile4_test.go:60: Planning Time: 0.016 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+    profile4_test.go:60: Index Scan using work_status on processing  (cost=0.28..8.30 rows=1 width=132) (actual time=0.001..0.001 rows=0 loops=1)
+    profile4_test.go:60: Index Cond: ((tenant = '00000000-0000-4000-8000-000000000002'::uuid) AND (status = 'pending'::text))
+    profile4_test.go:60: Filter: (conversation = 'f859c48a-09fc-4fc2-a79b-483bd45fbf32'::uuid)
+    profile4_test.go:60: Buffers: shared hit=2
+    profile4_test.go:60: Planning Time: 0.015 ms
+    profile4_test.go:60: Execution Time: 0.003 ms
+--- PASS: TestProfile4 (0.67s)
+=== RUN   TestCorrect4
+    profile4_test.go:83: CORRECT4 8 1 4292 39
+    profile4_test.go:83: CORRECT4 8 2 4351 37
+    profile4_test.go:83: CORRECT4 8 3 7409 37
+    profile4_test.go:83: CORRECT4 8 4 1813 37
+    profile4_test.go:83: CORRECT4 8 5 5279 37
+    profile4_test.go:83: CORRECT4 32 1 2332 39
+    profile4_test.go:83: CORRECT4 32 2 2184 37
+    profile4_test.go:83: CORRECT4 32 3 1732 37
+    profile4_test.go:83: CORRECT4 32 4 1889 37
+    profile4_test.go:83: CORRECT4 32 5 1947 37
+    profile4_test.go:83: CORRECT4 128 1 3220 39
+    profile4_test.go:83: CORRECT4 128 2 1771 37
+    profile4_test.go:83: CORRECT4 128 3 1935 37
+    profile4_test.go:83: CORRECT4 128 4 2126 37
+    profile4_test.go:83: CORRECT4 128 5 2234 37
+--- PASS: TestCorrect4 (0.54s)
+PASS

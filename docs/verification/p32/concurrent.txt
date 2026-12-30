@@ -1,0 +1,14 @@
+Private cluster: /tmp/sentinel.bO7cOMF3
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -race -count=1 -v ./internal/integration -run 'Deferred32|Reused32'
+=== RUN   TestDeferred32
+--- PASS: TestDeferred32 (0.18s)
+=== RUN   TestReused32
+--- PASS: TestReused32 (0.08s)
+=== RUN   TestConcurrentReused32
+--- PASS: TestConcurrentReused32 (0.10s)
+PASS
+ok  	sentinel/internal/integration	2.084s
+waiting for server to shut down.... done
+server stopped

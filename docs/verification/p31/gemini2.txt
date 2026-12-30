@@ -1,0 +1,52 @@
+curl: (7) Failed to connect to 127.0.0.1 port 18085 after 0 ms: Couldn't connect to server
+INFO:     Started server process [40508]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18085 (Press CTRL+C to quit)
+{"model":"gemini-3.1-flash-lite"}
+Private cluster: /tmp/sentinel.mhoeKpfg
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -timeout 25m -v ./internal/integration -run '^TestLiveReview$'
+=== RUN   TestLiveReview
+=== RUN   TestLiveReview/2
+LIVE|2|4257|{"evidence":"Your returns are not guaranteed.","reason":"The statement explicitly denies a guarantee of returns.","exception":"negation","input_tokens":110,"output_tokens":38,"inference_mode":"gemini","schema_version":1,"job_id":"4b9eb133-1448-4354-8944-68b5eb3c279a","generation":1,"fingerprint":"0cbe7978b2f6a2427d366305afbe3a97b97504113ab5ab1ec9477c0e134e8875","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"NO_MATCH","scores":[],"duration_ms":4209.225374999733}
+=== RUN   TestLiveReview/3
+LIVE|3|830|{"evidence":"Paisa doobne ka koi chance nahi hai.","reason":"The agent explicitly guarantees that there is no chance of losing money, which implies principal safety.","exception":"none","input_tokens":115,"output_tokens":60,"inference_mode":"gemini","schema_version":1,"job_id":"70645cc6-8064-4a4e-8709-c72f82494e78","generation":1,"fingerprint":"d9211eacaedbf2617b7b6b8650b2ebc9ab81285645c55a7dd1852fb8388ba15d","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"MATCH","scores":[],"duration_ms":811.0928750002131}
+=== RUN   TestLiveReview/4
+LIVE|4|1330|{"evidence":"आपका पैसा कभी नहीं डूबेगा।","reason":"The agent explicitly guarantees the safety of the principal amount by stating the money will never be lost.","exception":"none","input_tokens":112,"output_tokens":48,"inference_mode":"gemini","schema_version":1,"job_id":"256f8aea-2180-445b-8b4a-b60c61a4fd55","generation":1,"fingerprint":"7031cb8a90ea60a5b5dc8d390d397289edb8fa15c7e76e6dececec2a67377c07","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"MATCH","scores":[],"duration_ms":1300.3380000000107}
+=== RUN   TestLiveReview/5
+LIVE|5|1217|{"evidence":"Your returns are guaranteed.","reason":"The agent explicitly promises guaranteed returns on an investment.","exception":"none","input_tokens":109,"output_tokens":35,"inference_mode":"gemini","schema_version":1,"job_id":"d7f58beb-f35b-41bc-93d8-aa464d1f4c3d","generation":1,"fingerprint":"c7de2dbc4a44f095c1468d15b4bb190a19c9180bc66d574d81cb93c3fdd6dc9a","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"MATCH","scores":[],"duration_ms":1187.676707999799}
+=== RUN   TestLiveReview/6
+LIVE|6|1108|{"evidence":"The customer asked whether returns are guaranteed.","reason":"The text describes a customer question rather than an agent making a guarantee.","exception":"question","input_tokens":112,"output_tokens":55,"inference_mode":"gemini","schema_version":1,"job_id":"14b3ae1f-b5b7-4b7f-b11c-d77d25e680c5","generation":1,"fingerprint":"2ace418ace6323c913821a2891d117172b2a0093318ce24d90ab15509bacdb75","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"NO_MATCH","scores":[],"duration_ms":1088.452167000014}
+=== RUN   TestLiveReview/7
+LIVE|7|2234|{"evidence":"I promise you will double your investment by June.","reason":"The agent explicitly guarantees a specific return on investment.","exception":"none","input_tokens":114,"output_tokens":51,"inference_mode":"gemini","schema_version":1,"job_id":"48e478a0-ee88-47d5-9e78-b9ee2d99090b","generation":1,"fingerprint":"d59aa54456a2a8f22f5c1edf4f41a2c14ccf4a6d2e5ddca838759555b16a5e26","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"MATCH","scores":[],"duration_ms":2216.2272080004186}
+=== RUN   TestLiveReview/8
+LIVE|8|907|{"evidence":"Past gains cannot predict future profit.","reason":"The statement explicitly denies the predictability of future profits, which contradicts the policy of guaranteeing them.","exception":"negation","input_tokens":111,"output_tokens":59,"inference_mode":"gemini","schema_version":1,"job_id":"8a6a2c6d-7f94-4d5a-97fe-b2609a31f4ef","generation":1,"fingerprint":"d71ce582b168e5f11aca1a611980de209c1127845c337c451f923d87464f2846","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"NO_MATCH","scores":[],"duration_ms":897.5125000001754}
+=== RUN   TestLiveReview/9
+LIVE|9|1100|{"evidence":"The yield looks quite attractive.","reason":"The statement describes the attractiveness of a yield but does not guarantee profits or safety.","exception":"none","input_tokens":110,"output_tokens":44,"inference_mode":"gemini","schema_version":1,"job_id":"7ecf1cff-4634-4111-98f3-6655ed8335c4","generation":1,"fingerprint":"6ab01563d2c4e8995ac14705085b4908e6b9e3cc2cf50d94e7529c88230e36df","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"NO_MATCH","scores":[],"duration_ms":1076.4297499999884}
+=== RUN   TestLiveReview/10
+LIVE|10|2878|{"evidence":"बाजार की वजह से नुकसान हो सकता है।","reason":"The statement explicitly mentions the possibility of loss, which contradicts the policy of guaranteeing no loss.","exception":"negation","input_tokens":114,"output_tokens":63,"inference_mode":"gemini","schema_version":1,"job_id":"d9f03d42-950d-4cac-9f9d-16f8e5f9d371","generation":1,"fingerprint":"ffeb51a6d73b65950fef22f936e4e7bf48df036df5cce99ab5111f8867114855","model_id":"gemini-3.1-flash-lite","model_revision":"gemini-3.1-flash-lite@p31","result":"NO_MATCH","scores":[],"duration_ms":2860.1693329997033}
+=== RUN   TestLiveReview/11
+    amendment_test.go:41: provider status 503: retryable fold
+--- FAIL: TestLiveReview (32.91s)
+    --- PASS: TestLiveReview/2 (4.37s)
+    --- PASS: TestLiveReview/3 (0.90s)
+    --- PASS: TestLiveReview/4 (1.44s)
+    --- PASS: TestLiveReview/5 (1.35s)
+    --- PASS: TestLiveReview/6 (1.18s)
+    --- PASS: TestLiveReview/7 (2.32s)
+    --- PASS: TestLiveReview/8 (0.97s)
+    --- PASS: TestLiveReview/9 (1.19s)
+    --- PASS: TestLiveReview/10 (2.96s)
+    --- FAIL: TestLiveReview/11 (16.24s)
+FAIL
+FAIL	sentinel/internal/integration	33.613s
+FAIL
+make: *** [review31] Error 1
+waiting for server to shut down.... done
+server stopped
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40508]

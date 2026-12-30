@@ -1,0 +1,19 @@
+go version go1.26.1 darwin/arm64
+all modules verified
+Python 3.12.10
+No broken requirements found.
+hw.memsize: 8589934592
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   407Gi    25Gi    95%     10M  262M    4%   /System/Volumes/Data
+28.3.2
+PostgreSQL 17.5
+Private cluster: /tmp/sentinel.IedIVm8A
+waiting for server to start.... done
+server started
+                                                     version                                                      
+------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.5 on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+(1 row)
+
+waiting for server to shut down.... done
+server stopped

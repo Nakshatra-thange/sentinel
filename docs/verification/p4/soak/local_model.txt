@@ -1,0 +1,53 @@
+Private cluster: /tmp/sentinel.PvtEaynu
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -timeout 12m -count=1 -v ./internal/integration -run '^TestScale4$'
+=== RUN   TestScale4
+=== RUN   TestScale4/100
+    scale4_test.go:132: WINDOW4 local_model 100 1 99 98 0 5075984 20 5
+    scale4_test.go:132: WINDOW4 local_model 100 2 199 198 0 4102936 22 5
+    scale4_test.go:132: WINDOW4 local_model 100 3 299 299 2 4763848 22 5
+    scale4_test.go:132: WINDOW4 local_model 100 4 399 399 0 5021280 22 5
+    scale4_test.go:132: WINDOW4 local_model 100 5 499 498 0 3975664 22 5
+    scale4_test.go:132: WINDOW4 local_model 100 6 599 598 9 5002520 22 10
+    scale4_test.go:132: WINDOW4 local_model 100 7 699 698 2 5672056 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 8 799 797 0 4287216 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 9 899 899 0 5706600 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 10 999 999 1 5039520 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 11 1099 1099 0 4800928 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 12 1199 1199 0 7051592 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 13 1299 1298 0 5012896 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 14 1398 1397 0 4734496 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 15 1499 1499 0 4941272 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 16 1599 1599 0 7437304 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 17 1699 1699 0 4712928 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 18 1799 1799 0 6951624 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 19 1899 1899 0 5878392 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 20 1999 1998 0 5144128 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 21 2099 2098 0 6438064 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 22 2199 2198 0 5969744 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 23 2299 2298 0 5216608 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 24 2399 2398 1 7298576 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 25 2499 2498 0 4912424 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 26 2599 2599 1 7088224 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 27 2699 2699 0 5964464 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 28 2799 2799 0 4738912 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 29 2899 2898 0 5741336 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 30 2999 2999 0 7777504 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 31 3099 3097 0 6327184 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 32 3199 3198 1 5641440 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 33 3299 3298 0 4569960 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 34 3399 3399 0 4627664 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 35 3499 3499 0 7161312 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 36 3599 3597 1 5988416 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 37 3699 3699 0 4549704 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 38 3799 3798 2 6946032 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 39 3899 3899 0 5601992 22 12
+    scale4_test.go:132: WINDOW4 local_model 100 40 3999 3998 2 4798144 22 12
+    scale4_test.go:146: SCALE4 local_model 100 4000 4000 0 39991 40002 40023 33602 {10.106,21.798,50.953} 300 299 0 1
+--- PASS: TestScale4 (40.23s)
+    --- PASS: TestScale4/100 (40.23s)
+PASS
+ok  	sentinel/internal/integration	40.531s
+waiting for server to shut down.... done
+server stopped

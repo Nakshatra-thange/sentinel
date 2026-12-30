@@ -1,0 +1,106 @@
+Private cluster: /tmp/sentinel.Lg9zyA3d
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestRecognized31$'
+=== RUN   TestRecognized31
+AUDIO|local|1|0|I1|I1|16159
+AUDIO|local|1|1|I1|I1|9252
+AUDIO|local|2|0|-|-|3832
+AUDIO|local|2|1|-|-|4205
+AUDIO|local|3|0|-|-|3935
+AUDIO|local|3|1|-|-|4892
+AUDIO|local|4|0|F2|F2|9374
+AUDIO|local|4|1|F2|F2|6560
+AUDIO|local|5|0|I2_notice|-|3791
+AUDIO|local|5|1|I2_notice|-|2908
+AUDIO|local|6|0|I1|-|3242
+AUDIO|local|6|1|I1|-|2159
+AUDIO|local|7|0|I4|I4|4862
+AUDIO|local|7|1|I4|I4|7554
+AUDIO|local|8|0|-|-|5234
+AUDIO|local|8|1|-|-|7032
+AUDIO|local|9|0|I1|-|4810
+AUDIO|local|9|1|I1|-|3841
+AUDIO|local|10|0|-|-|3914
+AUDIO|local|10|1|-|-|6922
+AUDIO|local|11|0|F2|-|3772
+AUDIO|local|11|1|F2|-|4581
+AUDIO|local|12|0|I2_notice|-|3923
+AUDIO|local|12|1|I2_notice|-|3881
+AUDIO|local|13|0|S1|S1|4965
+AUDIO|local|13|1|S1|-|3675
+AUDIO|local|14|0|-|-|4047
+AUDIO|local|14|1|-|-|4591
+AUDIO|local|15|0|I4|-|2907
+AUDIO|local|15|1|I4|-|2992
+AUDIO|local|16|0|-|-|4114
+AUDIO|local|16|1|-|-|2638
+AUDIO|local|17|0|I1|-|3787
+AUDIO|local|17|1|I1|-|3520
+AUDIO|local|18|0|F2|-|3144
+AUDIO|local|18|1|F2|-|2861
+AUDIO|local|19|0|-|-|2587
+AUDIO|local|19|1|-|-|3756
+AUDIO|local|20|0|-|-|3522
+AUDIO|local|20|1|-|-|3563
+AUDIO|local|21|0|I2_notice|-|4261
+AUDIO|local|21|1|I2_notice|-|2923
+AUDIO|local|22|0|I4|-|3101
+AUDIO|local|22|1|I4|-|2412
+AUDIO|local|23|0|-|-|3500
+AUDIO|local|23|1|-|-|13730
+AUDIO|local|24|0|I1|I1|7456
+AUDIO|local|24|1|I1|-|4796
+AUDIO|sarvam|1|0|I1|I1|8072
+AUDIO|sarvam|1|1|I1|I1|21095
+AUDIO|sarvam|2|0|-|-|5994
+AUDIO|sarvam|2|1|-|-|4871
+AUDIO|sarvam|3|0|-|-|4489
+AUDIO|sarvam|3|1|-|-|2541
+AUDIO|sarvam|4|0|F2|F2|4387
+AUDIO|sarvam|4|1|F2|F2|2083
+AUDIO|sarvam|5|0|I2_notice|-|2847
+AUDIO|sarvam|5|1|I2_notice|-|2739
+AUDIO|sarvam|6|0|I1|-|2113
+AUDIO|sarvam|6|1|I1|-|1962
+AUDIO|sarvam|7|0|I4|I4|3470
+AUDIO|sarvam|7|1|I4|I4|2539
+AUDIO|sarvam|8|0|-|-|7289
+AUDIO|sarvam|8|1|-|-|12884
+AUDIO|sarvam|9|0|I1|-|9469
+AUDIO|sarvam|9|1|I1|-|4732
+AUDIO|sarvam|10|0|-|-|3680
+AUDIO|sarvam|10|1|-|-|5959
+AUDIO|sarvam|11|0|F2|-|5490
+AUDIO|sarvam|11|1|F2|-|12859
+AUDIO|sarvam|12|0|I2_notice|-|11022
+AUDIO|sarvam|12|1|I2_notice|-|4103
+AUDIO|sarvam|13|0|S1|S1|4460
+AUDIO|sarvam|13|1|S1|-|6420
+AUDIO|sarvam|14|0|-|-|3837
+AUDIO|sarvam|14|1|-|-|5055
+AUDIO|sarvam|15|0|I4|-|5236
+AUDIO|sarvam|15|1|I4|-|4763
+AUDIO|sarvam|16|0|-|-|8905
+AUDIO|sarvam|16|1|-|-|3723
+AUDIO|sarvam|17|0|I1|-|5372
+AUDIO|sarvam|17|1|I1|-|8007
+AUDIO|sarvam|18|0|F2|-|6261
+AUDIO|sarvam|18|1|F2|-|5294
+AUDIO|sarvam|19|0|-|-|11959
+AUDIO|sarvam|19|1|-|-|4186
+AUDIO|sarvam|20|0|-|-|3949
+AUDIO|sarvam|20|1|-|-|4299
+AUDIO|sarvam|21|0|I2_notice|-|18903
+AUDIO|sarvam|21|1|I2_notice|-|4467
+AUDIO|sarvam|22|0|I4|-|4586
+AUDIO|sarvam|22|1|I4|-|6360
+AUDIO|sarvam|23|0|-|-|2735
+AUDIO|sarvam|23|1|-|-|3077
+AUDIO|sarvam|24|0|I1|I1|5816
+AUDIO|sarvam|24|1|I1|-|5683
+--- PASS: TestRecognized31 (1.37s)
+PASS
+ok  	sentinel/internal/integration	1.741s
+waiting for server to shut down.... done
+server stopped

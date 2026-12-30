@@ -1,0 +1,18 @@
+TestCompare31 generic invocation skipped, dedicated PASS evidence ['regression.txt']
+TestCorrect4 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestDense4 generic invocation skipped, dedicated PASS evidence ['dense.txt']
+TestEnabledModel generic invocation skipped, dedicated PASS evidence ['regression.txt']
+TestFault4 generic invocation skipped, dedicated PASS evidence ['failures.txt']
+TestFaultChild4 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestLiveReview generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestLocalModel generic invocation skipped, dedicated PASS evidence ['regression.txt']
+TestPaced31 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestProfile4 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestQuality32 generic invocation skipped, dedicated PASS evidence ['regression.txt', 'quality.txt']
+TestRate32 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestRecognized31 generic invocation skipped, dedicated PASS evidence ['regression.txt']
+TestRestartChild4 generic invocation skipped, dedicated PASS evidence ['replay.txt', 'regression.txt']
+TestScale4 generic invocation skipped, dedicated PASS evidence no standalone PASS observed
+TestService4 generic invocation skipped, dedicated PASS evidence ['service.txt']
+TestServiceRecovery31 generic invocation skipped, dedicated PASS evidence ['regression.txt']
+TestTiming4 generic invocation skipped, dedicated PASS evidence ['timing.txt']

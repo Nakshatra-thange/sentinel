@@ -1,0 +1,26 @@
+ProductName:		macOS
+ProductVersion:		26.2
+BuildVersion:		25C56
+hw.memsize: 8589934592
+hw.ncpu: 8
+machdep.cpu.brand_string: Apple M2
+go version go1.26.1 darwin/arm64
+Python 3.12.10
+PostgreSQL 17.5
+28.3.2
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   402Gi    30Gi    94%     10M  317M    3%   /System/Volumes/Data
+b5de65c63960c1b3a6f152541ffe6dc25dd4189e0fad6ed9bad426befb4625a3  docs/verification/p32/manifest.json
+51e61c782944ed4f1315a618e314d99cdfd1138ab2696f3938b0f9577528e2a6  inference/views31.py
+42fb31a4338d45e734104a47f77a4dfb18e85610a34bc84117b6f01f0cf39dac  backend/internal/engine/guard32.go
+      24 docs/verification/p31/sarvam2.jsonl
+Private cluster: /tmp/sentinel.EkOGM2Cc
+waiting for server to start.... done
+server started
+                                                     version                                                      
+------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.5 on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+(1 row)
+
+waiting for server to shut down.... done
+server stopped

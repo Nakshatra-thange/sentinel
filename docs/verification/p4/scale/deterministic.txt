@@ -1,0 +1,52 @@
+Private cluster: /tmp/sentinel.q4rNqjBs
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -timeout 12m -count=1 -v ./internal/integration -run '^TestScale4$'
+=== RUN   TestScale4
+=== RUN   TestScale4/10
+    scale4_test.go:132: WINDOW4 deterministic 10 1 9 9 0 1781784 19 5
+    scale4_test.go:132: WINDOW4 deterministic 10 2 19 19 0 1200336 19 5
+    scale4_test.go:132: WINDOW4 deterministic 10 3 29 29 0 2235000 19 5
+    scale4_test.go:132: WINDOW4 deterministic 10 4 39 39 0 1288440 19 5
+    scale4_test.go:146: SCALE4 deterministic 10 40 40 0 3901 3922 3922 1420 {14.144,28.315,32.058} 0 0 0 0
+=== RUN   TestScale4/50
+    scale4_test.go:132: WINDOW4 deterministic 50 1 49 49 0 2158296 19 5
+    scale4_test.go:132: WINDOW4 deterministic 50 2 99 99 0 1624736 19 5
+    scale4_test.go:132: WINDOW4 deterministic 50 3 149 149 0 1380184 19 5
+    scale4_test.go:132: WINDOW4 deterministic 50 4 199 199 0 2428832 21 6
+    scale4_test.go:146: SCALE4 deterministic 50 200 200 0 3995 4016 4016 6575 {9.349,21.695,24.399} 0 0 0 0
+=== RUN   TestScale4/100
+    scale4_test.go:132: WINDOW4 deterministic 100 1 99 98 0 2770624 19 5
+    scale4_test.go:132: WINDOW4 deterministic 100 2 199 199 0 2202240 19 5
+    scale4_test.go:132: WINDOW4 deterministic 100 3 299 298 0 2342232 19 5
+    scale4_test.go:132: WINDOW4 deterministic 100 4 399 398 0 2408248 19 5
+    scale4_test.go:146: SCALE4 deterministic 100 400 400 0 3992 4003 4003 5925 {10.502,21.411,24.224} 0 0 0 0
+=== RUN   TestScale4/250
+    scale4_test.go:132: WINDOW4 deterministic 250 1 249 247 0 2010136 19 5
+    scale4_test.go:132: WINDOW4 deterministic 250 2 499 498 0 2615800 19 6
+    scale4_test.go:132: WINDOW4 deterministic 250 3 749 746 0 1933640 19 6
+    scale4_test.go:132: WINDOW4 deterministic 250 4 999 998 0 3041744 19 6
+    scale4_test.go:146: SCALE4 deterministic 250 1000 1000 0 3996 4018 4018 9886 {10.345,21.108,22.413} 0 0 0 0
+=== RUN   TestScale4/500
+    scale4_test.go:132: WINDOW4 deterministic 500 1 499 491 0 3202704 19 7
+    scale4_test.go:132: WINDOW4 deterministic 500 2 999 994 0 2907520 19 9
+    scale4_test.go:132: WINDOW4 deterministic 500 3 1499 1493 0 3861080 19 9
+    scale4_test.go:132: WINDOW4 deterministic 500 4 1998 1993 0 3153152 19 9
+    scale4_test.go:146: SCALE4 deterministic 500 2000 2000 0 4001 4031 4031 7997 {10.310,19.795,21.465} 0 0 0 0
+=== RUN   TestScale4/1000
+    scale4_test.go:132: WINDOW4 deterministic 1000 1 999 993 0 6899208 19 12
+    scale4_test.go:132: WINDOW4 deterministic 1000 2 1999 1987 0 4443560 19 12
+    scale4_test.go:132: WINDOW4 deterministic 1000 3 2999 2993 0 7316248 19 12
+    scale4_test.go:132: WINDOW4 deterministic 1000 4 3999 3985 0 5025128 19 12
+    scale4_test.go:146: SCALE4 deterministic 1000 4000 4000 0 4000 4011 4011 15932 {9.511,19.144,23.057} 0 0 0 0
+--- PASS: TestScale4 (25.59s)
+    --- PASS: TestScale4/10 (4.05s)
+    --- PASS: TestScale4/50 (4.15s)
+    --- PASS: TestScale4/100 (4.16s)
+    --- PASS: TestScale4/250 (4.25s)
+    --- PASS: TestScale4/500 (4.36s)
+    --- PASS: TestScale4/1000 (4.62s)
+PASS
+ok  	sentinel/internal/integration	25.864s
+waiting for server to shut down.... done
+server stopped

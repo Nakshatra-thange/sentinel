@@ -1,0 +1,53 @@
+Private cluster: /tmp/sentinel.J7c8OBWS
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -timeout 12m -count=1 -v ./internal/integration -run '^TestScale4$'
+=== RUN   TestScale4
+=== RUN   TestScale4/100
+    scale4_test.go:132: WINDOW4 fixture 100 1 99 98 0 4762280 20 5
+    scale4_test.go:132: WINDOW4 fixture 100 2 199 199 0 5466656 22 5
+    scale4_test.go:132: WINDOW4 fixture 100 3 299 298 0 5902400 22 5
+    scale4_test.go:132: WINDOW4 fixture 100 4 399 397 0 5954936 22 5
+    scale4_test.go:132: WINDOW4 fixture 100 5 499 499 0 4899488 22 5
+    scale4_test.go:132: WINDOW4 fixture 100 6 599 598 0 5414368 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 7 699 698 0 5576816 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 8 799 798 0 5136344 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 9 899 899 0 4235672 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 10 999 999 0 4349608 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 11 1099 1098 0 4193176 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 12 1199 1198 0 3939416 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 13 1299 1297 0 5758496 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 14 1399 1399 0 5658016 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 15 1499 1498 0 5650464 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 16 1599 1599 0 5289736 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 17 1699 1698 0 4365888 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 18 1799 1799 0 4645344 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 19 1899 1899 0 4791128 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 20 1999 1999 0 4691112 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 21 2099 2098 0 6340800 22 6
+    scale4_test.go:132: WINDOW4 fixture 100 22 2199 2198 0 4494088 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 23 2299 2299 0 4051736 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 24 2399 2399 0 6334944 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 25 2499 2498 0 4511696 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 26 2599 2598 0 4092640 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 27 2699 2699 0 6730616 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 28 2799 2798 0 5587128 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 29 2899 2899 0 4098032 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 30 2999 2998 0 6624248 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 31 3099 3098 0 5912392 22 8
+    scale4_test.go:132: WINDOW4 fixture 100 32 3199 3199 0 6357496 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 33 3299 3297 0 4516784 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 34 3399 3399 0 6986448 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 35 3499 3499 0 6130632 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 36 3599 3599 0 5166080 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 37 3699 3698 0 6415952 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 38 3799 3798 0 5517360 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 39 3899 3899 0 4983232 22 11
+    scale4_test.go:132: WINDOW4 fixture 100 40 3999 3998 0 7429024 22 11
+    scale4_test.go:146: SCALE4 fixture 100 4000 4000 0 39991 40004 40004 14495 {10.030,20.878,24.393} 300 300 0 0
+--- PASS: TestScale4 (40.22s)
+    --- PASS: TestScale4/100 (40.22s)
+PASS
+ok  	sentinel/internal/integration	40.474s
+waiting for server to shut down.... done
+server stopped

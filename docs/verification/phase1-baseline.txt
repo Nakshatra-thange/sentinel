@@ -1,0 +1,100 @@
+Private cluster: /tmp/sentinel.340GdBDm
+waiting for server to start.... done
+server started
+cd backend && go fmt ./... && go vet ./... && go test -count=1 ./... && go build ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	1.125s
+ok  	sentinel/internal/core	0.673s
+ok  	sentinel/internal/integration	1.668s
+?   	sentinel/internal/store	[no test files]
+?   	sentinel/internal/workload	[no test files]
+/Library/Developer/CommandLineTools/usr/bin/make integration race acceptance
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=345 pending_final=0
+    acceptance_test.go:58: http_us=984/1824/2560 unique/s=5594.69 drain/s=4527.97 submit=178.740916ms drain=220.8495ms
+    acceptance_test.go:66: commit_to_commit_us {55444,117261,123476}
+    acceptance_test.go:68: fold_us {248,543,1060} receipt_to_finished_us {55635,117441,123826}
+--- PASS: TestAcceptance (5.29s)
+=== RUN   TestExtraWorkloads
+=== RUN   TestExtraWorkloads/conflict
+=== RUN   TestExtraWorkloads/concurrent
+=== RUN   TestExtraWorkloads/gap
+=== RUN   TestExtraWorkloads/reorder
+=== RUN   TestExtraWorkloads/interrupt
+--- PASS: TestExtraWorkloads (2.27s)
+    --- PASS: TestExtraWorkloads/conflict (0.06s)
+    --- PASS: TestExtraWorkloads/concurrent (0.05s)
+    --- PASS: TestExtraWorkloads/gap (2.06s)
+    --- PASS: TestExtraWorkloads/reorder (0.06s)
+    --- PASS: TestExtraWorkloads/interrupt (0.04s)
+=== RUN   TestHTTP
+--- PASS: TestHTTP (0.53s)
+=== RUN   TestSchema
+--- PASS: TestSchema (0.03s)
+=== RUN   TestContended
+--- PASS: TestContended (0.05s)
+=== RUN   TestOrdering
+--- PASS: TestOrdering (5.04s)
+=== RUN   TestSkipLockedConversation
+--- PASS: TestSkipLockedConversation (0.02s)
+=== RUN   TestCrashWindows
+=== RUN   TestCrashWindows/before_accept
+=== RUN   TestCrashWindows/after_accept
+=== RUN   TestCrashWindows/before_fold
+=== RUN   TestCrashWindows/before_commit
+=== RUN   TestCrashWindows/after_commit
+--- PASS: TestCrashWindows (0.29s)
+    --- PASS: TestCrashWindows/before_accept (0.11s)
+    --- PASS: TestCrashWindows/after_accept (0.06s)
+    --- PASS: TestCrashWindows/before_fold (0.04s)
+    --- PASS: TestCrashWindows/before_commit (0.04s)
+    --- PASS: TestCrashWindows/after_commit (0.03s)
+=== RUN   TestRetryAndPoison
+2026/12/29 14:12:48 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=3f5c247d-42b2-4105-80e4-ed0f972bc3c2 position=1 attempt=1 category=transient_fold status=retry
+2026/12/29 14:12:48 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=3f5c247d-42b2-4105-80e4-ed0f972bc3c2 position=1 attempt=2 category=transient_fold status=retry
+2026/12/29 14:12:48 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=3f5c247d-42b2-4105-80e4-ed0f972bc3c2 position=1 attempt=3 category=transient_fold status=terminal
+2026/12/29 14:12:48 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=aa9fba6c-919f-441b-94fa-acb4c77248d1 position=2 attempt=1 category=invalid_lifecycle status=terminal
+--- PASS: TestRetryAndPoison (0.02s)
+=== RUN   TestCancellation
+--- PASS: TestCancellation (0.03s)
+=== RUN   TestDatabaseOutage
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=50ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=100ms
+2026/12/29 14:12:48 WARN worker unavailable category=transaction delay=100ms
+--- PASS: TestDatabaseOutage (0.32s)
+=== RUN   TestAbortedTransactionRetry
+2026/12/29 14:12:49 WARN processing failure tenant=00000000-0000-4000-8000-000000000001 conversation=549a6724-c89c-420e-9a9f-93f91ae21b57 position=1 attempt=1 category=transient_fold status=retry
+--- PASS: TestAbortedTransactionRetry (0.10s)
+PASS
+ok  	sentinel/internal/integration	14.292s
+cd backend && INTEGRATION=1 go test -count=1 -race ./...
+?   	sentinel/cmd/eventgen	[no test files]
+?   	sentinel/cmd/sentinel	[no test files]
+ok  	sentinel/internal/api	1.558s
+ok  	sentinel/internal/core	2.062s
+ok  	sentinel/internal/integration	16.983s
+?   	sentinel/internal/store	[no test files]
+?   	sentinel/internal/workload	[no test files]
+cd backend && INTEGRATION=1 go test -count=1 -v ./internal/integration -run '^TestAcceptance$'
+=== RUN   TestAcceptance
+    acceptance_test.go:56: unique=1000 retries=100 journal=1000 done=1000 duplicate_effects=0 failures=0 closed=20/20 tenants=500+500 pending_after_posts=383 pending_final=0
+    acceptance_test.go:58: http_us=997/1835/2633 unique/s=5572.66 drain/s=4515.37 submit=179.447625ms drain=221.465667ms
+    acceptance_test.go:66: commit_to_commit_us {59143,117071,125127}
+    acceptance_test.go:68: fold_us {244,519,920} receipt_to_finished_us {59397,117272,125321}
+--- PASS: TestAcceptance (5.24s)
+PASS
+ok  	sentinel/internal/integration	5.539s
+sh scripts/process-smoke.sh
+{"status":"ok"}
+generated=60 unique_accepted=60 retries=12 conflicts=0
+processed=60 pending=0
+API and worker exited cleanly
+waiting for server to shut down.... done
+server stopped

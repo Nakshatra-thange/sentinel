@@ -1,0 +1,834 @@
+Private cluster: /tmp/sentinel.wQnSAegJ
+waiting for server to start.... done
+server started
+cd backend && SERVICE4=1 INTEGRATION=1 go test -v -count=1 ./internal/integration -run '^TestService4$'
+=== RUN   TestService4
+{"duration_us":823,"link":"","position":1,"span":"journal_commit","started_us":1798567773508003,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1806,"link":"","position":1,"span":"worker_commit","started_us":1798567773508835,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":489,"link":"","position":2,"span":"journal_commit","started_us":1798567773510716,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":476,"link":"c6e3e1a5676d218caa5f9e8a38076a1a32f00df4722fa5bb1b0fe2a73359a443","position":2,"span":"schedule","started_us":1798567773514145,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4153,"link":"","position":2,"span":"worker_commit","started_us":1798567773511211,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":543,"link":"c6e3e1a5676d218caa5f9e8a38076a1a32f00df4722fa5bb1b0fe2a73359a443","position":2,"span":"claim","started_us":1798567773515369,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":101849,"link":"c6e3e1a5676d218caa5f9e8a38076a1a32f00df4722fa5bb1b0fe2a73359a443","position":2,"span":"model_request","started_us":1798567773515917,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":819,"link":"c6e3e1a5676d218caa5f9e8a38076a1a32f00df4722fa5bb1b0fe2a73359a443","position":2,"span":"validation_invalid","started_us":1798567773617827,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1190,"link":"","position":2,"span":"alert_write","started_us":1798567773621671,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+INFO:     Started server process [95172]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"duration_us":7636,"link":"","position":3,"span":"journal_commit","started_us":1798567774134816,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":543,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"schedule","started_us":1798567774164741,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":6075,"link":"","position":3,"span":"worker_commit","started_us":1798567774160209,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":903,"link":"","position":4,"span":"journal_commit","started_us":1798567774177589,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":200,"link":"179cf1735c5918c9df1b3bf8add77e70a743ef8195d6baf80d10afda98093f8d","position":4,"span":"schedule","started_us":1798567774181806,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1819,"link":"","position":4,"span":"worker_commit","started_us":1798567774180608,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":773,"link":"","position":5,"span":"journal_commit","started_us":1798567774214252,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":634,"link":"a6566bd6f627ce1656a4d76f713e77c0fc0fd3a064455be73e94f184197949a3","position":5,"span":"schedule","started_us":1798567774225830,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":5297,"link":"","position":5,"span":"worker_commit","started_us":1798567774222160,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":681,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"claim","started_us":1798567774227812,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":197,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"model_request","started_us":1798567774230824,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":487,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"validation_unavailable","started_us":1798567774231039,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":725,"link":"","position":6,"span":"journal_commit","started_us":1798567774250310,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":222,"link":"f536f46842b6927cfe5b6fdee68fd979e3612ba2af21c40a22ac279fe4d6b113","position":6,"span":"schedule","started_us":1798567774266642,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2273,"link":"","position":6,"span":"worker_commit","started_us":1798567774265084,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":704,"link":"","position":7,"span":"journal_commit","started_us":1798567774286074,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":220,"link":"c1ab2529048da64ad9c2168c1d8eb8eb79af1f2b431b2494ac809548ef2398d2","position":7,"span":"schedule","started_us":1798567774288834,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1912,"link":"","position":7,"span":"worker_commit","started_us":1798567774287601,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":600,"link":"","position":8,"span":"journal_commit","started_us":1798567774321813,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":201,"link":"46b3bf00dcf25db278e9dfe68442f47b1cd074afaa66dfd28c2d94b714f7a374","position":8,"span":"schedule","started_us":1798567774327936,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1876,"link":"","position":8,"span":"worker_commit","started_us":1798567774326766,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":714,"link":"","position":9,"span":"journal_commit","started_us":1798567774358341,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":226,"link":"d0f6b615dbe0f514d59020a2f5b55966bbf88286a6c521b9d4afe30eb8984383","position":9,"span":"schedule","started_us":1798567774371508,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2283,"link":"","position":9,"span":"worker_commit","started_us":1798567774370013,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":611,"link":"","position":10,"span":"journal_commit","started_us":1798567774394288,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":243,"link":"12b1f4e46b52acc80cb8444332a2f41b3ff60fb2239aae78bc44d5ff3760dfc5","position":10,"span":"schedule","started_us":1798567774412989,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2610,"link":"","position":10,"span":"worker_commit","started_us":1798567774411345,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":722,"link":"","position":11,"span":"journal_commit","started_us":1798567774430386,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":202,"link":"f397dcc6ecd257c4f8c06cde9a7c55b2f86a546dbd28482f84deec752984fbfb","position":11,"span":"schedule","started_us":1798567774432972,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2134,"link":"","position":11,"span":"worker_commit","started_us":1798567774431589,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1170,"link":"","position":12,"span":"journal_commit","started_us":1798567774466512,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":265,"link":"9e8c345ea7e00085cf9fed4cba3e4f6b3709b49853f234905174cdd319b2a5ce","position":12,"span":"schedule","started_us":1798567774476186,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4737,"link":"","position":12,"span":"worker_commit","started_us":1798567774472651,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":829,"link":"","position":13,"span":"journal_commit","started_us":1798567774503328,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":645,"link":"f6f9627de37e4379f9c66a30c7ba540afa9a667e73caad23f474a028010275c4","position":13,"span":"schedule","started_us":1798567774518901,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":5715,"link":"","position":13,"span":"worker_commit","started_us":1798567774515067,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+INFO:     Started server process [95178]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18082 (Press CTRL+C to quit)
+{"duration_us":940,"link":"","position":14,"span":"journal_commit","started_us":1798567774539235,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":233,"link":"637d8e673e85e897e8dca20a8062fca611f31c02a146bcbdeec6bc4b4c29af02","position":14,"span":"schedule","started_us":1798567774542496,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2104,"link":"","position":14,"span":"worker_commit","started_us":1798567774541124,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+    service4_test.go:98: RESTART4 314.112542ms 12 12
+{"duration_us":341,"link":"179cf1735c5918c9df1b3bf8add77e70a743ef8195d6baf80d10afda98093f8d","position":4,"span":"claim","started_us":1798567774545115,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "179cf1735c5918c9df1b3bf8add77e70a743ef8195d6baf80d10afda98093f8d", "started_us": 1798567774549058, "mode": "fixture", "ms": 0.02}
+{"duration_us":4342,"link":"179cf1735c5918c9df1b3bf8add77e70a743ef8195d6baf80d10afda98093f8d","position":4,"span":"model_request","started_us":1798567774545466,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":327,"link":"179cf1735c5918c9df1b3bf8add77e70a743ef8195d6baf80d10afda98093f8d","position":4,"span":"validation_accepted","started_us":1798567774549836,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":607,"link":"","position":4,"span":"alert_write","started_us":1798567774551539,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":294,"link":"a6566bd6f627ce1656a4d76f713e77c0fc0fd3a064455be73e94f184197949a3","position":5,"span":"claim","started_us":1798567774552371,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a6566bd6f627ce1656a4d76f713e77c0fc0fd3a064455be73e94f184197949a3", "started_us": 1798567774553176, "mode": "fixture", "ms": 0.02}
+{"duration_us":809,"link":"a6566bd6f627ce1656a4d76f713e77c0fc0fd3a064455be73e94f184197949a3","position":5,"span":"model_request","started_us":1798567774552671,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":260,"link":"a6566bd6f627ce1656a4d76f713e77c0fc0fd3a064455be73e94f184197949a3","position":5,"span":"validation_accepted","started_us":1798567774553498,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":195,"link":"","position":5,"span":"alert_write","started_us":1798567774554237,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":326,"link":"f536f46842b6927cfe5b6fdee68fd979e3612ba2af21c40a22ac279fe4d6b113","position":6,"span":"claim","started_us":1798567774554668,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f536f46842b6927cfe5b6fdee68fd979e3612ba2af21c40a22ac279fe4d6b113", "started_us": 1798567774555427, "mode": "fixture", "ms": 0.01}
+{"duration_us":1035,"link":"f536f46842b6927cfe5b6fdee68fd979e3612ba2af21c40a22ac279fe4d6b113","position":6,"span":"model_request","started_us":1798567774555000,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1358,"link":"f536f46842b6927cfe5b6fdee68fd979e3612ba2af21c40a22ac279fe4d6b113","position":6,"span":"validation_accepted","started_us":1798567774556109,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":831,"link":"","position":6,"span":"alert_write","started_us":1798567774560410,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1066,"link":"c1ab2529048da64ad9c2168c1d8eb8eb79af1f2b431b2494ac809548ef2398d2","position":7,"span":"claim","started_us":1798567774561576,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c1ab2529048da64ad9c2168c1d8eb8eb79af1f2b431b2494ac809548ef2398d2", "started_us": 1798567774563511, "mode": "fixture", "ms": 0.02}
+{"duration_us":1242,"link":"c1ab2529048da64ad9c2168c1d8eb8eb79af1f2b431b2494ac809548ef2398d2","position":7,"span":"model_request","started_us":1798567774562650,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":627,"link":"c1ab2529048da64ad9c2168c1d8eb8eb79af1f2b431b2494ac809548ef2398d2","position":7,"span":"validation_accepted","started_us":1798567774563978,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":406,"link":"","position":7,"span":"alert_write","started_us":1798567774565558,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":398,"link":"46b3bf00dcf25db278e9dfe68442f47b1cd074afaa66dfd28c2d94b714f7a374","position":8,"span":"claim","started_us":1798567774566215,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "46b3bf00dcf25db278e9dfe68442f47b1cd074afaa66dfd28c2d94b714f7a374", "started_us": 1798567774567496, "mode": "fixture", "ms": 0.01}
+{"duration_us":1241,"link":"46b3bf00dcf25db278e9dfe68442f47b1cd074afaa66dfd28c2d94b714f7a374","position":8,"span":"model_request","started_us":1798567774566694,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":360,"link":"46b3bf00dcf25db278e9dfe68442f47b1cd074afaa66dfd28c2d94b714f7a374","position":8,"span":"validation_accepted","started_us":1798567774567998,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":376,"link":"","position":8,"span":"alert_write","started_us":1798567774568901,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":521,"link":"d0f6b615dbe0f514d59020a2f5b55966bbf88286a6c521b9d4afe30eb8984383","position":9,"span":"claim","started_us":1798567774569587,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "d0f6b615dbe0f514d59020a2f5b55966bbf88286a6c521b9d4afe30eb8984383", "started_us": 1798567774570576, "mode": "fixture", "ms": 0.01}
+{"duration_us":706,"link":"d0f6b615dbe0f514d59020a2f5b55966bbf88286a6c521b9d4afe30eb8984383","position":9,"span":"model_request","started_us":1798567774570115,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":342,"link":"d0f6b615dbe0f514d59020a2f5b55966bbf88286a6c521b9d4afe30eb8984383","position":9,"span":"validation_accepted","started_us":1798567774570842,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":227,"link":"","position":9,"span":"alert_write","started_us":1798567774572474,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":761,"link":"12b1f4e46b52acc80cb8444332a2f41b3ff60fb2239aae78bc44d5ff3760dfc5","position":10,"span":"claim","started_us":1798567774572873,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "12b1f4e46b52acc80cb8444332a2f41b3ff60fb2239aae78bc44d5ff3760dfc5", "started_us": 1798567774574957, "mode": "fixture", "ms": 0.01}
+{"duration_us":1914,"link":"12b1f4e46b52acc80cb8444332a2f41b3ff60fb2239aae78bc44d5ff3760dfc5","position":10,"span":"model_request","started_us":1798567774573641,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3005,"link":"","position":15,"span":"journal_commit","started_us":1798567774575342,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3210,"link":"12b1f4e46b52acc80cb8444332a2f41b3ff60fb2239aae78bc44d5ff3760dfc5","position":10,"span":"validation_accepted","started_us":1798567774575634,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1103,"link":"","position":10,"span":"alert_write","started_us":1798567774580656,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":930,"link":"f397dcc6ecd257c4f8c06cde9a7c55b2f86a546dbd28482f84deec752984fbfb","position":11,"span":"claim","started_us":1798567774582027,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f397dcc6ecd257c4f8c06cde9a7c55b2f86a546dbd28482f84deec752984fbfb", "started_us": 1798567774584452, "mode": "fixture", "ms": 0.02}
+{"duration_us":2281,"link":"f397dcc6ecd257c4f8c06cde9a7c55b2f86a546dbd28482f84deec752984fbfb","position":11,"span":"model_request","started_us":1798567774582978,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":139,"link":"0adf887471afde40e40087450d2d9bf7fd4dd9ed9369cafbe63cd39a2a12b247","position":15,"span":"schedule","started_us":1798567774585326,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2519,"link":"","position":15,"span":"worker_commit","started_us":1798567774583713,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1580,"link":"f397dcc6ecd257c4f8c06cde9a7c55b2f86a546dbd28482f84deec752984fbfb","position":11,"span":"validation_accepted","started_us":1798567774585288,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":227,"link":"","position":11,"span":"alert_write","started_us":1798567774588354,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":429,"link":"9e8c345ea7e00085cf9fed4cba3e4f6b3709b49853f234905174cdd319b2a5ce","position":12,"span":"claim","started_us":1798567774589364,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "9e8c345ea7e00085cf9fed4cba3e4f6b3709b49853f234905174cdd319b2a5ce", "started_us": 1798567774590386, "mode": "fixture", "ms": 0.01}
+{"duration_us":875,"link":"9e8c345ea7e00085cf9fed4cba3e4f6b3709b49853f234905174cdd319b2a5ce","position":12,"span":"model_request","started_us":1798567774589800,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":278,"link":"9e8c345ea7e00085cf9fed4cba3e4f6b3709b49853f234905174cdd319b2a5ce","position":12,"span":"validation_accepted","started_us":1798567774590696,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":241,"link":"","position":12,"span":"alert_write","started_us":1798567774591436,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":540,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"claim","started_us":1798567774591847,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12", "started_us": 1798567774593097, "mode": "fixture", "ms": 0.01}
+{"duration_us":997,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"model_request","started_us":1798567774592394,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":102,"link":"afcdf838ef04e9efe261a8d91f651e0a3ba7fc5e9459cbc5acaf07af6a648a12","position":3,"span":"validation_accepted","started_us":1798567774593425,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":160,"link":"","position":3,"span":"alert_write","started_us":1798567774593810,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":142,"link":"f6f9627de37e4379f9c66a30c7ba540afa9a667e73caad23f474a028010275c4","position":13,"span":"claim","started_us":1798567774594212,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f6f9627de37e4379f9c66a30c7ba540afa9a667e73caad23f474a028010275c4", "started_us": 1798567774594772, "mode": "fixture", "ms": 0.01}
+{"duration_us":838,"link":"f6f9627de37e4379f9c66a30c7ba540afa9a667e73caad23f474a028010275c4","position":13,"span":"model_request","started_us":1798567774594360,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":456,"link":"f6f9627de37e4379f9c66a30c7ba540afa9a667e73caad23f474a028010275c4","position":13,"span":"validation_accepted","started_us":1798567774595344,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":207,"link":"","position":13,"span":"alert_write","started_us":1798567774596196,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":147,"link":"637d8e673e85e897e8dca20a8062fca611f31c02a146bcbdeec6bc4b4c29af02","position":14,"span":"claim","started_us":1798567774597382,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "637d8e673e85e897e8dca20a8062fca611f31c02a146bcbdeec6bc4b4c29af02", "started_us": 1798567774598300, "mode": "fixture", "ms": 0.02}
+{"duration_us":1237,"link":"637d8e673e85e897e8dca20a8062fca611f31c02a146bcbdeec6bc4b4c29af02","position":14,"span":"model_request","started_us":1798567774597536,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":305,"link":"637d8e673e85e897e8dca20a8062fca611f31c02a146bcbdeec6bc4b4c29af02","position":14,"span":"validation_accepted","started_us":1798567774598852,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":154,"link":"","position":14,"span":"alert_write","started_us":1798567774600057,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":143,"link":"0adf887471afde40e40087450d2d9bf7fd4dd9ed9369cafbe63cd39a2a12b247","position":15,"span":"claim","started_us":1798567774600299,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "0adf887471afde40e40087450d2d9bf7fd4dd9ed9369cafbe63cd39a2a12b247", "started_us": 1798567774602090, "mode": "fixture", "ms": 0.02}
+{"duration_us":2541,"link":"0adf887471afde40e40087450d2d9bf7fd4dd9ed9369cafbe63cd39a2a12b247","position":15,"span":"model_request","started_us":1798567774600448,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":436,"link":"0adf887471afde40e40087450d2d9bf7fd4dd9ed9369cafbe63cd39a2a12b247","position":15,"span":"validation_accepted","started_us":1798567774603168,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":343,"link":"","position":15,"span":"alert_write","started_us":1798567774605405,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":787,"link":"","position":16,"span":"journal_commit","started_us":1798567774613655,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":345,"link":"729152bfe140ca54583ea1e5ec3f9b15a975a5f7c2385f4193b0ad9f369961f8","position":16,"span":"schedule","started_us":1798567774618515,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2306,"link":"","position":16,"span":"worker_commit","started_us":1798567774617311,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":452,"link":"","position":17,"span":"journal_commit","started_us":1798567774649606,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":100,"link":"55ac28df32a63bc5512e6b3ba855bb3e4a57c578a312b4ce751727961f27b4bf","position":17,"span":"schedule","started_us":1798567774659020,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1385,"link":"","position":17,"span":"worker_commit","started_us":1798567774658354,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":445,"link":"","position":18,"span":"journal_commit","started_us":1798567774685615,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":111,"link":"f6bf910c88a19c66c0df84b60b3dbd8b2a6f06b47d98218907ba3a7fc4647e26","position":18,"span":"schedule","started_us":1798567774689754,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1131,"link":"","position":18,"span":"worker_commit","started_us":1798567774689126,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2743,"link":"","position":19,"span":"journal_commit","started_us":1798567774721625,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":619,"link":"b7e52d6a81f7f707b8acf9ada330a1d9af8446cd77269967359b31ddc134108f","position":19,"span":"schedule","started_us":1798567774736356,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":5491,"link":"","position":19,"span":"worker_commit","started_us":1798567774732453,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1015,"link":"729152bfe140ca54583ea1e5ec3f9b15a975a5f7c2385f4193b0ad9f369961f8","position":16,"span":"claim","started_us":1798567774756471,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "729152bfe140ca54583ea1e5ec3f9b15a975a5f7c2385f4193b0ad9f369961f8", "started_us": 1798567774758362, "mode": "fixture", "ms": 0.02}
+{"duration_us":1227,"link":"729152bfe140ca54583ea1e5ec3f9b15a975a5f7c2385f4193b0ad9f369961f8","position":16,"span":"model_request","started_us":1798567774757508,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":496,"link":"729152bfe140ca54583ea1e5ec3f9b15a975a5f7c2385f4193b0ad9f369961f8","position":16,"span":"validation_accepted","started_us":1798567774758758,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":614,"link":"","position":16,"span":"alert_write","started_us":1798567774760610,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":308,"link":"55ac28df32a63bc5512e6b3ba855bb3e4a57c578a312b4ce751727961f27b4bf","position":17,"span":"claim","started_us":1798567774761377,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "55ac28df32a63bc5512e6b3ba855bb3e4a57c578a312b4ce751727961f27b4bf", "started_us": 1798567774762211, "mode": "fixture", "ms": 0.01}
+{"duration_us":3001,"link":"","position":20,"span":"journal_commit","started_us":1798567774759413,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":864,"link":"55ac28df32a63bc5512e6b3ba855bb3e4a57c578a312b4ce751727961f27b4bf","position":17,"span":"model_request","started_us":1798567774761693,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":349,"link":"ed034a85079a46cf77fd6888b6d98b8c551c18561ec5f5c2592acb2dbd38214e","position":20,"span":"schedule","started_us":1798567774765309,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3771,"link":"","position":20,"span":"worker_commit","started_us":1798567774762491,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3901,"link":"55ac28df32a63bc5512e6b3ba855bb3e4a57c578a312b4ce751727961f27b4bf","position":17,"span":"validation_accepted","started_us":1798567774762621,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":310,"link":"","position":17,"span":"alert_write","started_us":1798567774767422,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":305,"link":"f6bf910c88a19c66c0df84b60b3dbd8b2a6f06b47d98218907ba3a7fc4647e26","position":18,"span":"claim","started_us":1798567774767918,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f6bf910c88a19c66c0df84b60b3dbd8b2a6f06b47d98218907ba3a7fc4647e26", "started_us": 1798567774768872, "mode": "fixture", "ms": 0.02}
+{"duration_us":1004,"link":"f6bf910c88a19c66c0df84b60b3dbd8b2a6f06b47d98218907ba3a7fc4647e26","position":18,"span":"model_request","started_us":1798567774768230,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":284,"link":"f6bf910c88a19c66c0df84b60b3dbd8b2a6f06b47d98218907ba3a7fc4647e26","position":18,"span":"validation_accepted","started_us":1798567774769297,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":201,"link":"","position":18,"span":"alert_write","started_us":1798567774770023,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":152,"link":"b7e52d6a81f7f707b8acf9ada330a1d9af8446cd77269967359b31ddc134108f","position":19,"span":"claim","started_us":1798567774770337,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "b7e52d6a81f7f707b8acf9ada330a1d9af8446cd77269967359b31ddc134108f", "started_us": 1798567774770972, "mode": "fixture", "ms": 0.01}
+{"duration_us":778,"link":"b7e52d6a81f7f707b8acf9ada330a1d9af8446cd77269967359b31ddc134108f","position":19,"span":"model_request","started_us":1798567774770495,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":99,"link":"b7e52d6a81f7f707b8acf9ada330a1d9af8446cd77269967359b31ddc134108f","position":19,"span":"validation_accepted","started_us":1798567774771323,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":191,"link":"","position":19,"span":"alert_write","started_us":1798567774771795,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":140,"link":"ed034a85079a46cf77fd6888b6d98b8c551c18561ec5f5c2592acb2dbd38214e","position":20,"span":"claim","started_us":1798567774772097,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "ed034a85079a46cf77fd6888b6d98b8c551c18561ec5f5c2592acb2dbd38214e", "started_us": 1798567774772656, "mode": "fixture", "ms": 0.01}
+{"duration_us":708,"link":"ed034a85079a46cf77fd6888b6d98b8c551c18561ec5f5c2592acb2dbd38214e","position":20,"span":"model_request","started_us":1798567774772243,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":94,"link":"ed034a85079a46cf77fd6888b6d98b8c551c18561ec5f5c2592acb2dbd38214e","position":20,"span":"validation_accepted","started_us":1798567774772972,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":130,"link":"","position":20,"span":"alert_write","started_us":1798567774773349,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":510,"link":"","position":21,"span":"journal_commit","started_us":1798567774798459,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":105,"link":"80cf5d51414b5a41400a3e5b0b940e8561c0461315910850f72135a5b5a005cf","position":21,"span":"schedule","started_us":1798567774799519,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1061,"link":"","position":21,"span":"worker_commit","started_us":1798567774798945,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":375,"link":"","position":22,"span":"journal_commit","started_us":1798567774834760,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":98,"link":"968d652cf8b648890d041c545754c6a33250e242f57629032786579b40005970","position":22,"span":"schedule","started_us":1798567774843006,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1424,"link":"","position":22,"span":"worker_commit","started_us":1798567774841966,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":626,"link":"","position":23,"span":"journal_commit","started_us":1798567774870282,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":210,"link":"fef91bb48e643a93139032c2c1bd72f698171ce53b6f8d7479187b7996927fb1","position":23,"span":"schedule","started_us":1798567774886574,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2165,"link":"","position":23,"span":"worker_commit","started_us":1798567774885033,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":535,"link":"","position":24,"span":"journal_commit","started_us":1798567774905957,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":191,"link":"45a573290a72aa5654f6fac43c92bdec2f026a5445cf933db919733ed8971955","position":24,"span":"schedule","started_us":1798567774908567,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1745,"link":"","position":24,"span":"worker_commit","started_us":1798567774907408,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":639,"link":"80cf5d51414b5a41400a3e5b0b940e8561c0461315910850f72135a5b5a005cf","position":21,"span":"claim","started_us":1798567774924729,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "80cf5d51414b5a41400a3e5b0b940e8561c0461315910850f72135a5b5a005cf", "started_us": 1798567774926094, "mode": "fixture", "ms": 0.02}
+{"duration_us":1093,"link":"80cf5d51414b5a41400a3e5b0b940e8561c0461315910850f72135a5b5a005cf","position":21,"span":"model_request","started_us":1798567774925375,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":106,"link":"80cf5d51414b5a41400a3e5b0b940e8561c0461315910850f72135a5b5a005cf","position":21,"span":"validation_accepted","started_us":1798567774926490,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":138,"link":"","position":21,"span":"alert_write","started_us":1798567774926942,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":151,"link":"968d652cf8b648890d041c545754c6a33250e242f57629032786579b40005970","position":22,"span":"claim","started_us":1798567774927363,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "968d652cf8b648890d041c545754c6a33250e242f57629032786579b40005970", "started_us": 1798567774928013, "mode": "fixture", "ms": 0.01}
+{"duration_us":856,"link":"968d652cf8b648890d041c545754c6a33250e242f57629032786579b40005970","position":22,"span":"model_request","started_us":1798567774927520,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":103,"link":"968d652cf8b648890d041c545754c6a33250e242f57629032786579b40005970","position":22,"span":"validation_accepted","started_us":1798567774928398,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":158,"link":"","position":22,"span":"alert_write","started_us":1798567774928792,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":145,"link":"fef91bb48e643a93139032c2c1bd72f698171ce53b6f8d7479187b7996927fb1","position":23,"span":"claim","started_us":1798567774929293,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "fef91bb48e643a93139032c2c1bd72f698171ce53b6f8d7479187b7996927fb1", "started_us": 1798567774929855, "mode": "fixture", "ms": 0.01}
+{"duration_us":782,"link":"fef91bb48e643a93139032c2c1bd72f698171ce53b6f8d7479187b7996927fb1","position":23,"span":"model_request","started_us":1798567774929444,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":103,"link":"fef91bb48e643a93139032c2c1bd72f698171ce53b6f8d7479187b7996927fb1","position":23,"span":"validation_accepted","started_us":1798567774930244,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":121,"link":"","position":23,"span":"alert_write","started_us":1798567774930625,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":134,"link":"45a573290a72aa5654f6fac43c92bdec2f026a5445cf933db919733ed8971955","position":24,"span":"claim","started_us":1798567774930846,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "45a573290a72aa5654f6fac43c92bdec2f026a5445cf933db919733ed8971955", "started_us": 1798567774931370, "mode": "fixture", "ms": 0.01}
+{"duration_us":716,"link":"45a573290a72aa5654f6fac43c92bdec2f026a5445cf933db919733ed8971955","position":24,"span":"model_request","started_us":1798567774930985,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":89,"link":"45a573290a72aa5654f6fac43c92bdec2f026a5445cf933db919733ed8971955","position":24,"span":"validation_accepted","started_us":1798567774931719,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":124,"link":"","position":24,"span":"alert_write","started_us":1798567774932092,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":326,"link":"","position":25,"span":"journal_commit","started_us":1798567774942550,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":132,"link":"165a9e8a94e3c77f216b34e60aad6548115bc61a86489b2fda50701b5506ce83","position":25,"span":"schedule","started_us":1798567774946807,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1102,"link":"","position":25,"span":"worker_commit","started_us":1798567774946253,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":596,"link":"","position":26,"span":"journal_commit","started_us":1798567774978877,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":226,"link":"9c6a5625f7cd7d3398ff411d54f768607c1e2f1d19cc4a7fec1ac783c24b42ef","position":26,"span":"schedule","started_us":1798567774988426,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2065,"link":"","position":26,"span":"worker_commit","started_us":1798567774987155,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":397,"link":"","position":27,"span":"journal_commit","started_us":1798567775015008,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":201,"link":"03e16162d31d4ec697503876e3a8a679a9841e11e3e9dcf75fdb9dbdae0a534a","position":27,"span":"schedule","started_us":1798567775030006,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2416,"link":"","position":27,"span":"worker_commit","started_us":1798567775028461,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":664,"link":"","position":28,"span":"journal_commit","started_us":1798567775050462,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":204,"link":"8046b0c21e454cdd97b5c6985d98f6f14384b7205f798779ebd313e241170f1d","position":28,"span":"schedule","started_us":1798567775072637,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2202,"link":"","position":28,"span":"worker_commit","started_us":1798567775071121,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":643,"link":"165a9e8a94e3c77f216b34e60aad6548115bc61a86489b2fda50701b5506ce83","position":25,"span":"claim","started_us":1798567775083379,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "165a9e8a94e3c77f216b34e60aad6548115bc61a86489b2fda50701b5506ce83", "started_us": 1798567775084836, "mode": "fixture", "ms": 0.02}
+{"duration_us":1204,"link":"165a9e8a94e3c77f216b34e60aad6548115bc61a86489b2fda50701b5506ce83","position":25,"span":"model_request","started_us":1798567775084035,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":467,"link":"165a9e8a94e3c77f216b34e60aad6548115bc61a86489b2fda50701b5506ce83","position":25,"span":"validation_accepted","started_us":1798567775085265,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":536,"link":"","position":25,"span":"alert_write","started_us":1798567775087192,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":306,"link":"9c6a5625f7cd7d3398ff411d54f768607c1e2f1d19cc4a7fec1ac783c24b42ef","position":26,"span":"claim","started_us":1798567775087868,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2327,"link":"","position":29,"span":"journal_commit","started_us":1798567775086196,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "9c6a5625f7cd7d3398ff411d54f768607c1e2f1d19cc4a7fec1ac783c24b42ef", "started_us": 1798567775088742, "mode": "fixture", "ms": 0.02}
+{"duration_us":861,"link":"9c6a5625f7cd7d3398ff411d54f768607c1e2f1d19cc4a7fec1ac783c24b42ef","position":26,"span":"model_request","started_us":1798567775088190,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":107,"link":"9c6a5625f7cd7d3398ff411d54f768607c1e2f1d19cc4a7fec1ac783c24b42ef","position":26,"span":"validation_accepted","started_us":1798567775089096,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":175,"link":"","position":26,"span":"alert_write","started_us":1798567775089596,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":164,"link":"03e16162d31d4ec697503876e3a8a679a9841e11e3e9dcf75fdb9dbdae0a534a","position":27,"span":"claim","started_us":1798567775089878,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "03e16162d31d4ec697503876e3a8a679a9841e11e3e9dcf75fdb9dbdae0a534a", "started_us": 1798567775090497, "mode": "fixture", "ms": 0.02}
+{"duration_us":787,"link":"03e16162d31d4ec697503876e3a8a679a9841e11e3e9dcf75fdb9dbdae0a534a","position":27,"span":"model_request","started_us":1798567775090048,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":94,"link":"03e16162d31d4ec697503876e3a8a679a9841e11e3e9dcf75fdb9dbdae0a534a","position":27,"span":"validation_accepted","started_us":1798567775090866,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":232,"link":"","position":27,"span":"alert_write","started_us":1798567775091221,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":162,"link":"8046b0c21e454cdd97b5c6985d98f6f14384b7205f798779ebd313e241170f1d","position":28,"span":"claim","started_us":1798567775091876,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "8046b0c21e454cdd97b5c6985d98f6f14384b7205f798779ebd313e241170f1d", "started_us": 1798567775092507, "mode": "fixture", "ms": 0.01}
+{"duration_us":760,"link":"8046b0c21e454cdd97b5c6985d98f6f14384b7205f798779ebd313e241170f1d","position":28,"span":"model_request","started_us":1798567775092047,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":142,"link":"c0679bbacf46c6ea71cbbe706113bafef3646c951754e8f1d2e309f0966cb00c","position":29,"span":"schedule","started_us":1798567775092704,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1896,"link":"","position":29,"span":"worker_commit","started_us":1798567775091472,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":600,"link":"8046b0c21e454cdd97b5c6985d98f6f14384b7205f798779ebd313e241170f1d","position":28,"span":"validation_accepted","started_us":1798567775092857,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":126,"link":"","position":28,"span":"alert_write","started_us":1798567775093742,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":131,"link":"c0679bbacf46c6ea71cbbe706113bafef3646c951754e8f1d2e309f0966cb00c","position":29,"span":"claim","started_us":1798567775093963,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c0679bbacf46c6ea71cbbe706113bafef3646c951754e8f1d2e309f0966cb00c", "started_us": 1798567775094539, "mode": "fixture", "ms": 0.01}
+{"duration_us":728,"link":"c0679bbacf46c6ea71cbbe706113bafef3646c951754e8f1d2e309f0966cb00c","position":29,"span":"model_request","started_us":1798567775094099,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":84,"link":"c0679bbacf46c6ea71cbbe706113bafef3646c951754e8f1d2e309f0966cb00c","position":29,"span":"validation_accepted","started_us":1798567775094843,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":128,"link":"","position":29,"span":"alert_write","started_us":1798567775095189,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":439,"link":"","position":30,"span":"journal_commit","started_us":1798567775124566,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":122,"link":"e604be1651421e0307c6ce0d2b408d1c6ccbc0e589db159ab2d1b6b870682a41","position":30,"span":"schedule","started_us":1798567775133614,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1599,"link":"","position":30,"span":"worker_commit","started_us":1798567775132699,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1236,"link":"","position":31,"span":"journal_commit","started_us":1798567775160740,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":116,"link":"ae44f591e0a3ee76297c3c3740ad738d6cfcfe118e817c39fa786041477ecaf9","position":31,"span":"schedule","started_us":1798567775175153,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1235,"link":"","position":31,"span":"worker_commit","started_us":1798567775174472,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":526,"link":"","position":32,"span":"journal_commit","started_us":1798567775197153,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":124,"link":"26fd3475c8044776bcac49a182a4a48b0f03c6752132f2577f22af6fafc9949f","position":32,"span":"schedule","started_us":1798567775216676,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1281,"link":"","position":32,"span":"worker_commit","started_us":1798567775215873,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":678,"link":"","position":33,"span":"journal_commit","started_us":1798567775232851,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":150,"link":"7c7c812ab796f48248706334baee4514389b0c6e8cf4594879eff30ed52ca8fd","position":33,"span":"schedule","started_us":1798567775237346,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1376,"link":"","position":33,"span":"worker_commit","started_us":1798567775236477,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":408,"link":"e604be1651421e0307c6ce0d2b408d1c6ccbc0e589db159ab2d1b6b870682a41","position":30,"span":"claim","started_us":1798567775246541,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "e604be1651421e0307c6ce0d2b408d1c6ccbc0e589db159ab2d1b6b870682a41", "started_us": 1798567775247758, "mode": "fixture", "ms": 0.03}
+{"duration_us":1216,"link":"e604be1651421e0307c6ce0d2b408d1c6ccbc0e589db159ab2d1b6b870682a41","position":30,"span":"model_request","started_us":1798567775246962,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":151,"link":"e604be1651421e0307c6ce0d2b408d1c6ccbc0e589db159ab2d1b6b870682a41","position":30,"span":"validation_accepted","started_us":1798567775248262,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":224,"link":"","position":30,"span":"alert_write","started_us":1798567775248968,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":194,"link":"ae44f591e0a3ee76297c3c3740ad738d6cfcfe118e817c39fa786041477ecaf9","position":31,"span":"claim","started_us":1798567775249489,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "ae44f591e0a3ee76297c3c3740ad738d6cfcfe118e817c39fa786041477ecaf9", "started_us": 1798567775250332, "mode": "fixture", "ms": 0.02}
+{"duration_us":978,"link":"ae44f591e0a3ee76297c3c3740ad738d6cfcfe118e817c39fa786041477ecaf9","position":31,"span":"model_request","started_us":1798567775249692,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":189,"link":"ae44f591e0a3ee76297c3c3740ad738d6cfcfe118e817c39fa786041477ecaf9","position":31,"span":"validation_accepted","started_us":1798567775250714,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":185,"link":"","position":31,"span":"alert_write","started_us":1798567775251309,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":206,"link":"26fd3475c8044776bcac49a182a4a48b0f03c6752132f2577f22af6fafc9949f","position":32,"span":"claim","started_us":1798567775252179,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "26fd3475c8044776bcac49a182a4a48b0f03c6752132f2577f22af6fafc9949f", "started_us": 1798567775253053, "mode": "fixture", "ms": 0.02}
+{"duration_us":990,"link":"26fd3475c8044776bcac49a182a4a48b0f03c6752132f2577f22af6fafc9949f","position":32,"span":"model_request","started_us":1798567775252394,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":155,"link":"26fd3475c8044776bcac49a182a4a48b0f03c6752132f2577f22af6fafc9949f","position":32,"span":"validation_accepted","started_us":1798567775253411,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":478,"link":"","position":32,"span":"alert_write","started_us":1798567775253950,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":918,"link":"7c7c812ab796f48248706334baee4514389b0c6e8cf4594879eff30ed52ca8fd","position":33,"span":"claim","started_us":1798567775254964,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "7c7c812ab796f48248706334baee4514389b0c6e8cf4594879eff30ed52ca8fd", "started_us": 1798567775257901, "mode": "fixture", "ms": 0.08}
+{"duration_us":3538,"link":"7c7c812ab796f48248706334baee4514389b0c6e8cf4594879eff30ed52ca8fd","position":33,"span":"model_request","started_us":1798567775255922,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":617,"link":"7c7c812ab796f48248706334baee4514389b0c6e8cf4594879eff30ed52ca8fd","position":33,"span":"validation_accepted","started_us":1798567775259571,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":355,"link":"","position":33,"span":"alert_write","started_us":1798567775261292,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2553,"link":"","position":34,"span":"journal_commit","started_us":1798567775269524,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":177,"link":"49c01e0161a2f8fd71bf438109b74acf5174713e3bdf8fb6fc4fff05f6ef0b7e","position":34,"span":"schedule","started_us":1798567775279098,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2176,"link":"","position":34,"span":"worker_commit","started_us":1798567775277642,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":466,"link":"","position":35,"span":"journal_commit","started_us":1798567775308042,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":134,"link":"14ce02218c160460c771d45c2593b6f23414f6348c32d84e1cc9c67f158fa248","position":35,"span":"schedule","started_us":1798567775320114,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1588,"link":"","position":35,"span":"worker_commit","started_us":1798567775319147,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":452,"link":"","position":36,"span":"journal_commit","started_us":1798567775343878,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":399,"link":"c2b72fd8bc3ba3b79acf75adca2f2b93dacfa233141f009e64981cbc0acc6448","position":36,"span":"schedule","started_us":1798567775361079,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1827,"link":"","position":36,"span":"worker_commit","started_us":1798567775360103,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":383,"link":"","position":37,"span":"journal_commit","started_us":1798567775379591,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":105,"link":"39cf613a648bccfb2410009f1087702e49f6f14051f9b16538ed932ff5284151","position":37,"span":"schedule","started_us":1798567775380777,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1003,"link":"","position":37,"span":"worker_commit","started_us":1798567775380275,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":846,"link":"49c01e0161a2f8fd71bf438109b74acf5174713e3bdf8fb6fc4fff05f6ef0b7e","position":34,"span":"claim","started_us":1798567775413968,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":855,"link":"","position":38,"span":"journal_commit","started_us":1798567775415001,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "49c01e0161a2f8fd71bf438109b74acf5174713e3bdf8fb6fc4fff05f6ef0b7e", "started_us": 1798567775416062, "mode": "fixture", "ms": 0.02}
+{"duration_us":1526,"link":"49c01e0161a2f8fd71bf438109b74acf5174713e3bdf8fb6fc4fff05f6ef0b7e","position":34,"span":"model_request","started_us":1798567775414868,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":140,"link":"49c01e0161a2f8fd71bf438109b74acf5174713e3bdf8fb6fc4fff05f6ef0b7e","position":34,"span":"validation_accepted","started_us":1798567775416414,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":145,"link":"","position":34,"span":"alert_write","started_us":1798567775416900,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":152,"link":"14ce02218c160460c771d45c2593b6f23414f6348c32d84e1cc9c67f158fa248","position":35,"span":"claim","started_us":1798567775417292,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "14ce02218c160460c771d45c2593b6f23414f6348c32d84e1cc9c67f158fa248", "started_us": 1798567775417990, "mode": "fixture", "ms": 0.01}
+{"duration_us":822,"link":"14ce02218c160460c771d45c2593b6f23414f6348c32d84e1cc9c67f158fa248","position":35,"span":"model_request","started_us":1798567775417453,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":115,"link":"14ce02218c160460c771d45c2593b6f23414f6348c32d84e1cc9c67f158fa248","position":35,"span":"validation_accepted","started_us":1798567775418298,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":124,"link":"","position":35,"span":"alert_write","started_us":1798567775418943,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":130,"link":"c2b72fd8bc3ba3b79acf75adca2f2b93dacfa233141f009e64981cbc0acc6448","position":36,"span":"claim","started_us":1798567775419175,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c2b72fd8bc3ba3b79acf75adca2f2b93dacfa233141f009e64981cbc0acc6448", "started_us": 1798567775419701, "mode": "fixture", "ms": 0.01}
+{"duration_us":661,"link":"c2b72fd8bc3ba3b79acf75adca2f2b93dacfa233141f009e64981cbc0acc6448","position":36,"span":"model_request","started_us":1798567775419310,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":90,"link":"c2b72fd8bc3ba3b79acf75adca2f2b93dacfa233141f009e64981cbc0acc6448","position":36,"span":"validation_accepted","started_us":1798567775419990,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":151,"link":"","position":36,"span":"alert_write","started_us":1798567775420417,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":132,"link":"39cf613a648bccfb2410009f1087702e49f6f14051f9b16538ed932ff5284151","position":37,"span":"claim","started_us":1798567775420764,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "39cf613a648bccfb2410009f1087702e49f6f14051f9b16538ed932ff5284151", "started_us": 1798567775421286, "mode": "fixture", "ms": 0.01}
+{"duration_us":672,"link":"39cf613a648bccfb2410009f1087702e49f6f14051f9b16538ed932ff5284151","position":37,"span":"model_request","started_us":1798567775420901,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":107,"link":"258616b3fc2decf2032d4b5ea06404272c6b69aa0d4a6002bdf813754e9daea1","position":38,"span":"schedule","started_us":1798567775422026,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1193,"link":"","position":38,"span":"worker_commit","started_us":1798567775421372,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1070,"link":"39cf613a648bccfb2410009f1087702e49f6f14051f9b16538ed932ff5284151","position":37,"span":"validation_accepted","started_us":1798567775421609,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":315,"link":"","position":37,"span":"alert_write","started_us":1798567775423238,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":154,"link":"258616b3fc2decf2032d4b5ea06404272c6b69aa0d4a6002bdf813754e9daea1","position":38,"span":"claim","started_us":1798567775423751,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "258616b3fc2decf2032d4b5ea06404272c6b69aa0d4a6002bdf813754e9daea1", "started_us": 1798567775424299, "mode": "fixture", "ms": 0.01}
+{"duration_us":636,"link":"258616b3fc2decf2032d4b5ea06404272c6b69aa0d4a6002bdf813754e9daea1","position":38,"span":"model_request","started_us":1798567775423911,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":193,"link":"258616b3fc2decf2032d4b5ea06404272c6b69aa0d4a6002bdf813754e9daea1","position":38,"span":"validation_accepted","started_us":1798567775424594,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":126,"link":"","position":38,"span":"alert_write","started_us":1798567775425301,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":464,"link":"","position":39,"span":"journal_commit","started_us":1798567775451506,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":128,"link":"49d69ed8c2784dc54ccc5c77f35febd6345a7fb4184b9936a5590a7d64b46c60","position":39,"span":"schedule","started_us":1798567775463597,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1439,"link":"","position":39,"span":"worker_commit","started_us":1798567775462751,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2339,"link":"","position":40,"span":"journal_commit","started_us":1798567775487285,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":412,"link":"98290da5f95e0d53b91d49def598cd1edc5c24eee847305698581a796420d1f3","position":40,"span":"schedule","started_us":1798567775508222,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4194,"link":"","position":40,"span":"worker_commit","started_us":1798567775505714,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":996,"link":"","position":41,"span":"journal_commit","started_us":1798567775524978,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":229,"link":"02c81fc60cadfb8f5464a3a04999dd60f6c88b5846ac757ca41b8dbb0330679f","position":41,"span":"schedule","started_us":1798567775528239,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2543,"link":"","position":41,"span":"worker_commit","started_us":1798567775526437,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1117,"link":"","position":42,"span":"journal_commit","started_us":1798567775561322,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":384,"link":"101ba1f7a86a1989cd30ad91a4579b93c6db0cf83e597cc1e6582b7c76e4a06d","position":42,"span":"schedule","started_us":1798567775569085,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2880,"link":"","position":42,"span":"worker_commit","started_us":1798567775567391,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":519,"link":"49d69ed8c2784dc54ccc5c77f35febd6345a7fb4184b9936a5590a7d64b46c60","position":39,"span":"claim","started_us":1798567775575767,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "49d69ed8c2784dc54ccc5c77f35febd6345a7fb4184b9936a5590a7d64b46c60", "started_us": 1798567775577306, "mode": "fixture", "ms": 0.02}
+{"duration_us":1576,"link":"49d69ed8c2784dc54ccc5c77f35febd6345a7fb4184b9936a5590a7d64b46c60","position":39,"span":"model_request","started_us":1798567775576299,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":763,"link":"49d69ed8c2784dc54ccc5c77f35febd6345a7fb4184b9936a5590a7d64b46c60","position":39,"span":"validation_accepted","started_us":1798567775577983,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":513,"link":"","position":39,"span":"alert_write","started_us":1798567775579850,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":376,"link":"98290da5f95e0d53b91d49def598cd1edc5c24eee847305698581a796420d1f3","position":40,"span":"claim","started_us":1798567775580755,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "98290da5f95e0d53b91d49def598cd1edc5c24eee847305698581a796420d1f3", "started_us": 1798567775582229, "mode": "fixture", "ms": 0.07}
+{"duration_us":1692,"link":"98290da5f95e0d53b91d49def598cd1edc5c24eee847305698581a796420d1f3","position":40,"span":"model_request","started_us":1798567775581138,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":380,"link":"98290da5f95e0d53b91d49def598cd1edc5c24eee847305698581a796420d1f3","position":40,"span":"validation_accepted","started_us":1798567775582911,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":540,"link":"","position":40,"span":"alert_write","started_us":1798567775584156,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":357,"link":"02c81fc60cadfb8f5464a3a04999dd60f6c88b5846ac757ca41b8dbb0330679f","position":41,"span":"claim","started_us":1798567775585020,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "02c81fc60cadfb8f5464a3a04999dd60f6c88b5846ac757ca41b8dbb0330679f", "started_us": 1798567775586511, "mode": "fixture", "ms": 0.03}
+{"duration_us":1751,"link":"02c81fc60cadfb8f5464a3a04999dd60f6c88b5846ac757ca41b8dbb0330679f","position":41,"span":"model_request","started_us":1798567775585391,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":487,"link":"02c81fc60cadfb8f5464a3a04999dd60f6c88b5846ac757ca41b8dbb0330679f","position":41,"span":"validation_accepted","started_us":1798567775587347,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":505,"link":"","position":41,"span":"alert_write","started_us":1798567775588711,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":338,"link":"101ba1f7a86a1989cd30ad91a4579b93c6db0cf83e597cc1e6582b7c76e4a06d","position":42,"span":"claim","started_us":1798567775589526,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "101ba1f7a86a1989cd30ad91a4579b93c6db0cf83e597cc1e6582b7c76e4a06d", "started_us": 1798567775590740, "mode": "fixture", "ms": 0.02}
+{"duration_us":1341,"link":"101ba1f7a86a1989cd30ad91a4579b93c6db0cf83e597cc1e6582b7c76e4a06d","position":42,"span":"model_request","started_us":1798567775589872,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":255,"link":"101ba1f7a86a1989cd30ad91a4579b93c6db0cf83e597cc1e6582b7c76e4a06d","position":42,"span":"validation_accepted","started_us":1798567775591338,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":312,"link":"","position":42,"span":"alert_write","started_us":1798567775592282,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":936,"link":"","position":43,"span":"journal_commit","started_us":1798567775597882,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":431,"link":"a3068771d016f35a0b5271824353b0d61f1f22b5e87f6a341a31888906b9848e","position":43,"span":"schedule","started_us":1798567775610911,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3424,"link":"","position":43,"span":"worker_commit","started_us":1798567775608651,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":825,"link":"","position":44,"span":"journal_commit","started_us":1798567775633997,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":311,"link":"050755414ff80052818f23e08cbabd246a62fc5475148a8d00d392a93da825ca","position":44,"span":"schedule","started_us":1798567775654839,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4313,"link":"","position":44,"span":"worker_commit","started_us":1798567775651897,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1417,"link":"","position":45,"span":"journal_commit","started_us":1798567775670330,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":718,"link":"c8a1ee60e1cbf39a33d29a9c6ff890f42ac650281dbb64a037608f7d8e3499ec","position":45,"span":"schedule","started_us":1798567775676067,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":5070,"link":"","position":45,"span":"worker_commit","started_us":1798567775672674,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":664,"link":"","position":46,"span":"journal_commit","started_us":1798567775707126,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":398,"link":"19c73d653124ab9c9206d7a0594e22829bdb09352f27adf3dd062017a500d787","position":46,"span":"schedule","started_us":1798567775716415,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3578,"link":"","position":46,"span":"worker_commit","started_us":1798567775713881,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":712,"link":"","position":47,"span":"journal_commit","started_us":1798567775743379,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1636,"link":"a3068771d016f35a0b5271824353b0d61f1f22b5e87f6a341a31888906b9848e","position":43,"span":"claim","started_us":1798567775743393,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a3068771d016f35a0b5271824353b0d61f1f22b5e87f6a341a31888906b9848e", "started_us": 1798567775746078, "mode": "fixture", "ms": 0.02}
+{"duration_us":1506,"link":"a3068771d016f35a0b5271824353b0d61f1f22b5e87f6a341a31888906b9848e","position":43,"span":"model_request","started_us":1798567775745040,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":151,"link":"a3068771d016f35a0b5271824353b0d61f1f22b5e87f6a341a31888906b9848e","position":43,"span":"validation_accepted","started_us":1798567775746592,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":184,"link":"","position":43,"span":"alert_write","started_us":1798567775747280,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":176,"link":"050755414ff80052818f23e08cbabd246a62fc5475148a8d00d392a93da825ca","position":44,"span":"claim","started_us":1798567775747722,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "050755414ff80052818f23e08cbabd246a62fc5475148a8d00d392a93da825ca", "started_us": 1798567775748561, "mode": "fixture", "ms": 0.02}
+{"duration_us":1156,"link":"050755414ff80052818f23e08cbabd246a62fc5475148a8d00d392a93da825ca","position":44,"span":"model_request","started_us":1798567775747905,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":253,"link":"050755414ff80052818f23e08cbabd246a62fc5475148a8d00d392a93da825ca","position":44,"span":"validation_accepted","started_us":1798567775749121,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":294,"link":"","position":44,"span":"alert_write","started_us":1798567775749820,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":189,"link":"c8a1ee60e1cbf39a33d29a9c6ff890f42ac650281dbb64a037608f7d8e3499ec","position":45,"span":"claim","started_us":1798567775750258,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c8a1ee60e1cbf39a33d29a9c6ff890f42ac650281dbb64a037608f7d8e3499ec", "started_us": 1798567775751200, "mode": "fixture", "ms": 0.07}
+{"duration_us":1256,"link":"c8a1ee60e1cbf39a33d29a9c6ff890f42ac650281dbb64a037608f7d8e3499ec","position":45,"span":"model_request","started_us":1798567775750468,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":107,"link":"c8a1ee60e1cbf39a33d29a9c6ff890f42ac650281dbb64a037608f7d8e3499ec","position":45,"span":"validation_accepted","started_us":1798567775751751,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":213,"link":"","position":45,"span":"alert_write","started_us":1798567775752315,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":242,"link":"19c73d653124ab9c9206d7a0594e22829bdb09352f27adf3dd062017a500d787","position":46,"span":"claim","started_us":1798567775752860,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "19c73d653124ab9c9206d7a0594e22829bdb09352f27adf3dd062017a500d787", "started_us": 1798567775754002, "mode": "fixture", "ms": 0.02}
+{"duration_us":1273,"link":"19c73d653124ab9c9206d7a0594e22829bdb09352f27adf3dd062017a500d787","position":46,"span":"model_request","started_us":1798567775753122,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":162,"link":"19c73d653124ab9c9206d7a0594e22829bdb09352f27adf3dd062017a500d787","position":46,"span":"validation_accepted","started_us":1798567775754493,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":293,"link":"","position":46,"span":"alert_write","started_us":1798567775755203,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":271,"link":"ccf9193e571308216eb28531b338a0281b94edf3f00e4d641fb270e1527bc291","position":47,"span":"schedule","started_us":1798567775760379,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2757,"link":"","position":47,"span":"worker_commit","started_us":1798567775758400,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":923,"link":"","position":48,"span":"journal_commit","started_us":1798567775779177,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":205,"link":"f175d45be038a48ca6c65cdf95d48839f76e14338022e02de503ef3e302ce155","position":48,"span":"schedule","started_us":1798567775783094,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2263,"link":"","position":48,"span":"worker_commit","started_us":1798567775781475,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":754,"link":"","position":49,"span":"journal_commit","started_us":1798567775815328,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":262,"link":"110fd504912b8bcac76df29db7bc6531dfe4658fd3910cff736aef0c0c152d80","position":49,"span":"schedule","started_us":1798567775817475,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1894,"link":"","position":49,"span":"worker_commit","started_us":1798567775816350,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":615,"link":"","position":50,"span":"journal_commit","started_us":1798567775851831,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":167,"link":"0b19bda7a3d884c2d8d654866176097440dc51436bae19a00abfff221fcf7296","position":50,"span":"schedule","started_us":1798567775859810,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1757,"link":"","position":50,"span":"worker_commit","started_us":1798567775858861,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":390,"link":"","position":51,"span":"journal_commit","started_us":1798567775887654,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":127,"link":"7a5fd2a46ac883f2170f06f48afae7ce7f3a4c0b502e7b160757a47a1d3381f9","position":51,"span":"schedule","started_us":1798567775902313,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1402,"link":"","position":51,"span":"worker_commit","started_us":1798567775901692,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":270,"link":"ccf9193e571308216eb28531b338a0281b94edf3f00e4d641fb270e1527bc291","position":47,"span":"claim","started_us":1798567775905916,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "ccf9193e571308216eb28531b338a0281b94edf3f00e4d641fb270e1527bc291", "started_us": 1798567775907678, "mode": "fixture", "ms": 0.02}
+{"duration_us":1912,"link":"ccf9193e571308216eb28531b338a0281b94edf3f00e4d641fb270e1527bc291","position":47,"span":"model_request","started_us":1798567775906213,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":356,"link":"ccf9193e571308216eb28531b338a0281b94edf3f00e4d641fb270e1527bc291","position":47,"span":"validation_accepted","started_us":1798567775908181,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":255,"link":"","position":47,"span":"alert_write","started_us":1798567775909049,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":166,"link":"f175d45be038a48ca6c65cdf95d48839f76e14338022e02de503ef3e302ce155","position":48,"span":"claim","started_us":1798567775909428,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f175d45be038a48ca6c65cdf95d48839f76e14338022e02de503ef3e302ce155", "started_us": 1798567775910303, "mode": "fixture", "ms": 0.03}
+{"duration_us":1128,"link":"f175d45be038a48ca6c65cdf95d48839f76e14338022e02de503ef3e302ce155","position":48,"span":"model_request","started_us":1798567775909603,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":815,"link":"f175d45be038a48ca6c65cdf95d48839f76e14338022e02de503ef3e302ce155","position":48,"span":"validation_accepted","started_us":1798567775910774,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":268,"link":"","position":48,"span":"alert_write","started_us":1798567775912282,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":159,"link":"110fd504912b8bcac76df29db7bc6531dfe4658fd3910cff736aef0c0c152d80","position":49,"span":"claim","started_us":1798567775912689,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "110fd504912b8bcac76df29db7bc6531dfe4658fd3910cff736aef0c0c152d80", "started_us": 1798567775913388, "mode": "fixture", "ms": 0.01}
+{"duration_us":893,"link":"110fd504912b8bcac76df29db7bc6531dfe4658fd3910cff736aef0c0c152d80","position":49,"span":"model_request","started_us":1798567775912856,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":127,"link":"110fd504912b8bcac76df29db7bc6531dfe4658fd3910cff736aef0c0c152d80","position":49,"span":"validation_accepted","started_us":1798567775913774,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":152,"link":"","position":49,"span":"alert_write","started_us":1798567775914218,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":142,"link":"0b19bda7a3d884c2d8d654866176097440dc51436bae19a00abfff221fcf7296","position":50,"span":"claim","started_us":1798567775914835,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "0b19bda7a3d884c2d8d654866176097440dc51436bae19a00abfff221fcf7296", "started_us": 1798567775915474, "mode": "fixture", "ms": 0.01}
+{"duration_us":773,"link":"0b19bda7a3d884c2d8d654866176097440dc51436bae19a00abfff221fcf7296","position":50,"span":"model_request","started_us":1798567775914984,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":111,"link":"0b19bda7a3d884c2d8d654866176097440dc51436bae19a00abfff221fcf7296","position":50,"span":"validation_accepted","started_us":1798567775915823,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":184,"link":"","position":50,"span":"alert_write","started_us":1798567775916259,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":156,"link":"7a5fd2a46ac883f2170f06f48afae7ce7f3a4c0b502e7b160757a47a1d3381f9","position":51,"span":"claim","started_us":1798567775916537,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "7a5fd2a46ac883f2170f06f48afae7ce7f3a4c0b502e7b160757a47a1d3381f9", "started_us": 1798567775917486, "mode": "fixture", "ms": 0.01}
+{"duration_us":1127,"link":"7a5fd2a46ac883f2170f06f48afae7ce7f3a4c0b502e7b160757a47a1d3381f9","position":51,"span":"model_request","started_us":1798567775916700,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":136,"link":"7a5fd2a46ac883f2170f06f48afae7ce7f3a4c0b502e7b160757a47a1d3381f9","position":51,"span":"validation_accepted","started_us":1798567775917855,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":210,"link":"","position":51,"span":"alert_write","started_us":1798567775918763,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":392,"link":"","position":52,"span":"journal_commit","started_us":1798567775923248,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":112,"link":"9946f14b3010c6535a8553f93d0a55f7c898e5dae30ecbbc119de17e0e07a3ce","position":52,"span":"schedule","started_us":1798567775927596,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1457,"link":"","position":52,"span":"worker_commit","started_us":1798567775926794,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":522,"link":"","position":53,"span":"journal_commit","started_us":1798567775959017,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":243,"link":"cb65d72ac7574998a09f30082718dc10caa473e620056188d9b049e76d90e719","position":53,"span":"schedule","started_us":1798567775964343,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2420,"link":"","position":53,"span":"worker_commit","started_us":1798567775962796,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":508,"link":"","position":54,"span":"journal_commit","started_us":1798567775995105,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":152,"link":"4393f914829cb16a1e5f69675572b8a57c612286de941c2425307222040f3d68","position":54,"span":"schedule","started_us":1798567776004720,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1575,"link":"","position":54,"span":"worker_commit","started_us":1798567776003987,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":564,"link":"","position":55,"span":"journal_commit","started_us":1798567776031200,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":232,"link":"09cdb33d0ac833bc921e9501085b889b161a9551f7a4c616f86ee841fb975098","position":55,"span":"schedule","started_us":1798567776047097,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2295,"link":"","position":55,"span":"worker_commit","started_us":1798567776045793,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":808,"link":"","position":56,"span":"journal_commit","started_us":1798567776066952,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":368,"link":"9946f14b3010c6535a8553f93d0a55f7c898e5dae30ecbbc119de17e0e07a3ce","position":52,"span":"claim","started_us":1798567776069243,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":312,"link":"0f95a86bec12d1b303284914aa3080d209edebece9957ef64af21b5cbbbf8121","position":56,"span":"schedule","started_us":1798567776069583,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2155,"link":"","position":56,"span":"worker_commit","started_us":1798567776068363,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "9946f14b3010c6535a8553f93d0a55f7c898e5dae30ecbbc119de17e0e07a3ce", "started_us": 1798567776070978, "mode": "fixture", "ms": 0.04}
+{"duration_us":2006,"link":"9946f14b3010c6535a8553f93d0a55f7c898e5dae30ecbbc119de17e0e07a3ce","position":52,"span":"model_request","started_us":1798567776069630,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":190,"link":"9946f14b3010c6535a8553f93d0a55f7c898e5dae30ecbbc119de17e0e07a3ce","position":52,"span":"validation_accepted","started_us":1798567776071667,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":289,"link":"","position":52,"span":"alert_write","started_us":1798567776072636,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":264,"link":"cb65d72ac7574998a09f30082718dc10caa473e620056188d9b049e76d90e719","position":53,"span":"claim","started_us":1798567776073273,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "cb65d72ac7574998a09f30082718dc10caa473e620056188d9b049e76d90e719", "started_us": 1798567776074321, "mode": "fixture", "ms": 0.03}
+{"duration_us":1215,"link":"cb65d72ac7574998a09f30082718dc10caa473e620056188d9b049e76d90e719","position":53,"span":"model_request","started_us":1798567776073548,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":184,"link":"cb65d72ac7574998a09f30082718dc10caa473e620056188d9b049e76d90e719","position":53,"span":"validation_accepted","started_us":1798567776074791,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":263,"link":"","position":53,"span":"alert_write","started_us":1798567776075535,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":244,"link":"4393f914829cb16a1e5f69675572b8a57c612286de941c2425307222040f3d68","position":54,"span":"claim","started_us":1798567776076088,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "4393f914829cb16a1e5f69675572b8a57c612286de941c2425307222040f3d68", "started_us": 1798567776077014, "mode": "fixture", "ms": 0.02}
+{"duration_us":1119,"link":"4393f914829cb16a1e5f69675572b8a57c612286de941c2425307222040f3d68","position":54,"span":"model_request","started_us":1798567776076341,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":191,"link":"4393f914829cb16a1e5f69675572b8a57c612286de941c2425307222040f3d68","position":54,"span":"validation_accepted","started_us":1798567776077486,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":228,"link":"","position":54,"span":"alert_write","started_us":1798567776078275,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":233,"link":"09cdb33d0ac833bc921e9501085b889b161a9551f7a4c616f86ee841fb975098","position":55,"span":"claim","started_us":1798567776078769,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "09cdb33d0ac833bc921e9501085b889b161a9551f7a4c616f86ee841fb975098", "started_us": 1798567776079792, "mode": "fixture", "ms": 0.02}
+{"duration_us":1152,"link":"09cdb33d0ac833bc921e9501085b889b161a9551f7a4c616f86ee841fb975098","position":55,"span":"model_request","started_us":1798567776079011,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":136,"link":"09cdb33d0ac833bc921e9501085b889b161a9551f7a4c616f86ee841fb975098","position":55,"span":"validation_accepted","started_us":1798567776080203,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":214,"link":"","position":55,"span":"alert_write","started_us":1798567776080814,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":210,"link":"0f95a86bec12d1b303284914aa3080d209edebece9957ef64af21b5cbbbf8121","position":56,"span":"claim","started_us":1798567776081155,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "0f95a86bec12d1b303284914aa3080d209edebece9957ef64af21b5cbbbf8121", "started_us": 1798567776081935, "mode": "fixture", "ms": 0.01}
+{"duration_us":910,"link":"0f95a86bec12d1b303284914aa3080d209edebece9957ef64af21b5cbbbf8121","position":56,"span":"model_request","started_us":1798567776081374,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":138,"link":"0f95a86bec12d1b303284914aa3080d209edebece9957ef64af21b5cbbbf8121","position":56,"span":"validation_accepted","started_us":1798567776082331,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":197,"link":"","position":56,"span":"alert_write","started_us":1798567776082928,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":845,"link":"","position":57,"span":"journal_commit","started_us":1798567776103819,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":214,"link":"b2bfac9044950187ff428690fbd4e4d61adda8ec9455cab8936f2ce500e71c50","position":57,"span":"schedule","started_us":1798567776108532,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1829,"link":"","position":57,"span":"worker_commit","started_us":1798567776107502,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":463,"link":"","position":58,"span":"journal_commit","started_us":1798567776140130,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":135,"link":"aad589c8ba6b49f6167da4840a99342f6093d08bfa3c637820ee56c5020efcad","position":58,"span":"schedule","started_us":1798567776149750,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1467,"link":"","position":58,"span":"worker_commit","started_us":1798567776148934,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1560,"link":"","position":59,"span":"journal_commit","started_us":1798567776176023,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":467,"link":"8a8602860ecb5f3ea98d5bf29e3b186e623b1cd6781af1fd70ebc81ca2f8fe62","position":59,"span":"schedule","started_us":1798567776193442,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4534,"link":"","position":59,"span":"worker_commit","started_us":1798567776190684,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1665,"link":"","position":60,"span":"journal_commit","started_us":1798567776212752,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":601,"link":"317f08f8df4784a36a0b88fac0bea3d35bd67d41e761e488a019258521bea1aa","position":60,"span":"schedule","started_us":1798567776217681,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3573,"link":"","position":60,"span":"worker_commit","started_us":1798567776215627,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":952,"link":"b2bfac9044950187ff428690fbd4e4d61adda8ec9455cab8936f2ce500e71c50","position":57,"span":"claim","started_us":1798567776233624,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "b2bfac9044950187ff428690fbd4e4d61adda8ec9455cab8936f2ce500e71c50", "started_us": 1798567776237275, "mode": "fixture", "ms": 0.08}
+{"duration_us":3644,"link":"b2bfac9044950187ff428690fbd4e4d61adda8ec9455cab8936f2ce500e71c50","position":57,"span":"model_request","started_us":1798567776234611,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":428,"link":"b2bfac9044950187ff428690fbd4e4d61adda8ec9455cab8936f2ce500e71c50","position":57,"span":"validation_accepted","started_us":1798567776238348,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":511,"link":"","position":57,"span":"alert_write","started_us":1798567776240038,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":623,"link":"aad589c8ba6b49f6167da4840a99342f6093d08bfa3c637820ee56c5020efcad","position":58,"span":"claim","started_us":1798567776240824,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "aad589c8ba6b49f6167da4840a99342f6093d08bfa3c637820ee56c5020efcad", "started_us": 1798567776242944, "mode": "fixture", "ms": 0.04}
+{"duration_us":2154,"link":"aad589c8ba6b49f6167da4840a99342f6093d08bfa3c637820ee56c5020efcad","position":58,"span":"model_request","started_us":1798567776241471,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":261,"link":"aad589c8ba6b49f6167da4840a99342f6093d08bfa3c637820ee56c5020efcad","position":58,"span":"validation_accepted","started_us":1798567776243709,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":283,"link":"","position":58,"span":"alert_write","started_us":1798567776244829,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":360,"link":"8a8602860ecb5f3ea98d5bf29e3b186e623b1cd6781af1fd70ebc81ca2f8fe62","position":59,"span":"claim","started_us":1798567776245461,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "8a8602860ecb5f3ea98d5bf29e3b186e623b1cd6781af1fd70ebc81ca2f8fe62", "started_us": 1798567776246767, "mode": "fixture", "ms": 0.04}
+{"duration_us":1578,"link":"8a8602860ecb5f3ea98d5bf29e3b186e623b1cd6781af1fd70ebc81ca2f8fe62","position":59,"span":"model_request","started_us":1798567776245837,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":264,"link":"8a8602860ecb5f3ea98d5bf29e3b186e623b1cd6781af1fd70ebc81ca2f8fe62","position":59,"span":"validation_accepted","started_us":1798567776247461,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":311,"link":"","position":59,"span":"alert_write","started_us":1798567776248500,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":271,"link":"317f08f8df4784a36a0b88fac0bea3d35bd67d41e761e488a019258521bea1aa","position":60,"span":"claim","started_us":1798567776249163,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":823,"link":"","position":61,"span":"journal_commit","started_us":1798567776249483,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "317f08f8df4784a36a0b88fac0bea3d35bd67d41e761e488a019258521bea1aa", "started_us": 1798567776250475, "mode": "fixture", "ms": 0.02}
+{"duration_us":1540,"link":"317f08f8df4784a36a0b88fac0bea3d35bd67d41e761e488a019258521bea1aa","position":60,"span":"model_request","started_us":1798567776249445,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":200,"link":"317f08f8df4784a36a0b88fac0bea3d35bd67d41e761e488a019258521bea1aa","position":60,"span":"validation_accepted","started_us":1798567776251018,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":747,"link":"","position":60,"span":"alert_write","started_us":1798567776251836,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":258,"link":"b517c8d5768ddb349b2e9998992f308f8d227f0e6037a271821076eb259ffe5e","position":61,"span":"schedule","started_us":1798567776254070,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2269,"link":"","position":61,"span":"worker_commit","started_us":1798567776252743,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":911,"link":"","position":62,"span":"journal_commit","started_us":1798567776285880,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":277,"link":"f5d6f62febf02726ea77960fde6f5d06b0680f667b037e69631969f256b9eced","position":62,"span":"schedule","started_us":1798567776297352,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2925,"link":"","position":62,"span":"worker_commit","started_us":1798567776295785,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1271,"link":"","position":63,"span":"journal_commit","started_us":1798567776322149,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":430,"link":"3f9a5b0fde375dd6a289dc179eccc56dee6a5c985664bb58354cf9febb06406d","position":63,"span":"schedule","started_us":1798567776341112,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4796,"link":"","position":63,"span":"worker_commit","started_us":1798567776338114,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1403,"link":"","position":64,"span":"journal_commit","started_us":1798567776358732,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":460,"link":"8b56a447dfa13a53bd0d82fc12e8d6e80d13d4fdc51999efdc3a274699892a8b","position":64,"span":"schedule","started_us":1798567776365769,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4364,"link":"","position":64,"span":"worker_commit","started_us":1798567776363093,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2155,"link":"","position":65,"span":"journal_commit","started_us":1798567776396070,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":347,"link":"28d244076c5bb253f18543352756bd1212bab3595cc3cb46b554bbeef1cb270b","position":65,"span":"schedule","started_us":1798567776401905,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3508,"link":"","position":65,"span":"worker_commit","started_us":1798567776399843,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":676,"link":"b517c8d5768ddb349b2e9998992f308f8d227f0e6037a271821076eb259ffe5e","position":61,"span":"claim","started_us":1798567776402877,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "b517c8d5768ddb349b2e9998992f308f8d227f0e6037a271821076eb259ffe5e", "started_us": 1798567776406188, "mode": "fixture", "ms": 0.07}
+{"duration_us":3489,"link":"b517c8d5768ddb349b2e9998992f308f8d227f0e6037a271821076eb259ffe5e","position":61,"span":"model_request","started_us":1798567776403578,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":328,"link":"b517c8d5768ddb349b2e9998992f308f8d227f0e6037a271821076eb259ffe5e","position":61,"span":"validation_accepted","started_us":1798567776407126,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":728,"link":"","position":61,"span":"alert_write","started_us":1798567776408524,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":446,"link":"f5d6f62febf02726ea77960fde6f5d06b0680f667b037e69631969f256b9eced","position":62,"span":"claim","started_us":1798567776409530,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f5d6f62febf02726ea77960fde6f5d06b0680f667b037e69631969f256b9eced", "started_us": 1798567776411153, "mode": "fixture", "ms": 0.1}
+{"duration_us":1888,"link":"f5d6f62febf02726ea77960fde6f5d06b0680f667b037e69631969f256b9eced","position":62,"span":"model_request","started_us":1798567776409997,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":259,"link":"f5d6f62febf02726ea77960fde6f5d06b0680f667b037e69631969f256b9eced","position":62,"span":"validation_accepted","started_us":1798567776411954,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":359,"link":"","position":62,"span":"alert_write","started_us":1798567776413357,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":375,"link":"3f9a5b0fde375dd6a289dc179eccc56dee6a5c985664bb58354cf9febb06406d","position":63,"span":"claim","started_us":1798567776413961,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "3f9a5b0fde375dd6a289dc179eccc56dee6a5c985664bb58354cf9febb06406d", "started_us": 1798567776415407, "mode": "fixture", "ms": 0.04}
+{"duration_us":1659,"link":"3f9a5b0fde375dd6a289dc179eccc56dee6a5c985664bb58354cf9febb06406d","position":63,"span":"model_request","started_us":1798567776414350,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":254,"link":"3f9a5b0fde375dd6a289dc179eccc56dee6a5c985664bb58354cf9febb06406d","position":63,"span":"validation_accepted","started_us":1798567776416050,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":296,"link":"","position":63,"span":"alert_write","started_us":1798567776417105,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":327,"link":"8b56a447dfa13a53bd0d82fc12e8d6e80d13d4fdc51999efdc3a274699892a8b","position":64,"span":"claim","started_us":1798567776417763,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "8b56a447dfa13a53bd0d82fc12e8d6e80d13d4fdc51999efdc3a274699892a8b", "started_us": 1798567776418844, "mode": "fixture", "ms": 0.02}
+{"duration_us":1208,"link":"8b56a447dfa13a53bd0d82fc12e8d6e80d13d4fdc51999efdc3a274699892a8b","position":64,"span":"model_request","started_us":1798567776418104,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":187,"link":"8b56a447dfa13a53bd0d82fc12e8d6e80d13d4fdc51999efdc3a274699892a8b","position":64,"span":"validation_accepted","started_us":1798567776419344,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":281,"link":"","position":64,"span":"alert_write","started_us":1798567776420153,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":284,"link":"28d244076c5bb253f18543352756bd1212bab3595cc3cb46b554bbeef1cb270b","position":65,"span":"claim","started_us":1798567776420605,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "28d244076c5bb253f18543352756bd1212bab3595cc3cb46b554bbeef1cb270b", "started_us": 1798567776421926, "mode": "fixture", "ms": 0.02}
+{"duration_us":1495,"link":"28d244076c5bb253f18543352756bd1212bab3595cc3cb46b554bbeef1cb270b","position":65,"span":"model_request","started_us":1798567776420901,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":194,"link":"28d244076c5bb253f18543352756bd1212bab3595cc3cb46b554bbeef1cb270b","position":65,"span":"validation_accepted","started_us":1798567776422432,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":265,"link":"","position":65,"span":"alert_write","started_us":1798567776423273,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":750,"link":"","position":66,"span":"journal_commit","started_us":1798567776433468,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":219,"link":"ac8208c3fce5de90833c25032b95f1f4be4a331887fe4afba527e93b52f86e45","position":66,"span":"schedule","started_us":1798567776442693,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2437,"link":"","position":66,"span":"worker_commit","started_us":1798567776441417,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":839,"link":"","position":67,"span":"journal_commit","started_us":1798567776469700,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":341,"link":"41ced5001dc4dd99fcf4b0fde9cdf867fff32e089446663d7440cfea0fd443fd","position":67,"span":"schedule","started_us":1798567776488130,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4034,"link":"","position":67,"span":"worker_commit","started_us":1798567776485473,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1357,"link":"","position":68,"span":"journal_commit","started_us":1798567776506167,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":334,"link":"455537cce59001bbfa73f9124d58adc9943b303e3ad60a267d2238db25fc1290","position":68,"span":"schedule","started_us":1798567776512099,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3447,"link":"","position":68,"span":"worker_commit","started_us":1798567776510068,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1863,"link":"","position":69,"span":"journal_commit","started_us":1798567776542691,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":327,"link":"020ecbd28563a962230f0e9e2d30f213dd72df50a1cf64a76b08e07371dc7a95","position":69,"span":"schedule","started_us":1798567776550028,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4666,"link":"","position":69,"span":"worker_commit","started_us":1798567776547002,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":990,"link":"ac8208c3fce5de90833c25032b95f1f4be4a331887fe4afba527e93b52f86e45","position":66,"span":"claim","started_us":1798567776573978,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "ac8208c3fce5de90833c25032b95f1f4be4a331887fe4afba527e93b52f86e45", "started_us": 1798567776578225, "mode": "fixture", "ms": 0.08}
+{"duration_us":4380,"link":"ac8208c3fce5de90833c25032b95f1f4be4a331887fe4afba527e93b52f86e45","position":66,"span":"model_request","started_us":1798567776575009,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":460,"link":"ac8208c3fce5de90833c25032b95f1f4be4a331887fe4afba527e93b52f86e45","position":66,"span":"validation_accepted","started_us":1798567776579494,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":787,"link":"","position":66,"span":"alert_write","started_us":1798567776581602,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":527,"link":"41ced5001dc4dd99fcf4b0fde9cdf867fff32e089446663d7440cfea0fd443fd","position":67,"span":"claim","started_us":1798567776582774,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4471,"link":"","position":70,"span":"journal_commit","started_us":1798567776579668,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "41ced5001dc4dd99fcf4b0fde9cdf867fff32e089446663d7440cfea0fd443fd", "started_us": 1798567776584989, "mode": "fixture", "ms": 0.05}
+{"duration_us":2582,"link":"41ced5001dc4dd99fcf4b0fde9cdf867fff32e089446663d7440cfea0fd443fd","position":67,"span":"model_request","started_us":1798567776583322,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":406,"link":"41ced5001dc4dd99fcf4b0fde9cdf867fff32e089446663d7440cfea0fd443fd","position":67,"span":"validation_accepted","started_us":1798567776586046,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":495,"link":"","position":67,"span":"alert_write","started_us":1798567776587591,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":392,"link":"455537cce59001bbfa73f9124d58adc9943b303e3ad60a267d2238db25fc1290","position":68,"span":"claim","started_us":1798567776588313,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "455537cce59001bbfa73f9124d58adc9943b303e3ad60a267d2238db25fc1290", "started_us": 1798567776589930, "mode": "fixture", "ms": 0.03}
+{"duration_us":1781,"link":"455537cce59001bbfa73f9124d58adc9943b303e3ad60a267d2238db25fc1290","position":68,"span":"model_request","started_us":1798567776588722,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":306,"link":"fc589bc456a3997507940b718e32dc9c96f9fa62f93539f30a9aaf75333fd63a","position":70,"span":"schedule","started_us":1798567776590287,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3192,"link":"","position":70,"span":"worker_commit","started_us":1798567776588518,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1358,"link":"455537cce59001bbfa73f9124d58adc9943b303e3ad60a267d2238db25fc1290","position":68,"span":"validation_accepted","started_us":1798567776590568,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":320,"link":"","position":68,"span":"alert_write","started_us":1798567776592760,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":528,"link":"020ecbd28563a962230f0e9e2d30f213dd72df50a1cf64a76b08e07371dc7a95","position":69,"span":"claim","started_us":1798567776593296,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "020ecbd28563a962230f0e9e2d30f213dd72df50a1cf64a76b08e07371dc7a95", "started_us": 1798567776594787, "mode": "fixture", "ms": 0.03}
+{"duration_us":1440,"link":"020ecbd28563a962230f0e9e2d30f213dd72df50a1cf64a76b08e07371dc7a95","position":69,"span":"model_request","started_us":1798567776593839,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":198,"link":"020ecbd28563a962230f0e9e2d30f213dd72df50a1cf64a76b08e07371dc7a95","position":69,"span":"validation_accepted","started_us":1798567776595314,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":251,"link":"","position":69,"span":"alert_write","started_us":1798567776596165,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":268,"link":"fc589bc456a3997507940b718e32dc9c96f9fa62f93539f30a9aaf75333fd63a","position":70,"span":"claim","started_us":1798567776596587,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "fc589bc456a3997507940b718e32dc9c96f9fa62f93539f30a9aaf75333fd63a", "started_us": 1798567776597685, "mode": "fixture", "ms": 0.02}
+{"duration_us":1296,"link":"fc589bc456a3997507940b718e32dc9c96f9fa62f93539f30a9aaf75333fd63a","position":70,"span":"model_request","started_us":1798567776596866,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":235,"link":"fc589bc456a3997507940b718e32dc9c96f9fa62f93539f30a9aaf75333fd63a","position":70,"span":"validation_accepted","started_us":1798567776598198,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":299,"link":"","position":70,"span":"alert_write","started_us":1798567776599137,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":905,"link":"","position":71,"span":"journal_commit","started_us":1798567776619397,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":282,"link":"d3b234341494fd76c04a4e69e7eac8e3687bc02a3742354b5314b8a0f62cd626","position":71,"span":"schedule","started_us":1798567776635298,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2850,"link":"","position":71,"span":"worker_commit","started_us":1798567776633645,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1038,"link":"","position":72,"span":"journal_commit","started_us":1798567776655405,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":302,"link":"bc8a6949ca2d8ae163c8be1ed993471a4aa1f051c27153f57b3dc3bf7b0e8cc0","position":72,"span":"schedule","started_us":1798567776658499,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3034,"link":"","position":72,"span":"worker_commit","started_us":1798567776656745,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2596,"link":"","position":73,"span":"journal_commit","started_us":1798567776692563,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":419,"link":"038f68b6e7bc4a6c7fec3da9c006ef80419367303d43f8c2934143ceb3b90b67","position":73,"span":"schedule","started_us":1798567776698167,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3596,"link":"","position":73,"span":"worker_commit","started_us":1798567776695929,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2656,"link":"","position":74,"span":"journal_commit","started_us":1798567776730984,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":531,"link":"116ab73d85adc8ccb9a6f0a263fd21a9b7e5de5a2ed8887e04921b142e7393b9","position":74,"span":"schedule","started_us":1798567776740023,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3985,"link":"","position":74,"span":"worker_commit","started_us":1798567776737758,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":821,"link":"d3b234341494fd76c04a4e69e7eac8e3687bc02a3742354b5314b8a0f62cd626","position":71,"span":"claim","started_us":1798567776750966,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "d3b234341494fd76c04a4e69e7eac8e3687bc02a3742354b5314b8a0f62cd626", "started_us": 1798567776755044, "mode": "fixture", "ms": 0.1}
+{"duration_us":4326,"link":"d3b234341494fd76c04a4e69e7eac8e3687bc02a3742354b5314b8a0f62cd626","position":71,"span":"model_request","started_us":1798567776751850,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":427,"link":"d3b234341494fd76c04a4e69e7eac8e3687bc02a3742354b5314b8a0f62cd626","position":71,"span":"validation_accepted","started_us":1798567776756249,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":561,"link":"","position":71,"span":"alert_write","started_us":1798567776758009,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":422,"link":"bc8a6949ca2d8ae163c8be1ed993471a4aa1f051c27153f57b3dc3bf7b0e8cc0","position":72,"span":"claim","started_us":1798567776759103,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "bc8a6949ca2d8ae163c8be1ed993471a4aa1f051c27153f57b3dc3bf7b0e8cc0", "started_us": 1798567776760771, "mode": "fixture", "ms": 0.04}
+{"duration_us":1870,"link":"bc8a6949ca2d8ae163c8be1ed993471a4aa1f051c27153f57b3dc3bf7b0e8cc0","position":72,"span":"model_request","started_us":1798567776759547,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":370,"link":"bc8a6949ca2d8ae163c8be1ed993471a4aa1f051c27153f57b3dc3bf7b0e8cc0","position":72,"span":"validation_accepted","started_us":1798567776761470,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":480,"link":"","position":72,"span":"alert_write","started_us":1798567776763089,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":500,"link":"038f68b6e7bc4a6c7fec3da9c006ef80419367303d43f8c2934143ceb3b90b67","position":73,"span":"claim","started_us":1798567776764029,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "038f68b6e7bc4a6c7fec3da9c006ef80419367303d43f8c2934143ceb3b90b67", "started_us": 1798567776765848, "mode": "fixture", "ms": 0.04}
+{"duration_us":1930,"link":"038f68b6e7bc4a6c7fec3da9c006ef80419367303d43f8c2934143ceb3b90b67","position":73,"span":"model_request","started_us":1798567776764549,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":259,"link":"038f68b6e7bc4a6c7fec3da9c006ef80419367303d43f8c2934143ceb3b90b67","position":73,"span":"validation_accepted","started_us":1798567776766587,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":352,"link":"","position":73,"span":"alert_write","started_us":1798567776767759,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":388,"link":"116ab73d85adc8ccb9a6f0a263fd21a9b7e5de5a2ed8887e04921b142e7393b9","position":74,"span":"claim","started_us":1798567776768317,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "116ab73d85adc8ccb9a6f0a263fd21a9b7e5de5a2ed8887e04921b142e7393b9", "started_us": 1798567776769727, "mode": "fixture", "ms": 0.03}
+{"duration_us":1134,"link":"","position":75,"span":"journal_commit","started_us":1798567776768770,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1579,"link":"116ab73d85adc8ccb9a6f0a263fd21a9b7e5de5a2ed8887e04921b142e7393b9","position":74,"span":"model_request","started_us":1798567776768719,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":198,"link":"116ab73d85adc8ccb9a6f0a263fd21a9b7e5de5a2ed8887e04921b142e7393b9","position":74,"span":"validation_accepted","started_us":1798567776770351,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":260,"link":"","position":74,"span":"alert_write","started_us":1798567776771192,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":290,"link":"c88059d88e88fa0c370c00b429bad708c62139f441a4657e8079af6e81788a8d","position":75,"span":"schedule","started_us":1798567776783342,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3217,"link":"","position":75,"span":"worker_commit","started_us":1798567776781618,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":921,"link":"","position":76,"span":"journal_commit","started_us":1798567776805262,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":384,"link":"aca8f6561c45958e5d32dc157c123ca9b9ed6a67d184cec837c236711db6d764","position":76,"span":"schedule","started_us":1798567776825215,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3831,"link":"","position":76,"span":"worker_commit","started_us":1798567776822883,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1306,"link":"","position":77,"span":"journal_commit","started_us":1798567776842333,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":356,"link":"8d3dafb80d242da60acacd9d854930fdaf210aafc4530d1446b2130f80596347","position":77,"span":"schedule","started_us":1798567776848235,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3724,"link":"","position":77,"span":"worker_commit","started_us":1798567776846062,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2011,"link":"","position":78,"span":"journal_commit","started_us":1798567776879308,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":330,"link":"267e65639629bd6c0f86775ac8be3f83d913c171e95ba66b26f3819c1999b5a5","position":78,"span":"schedule","started_us":1798567776886816,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4044,"link":"","position":78,"span":"worker_commit","started_us":1798567776884585,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1926,"link":"","position":79,"span":"journal_commit","started_us":1798567776917024,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":902,"link":"c88059d88e88fa0c370c00b429bad708c62139f441a4657e8079af6e81788a8d","position":75,"span":"claim","started_us":1798567776922170,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c88059d88e88fa0c370c00b429bad708c62139f441a4657e8079af6e81788a8d", "started_us": 1798567776926069, "mode": "fixture", "ms": 0.07}
+{"duration_us":3934,"link":"c88059d88e88fa0c370c00b429bad708c62139f441a4657e8079af6e81788a8d","position":75,"span":"model_request","started_us":1798567776923100,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":412,"link":"f325480e9e0d301f136994f44c057cd49774c822eca77336cabc80f20b46d812","position":79,"span":"schedule","started_us":1798567776929134,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4516,"link":"","position":79,"span":"worker_commit","started_us":1798567776926576,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4262,"link":"c88059d88e88fa0c370c00b429bad708c62139f441a4657e8079af6e81788a8d","position":75,"span":"validation_accepted","started_us":1798567776927234,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":465,"link":"","position":75,"span":"alert_write","started_us":1798567776932749,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":572,"link":"aca8f6561c45958e5d32dc157c123ca9b9ed6a67d184cec837c236711db6d764","position":76,"span":"claim","started_us":1798567776933541,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "aca8f6561c45958e5d32dc157c123ca9b9ed6a67d184cec837c236711db6d764", "started_us": 1798567776936201, "mode": "fixture", "ms": 0.05}
+{"duration_us":2892,"link":"aca8f6561c45958e5d32dc157c123ca9b9ed6a67d184cec837c236711db6d764","position":76,"span":"model_request","started_us":1798567776934162,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":360,"link":"aca8f6561c45958e5d32dc157c123ca9b9ed6a67d184cec837c236711db6d764","position":76,"span":"validation_accepted","started_us":1798567776937120,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":357,"link":"","position":76,"span":"alert_write","started_us":1798567776938430,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":444,"link":"8d3dafb80d242da60acacd9d854930fdaf210aafc4530d1446b2130f80596347","position":77,"span":"claim","started_us":1798567776939227,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "8d3dafb80d242da60acacd9d854930fdaf210aafc4530d1446b2130f80596347", "started_us": 1798567776940846, "mode": "fixture", "ms": 0.03}
+{"duration_us":1777,"link":"8d3dafb80d242da60acacd9d854930fdaf210aafc4530d1446b2130f80596347","position":77,"span":"model_request","started_us":1798567776939688,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":265,"link":"8d3dafb80d242da60acacd9d854930fdaf210aafc4530d1446b2130f80596347","position":77,"span":"validation_accepted","started_us":1798567776941508,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":840,"link":"","position":77,"span":"alert_write","started_us":1798567776942606,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":297,"link":"267e65639629bd6c0f86775ac8be3f83d913c171e95ba66b26f3819c1999b5a5","position":78,"span":"claim","started_us":1798567776943777,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "267e65639629bd6c0f86775ac8be3f83d913c171e95ba66b26f3819c1999b5a5", "started_us": 1798567776944854, "mode": "fixture", "ms": 0.02}
+{"duration_us":1476,"link":"267e65639629bd6c0f86775ac8be3f83d913c171e95ba66b26f3819c1999b5a5","position":78,"span":"model_request","started_us":1798567776944086,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":225,"link":"267e65639629bd6c0f86775ac8be3f83d913c171e95ba66b26f3819c1999b5a5","position":78,"span":"validation_accepted","started_us":1798567776945606,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":271,"link":"","position":78,"span":"alert_write","started_us":1798567776946524,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":275,"link":"f325480e9e0d301f136994f44c057cd49774c822eca77336cabc80f20b46d812","position":79,"span":"claim","started_us":1798567776947020,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "f325480e9e0d301f136994f44c057cd49774c822eca77336cabc80f20b46d812", "started_us": 1798567776948022, "mode": "fixture", "ms": 0.03}
+{"duration_us":1208,"link":"f325480e9e0d301f136994f44c057cd49774c822eca77336cabc80f20b46d812","position":79,"span":"model_request","started_us":1798567776947306,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":204,"link":"f325480e9e0d301f136994f44c057cd49774c822eca77336cabc80f20b46d812","position":79,"span":"validation_accepted","started_us":1798567776948550,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":256,"link":"","position":79,"span":"alert_write","started_us":1798567776949343,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":730,"link":"","position":80,"span":"journal_commit","started_us":1798567776954260,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":234,"link":"4f4fa9b6bdd3bbd4b79b1031ce88382ca2bda606a52145ddcd76f3b68ce4f1eb","position":80,"span":"schedule","started_us":1798567776972168,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2613,"link":"","position":80,"span":"worker_commit","started_us":1798567776970673,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":718,"link":"","position":81,"span":"journal_commit","started_us":1798567776990460,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":251,"link":"a65dcf6aef9ee5df981f16a5974aa08663fb4239931c6e7d8ed51b72b201a3f3","position":81,"span":"schedule","started_us":1798567776993533,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2365,"link":"","position":81,"span":"worker_commit","started_us":1798567776992197,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1508,"link":"","position":82,"span":"journal_commit","started_us":1798567777027348,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":364,"link":"88a3f2e146311a0bf657b01a25cd969f2e9e24d6d01a15f4ba5ec8ae0bbee548","position":82,"span":"schedule","started_us":1798567777034255,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3066,"link":"","position":82,"span":"worker_commit","started_us":1798567777032466,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1761,"link":"","position":83,"span":"journal_commit","started_us":1798567777064658,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":433,"link":"e019d5bb4f8881ea3e9a68608f113d6d034d628fdcc18097cf5e5122f6dadbc1","position":83,"span":"schedule","started_us":1798567777079000,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":5499,"link":"","position":83,"span":"worker_commit","started_us":1798567777075085,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1251,"link":"4f4fa9b6bdd3bbd4b79b1031ce88382ca2bda606a52145ddcd76f3b68ce4f1eb","position":80,"span":"claim","started_us":1798567777100338,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2569,"link":"","position":84,"span":"journal_commit","started_us":1798567777101534,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "4f4fa9b6bdd3bbd4b79b1031ce88382ca2bda606a52145ddcd76f3b68ce4f1eb", "started_us": 1798567777104815, "mode": "fixture", "ms": 0.08}
+{"duration_us":4214,"link":"4f4fa9b6bdd3bbd4b79b1031ce88382ca2bda606a52145ddcd76f3b68ce4f1eb","position":80,"span":"model_request","started_us":1798567777101637,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":476,"link":"4f4fa9b6bdd3bbd4b79b1031ce88382ca2bda606a52145ddcd76f3b68ce4f1eb","position":80,"span":"validation_accepted","started_us":1798567777105935,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":876,"link":"","position":80,"span":"alert_write","started_us":1798567777107982,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":510,"link":"a65dcf6aef9ee5df981f16a5974aa08663fb4239931c6e7d8ed51b72b201a3f3","position":81,"span":"claim","started_us":1798567777109179,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a65dcf6aef9ee5df981f16a5974aa08663fb4239931c6e7d8ed51b72b201a3f3", "started_us": 1798567777111127, "mode": "fixture", "ms": 0.06}
+{"duration_us":2217,"link":"a65dcf6aef9ee5df981f16a5974aa08663fb4239931c6e7d8ed51b72b201a3f3","position":81,"span":"model_request","started_us":1798567777109717,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":566,"link":"a65dcf6aef9ee5df981f16a5974aa08663fb4239931c6e7d8ed51b72b201a3f3","position":81,"span":"validation_accepted","started_us":1798567777112054,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":653,"link":"","position":81,"span":"alert_write","started_us":1798567777113626,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":353,"link":"88a3f2e146311a0bf657b01a25cd969f2e9e24d6d01a15f4ba5ec8ae0bbee548","position":82,"span":"claim","started_us":1798567777114546,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "88a3f2e146311a0bf657b01a25cd969f2e9e24d6d01a15f4ba5ec8ae0bbee548", "started_us": 1798567777116072, "mode": "fixture", "ms": 0.03}
+{"duration_us":1764,"link":"88a3f2e146311a0bf657b01a25cd969f2e9e24d6d01a15f4ba5ec8ae0bbee548","position":82,"span":"model_request","started_us":1798567777114914,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":270,"link":"88a3f2e146311a0bf657b01a25cd969f2e9e24d6d01a15f4ba5ec8ae0bbee548","position":82,"span":"validation_accepted","started_us":1798567777116742,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":387,"link":"","position":82,"span":"alert_write","started_us":1798567777117939,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":362,"link":"e019d5bb4f8881ea3e9a68608f113d6d034d628fdcc18097cf5e5122f6dadbc1","position":83,"span":"claim","started_us":1798567777118751,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "e019d5bb4f8881ea3e9a68608f113d6d034d628fdcc18097cf5e5122f6dadbc1", "started_us": 1798567777120010, "mode": "fixture", "ms": 0.03}
+{"duration_us":1510,"link":"e019d5bb4f8881ea3e9a68608f113d6d034d628fdcc18097cf5e5122f6dadbc1","position":83,"span":"model_request","started_us":1798567777119128,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":256,"link":"e019d5bb4f8881ea3e9a68608f113d6d034d628fdcc18097cf5e5122f6dadbc1","position":83,"span":"validation_accepted","started_us":1798567777120692,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":369,"link":"","position":83,"span":"alert_write","started_us":1798567777121800,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":280,"link":"a30659ea7cf31f40ba41995b8fb3bf7f2ecd8f56fbf53f3122f2c4cb9b621a64","position":84,"span":"schedule","started_us":1798567777139747,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3125,"link":"","position":84,"span":"worker_commit","started_us":1798567777137889,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2898,"link":"","position":85,"span":"journal_commit","started_us":1798567777139164,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":301,"link":"da39249f472b1f362b209a3650217bd52be858e50e06e2cec57ffa83f6e4fa57","position":85,"span":"schedule","started_us":1798567777160281,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3139,"link":"","position":85,"span":"worker_commit","started_us":1798567777158423,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1363,"link":"","position":86,"span":"journal_commit","started_us":1798567777177557,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":229,"link":"308e14b75cacfac049449dd33bba5bfa5ff2c52ac2bf74d45dcd9ff71a2d0690","position":86,"span":"schedule","started_us":1798567777180702,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3070,"link":"","position":86,"span":"worker_commit","started_us":1798567777178725,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2462,"link":"","position":87,"span":"journal_commit","started_us":1798567777215089,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":348,"link":"90c04c0e3a03a602bb0df71ee29c383f306746655d0911fe4a6defb6f40d4b57","position":87,"span":"schedule","started_us":1798567777225792,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4174,"link":"","position":87,"span":"worker_commit","started_us":1798567777223283,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1185,"link":"","position":88,"span":"journal_commit","started_us":1798567777253138,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":360,"link":"b57d674336d822400d748b68a65118c393d6d9cc72eb8a8f9627ee3cdb153a06","position":88,"span":"schedule","started_us":1798567777267425,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4395,"link":"","position":88,"span":"worker_commit","started_us":1798567777264396,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":759,"link":"a30659ea7cf31f40ba41995b8fb3bf7f2ecd8f56fbf53f3122f2c4cb9b621a64","position":84,"span":"claim","started_us":1798567777272978,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a30659ea7cf31f40ba41995b8fb3bf7f2ecd8f56fbf53f3122f2c4cb9b621a64", "started_us": 1798567777275313, "mode": "fixture", "ms": 0.05}
+{"duration_us":2309,"link":"a30659ea7cf31f40ba41995b8fb3bf7f2ecd8f56fbf53f3122f2c4cb9b621a64","position":84,"span":"model_request","started_us":1798567777273758,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":306,"link":"a30659ea7cf31f40ba41995b8fb3bf7f2ecd8f56fbf53f3122f2c4cb9b621a64","position":84,"span":"validation_accepted","started_us":1798567777276128,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":395,"link":"","position":84,"span":"alert_write","started_us":1798567777277474,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":418,"link":"da39249f472b1f362b209a3650217bd52be858e50e06e2cec57ffa83f6e4fa57","position":85,"span":"claim","started_us":1798567777278160,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "da39249f472b1f362b209a3650217bd52be858e50e06e2cec57ffa83f6e4fa57", "started_us": 1798567777279979, "mode": "fixture", "ms": 0.04}
+{"duration_us":2079,"link":"da39249f472b1f362b209a3650217bd52be858e50e06e2cec57ffa83f6e4fa57","position":85,"span":"model_request","started_us":1798567777278596,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":383,"link":"da39249f472b1f362b209a3650217bd52be858e50e06e2cec57ffa83f6e4fa57","position":85,"span":"validation_accepted","started_us":1798567777280815,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":357,"link":"","position":85,"span":"alert_write","started_us":1798567777282115,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":364,"link":"308e14b75cacfac049449dd33bba5bfa5ff2c52ac2bf74d45dcd9ff71a2d0690","position":86,"span":"claim","started_us":1798567777283051,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "308e14b75cacfac049449dd33bba5bfa5ff2c52ac2bf74d45dcd9ff71a2d0690", "started_us": 1798567777284320, "mode": "fixture", "ms": 0.03}
+{"duration_us":1355,"link":"308e14b75cacfac049449dd33bba5bfa5ff2c52ac2bf74d45dcd9ff71a2d0690","position":86,"span":"model_request","started_us":1798567777283436,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":239,"link":"308e14b75cacfac049449dd33bba5bfa5ff2c52ac2bf74d45dcd9ff71a2d0690","position":86,"span":"validation_accepted","started_us":1798567777284839,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":556,"link":"","position":86,"span":"alert_write","started_us":1798567777286085,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":238,"link":"90c04c0e3a03a602bb0df71ee29c383f306746655d0911fe4a6defb6f40d4b57","position":87,"span":"claim","started_us":1798567777287094,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "90c04c0e3a03a602bb0df71ee29c383f306746655d0911fe4a6defb6f40d4b57", "started_us": 1798567777288161, "mode": "fixture", "ms": 0.04}
+{"duration_us":1570,"link":"90c04c0e3a03a602bb0df71ee29c383f306746655d0911fe4a6defb6f40d4b57","position":87,"span":"model_request","started_us":1798567777287344,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":329,"link":"90c04c0e3a03a602bb0df71ee29c383f306746655d0911fe4a6defb6f40d4b57","position":87,"span":"validation_accepted","started_us":1798567777288986,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":169,"link":"","position":87,"span":"alert_write","started_us":1798567777290136,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":209,"link":"b57d674336d822400d748b68a65118c393d6d9cc72eb8a8f9627ee3cdb153a06","position":88,"span":"claim","started_us":1798567777290436,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1646,"link":"","position":89,"span":"journal_commit","started_us":1798567777289368,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "b57d674336d822400d748b68a65118c393d6d9cc72eb8a8f9627ee3cdb153a06", "started_us": 1798567777291204, "mode": "fixture", "ms": 0.02}
+{"duration_us":961,"link":"b57d674336d822400d748b68a65118c393d6d9cc72eb8a8f9627ee3cdb153a06","position":88,"span":"model_request","started_us":1798567777290653,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":894,"link":"b57d674336d822400d748b68a65118c393d6d9cc72eb8a8f9627ee3cdb153a06","position":88,"span":"validation_accepted","started_us":1798567777291657,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":721,"link":"","position":88,"span":"alert_write","started_us":1798567777294202,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":208,"link":"9cad9aea74be73031ebd20d7e3048636aa6f06ef90e6ec26554971e758293fa1","position":89,"span":"schedule","started_us":1798567777306528,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2240,"link":"","position":89,"span":"worker_commit","started_us":1798567777305345,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":765,"link":"","position":90,"span":"journal_commit","started_us":1798567777326134,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":413,"link":"3a270d14a17a6fa52aa24ae12b9c94b03d1b2db7f5868afe5ef599a18880ae3b","position":90,"span":"schedule","started_us":1798567777329190,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2700,"link":"","position":90,"span":"worker_commit","started_us":1798567777327821,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1863,"link":"","position":91,"span":"journal_commit","started_us":1798567777363068,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":322,"link":"0339c936a6993a325f053ff3f309d51534146fe2354d2e2197c991bf0d42e2ae","position":91,"span":"schedule","started_us":1798567777369124,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3746,"link":"","position":91,"span":"worker_commit","started_us":1798567777366881,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1524,"link":"","position":92,"span":"journal_commit","started_us":1798567777400994,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":422,"link":"63ecfbd7bdbf310979c3d10097b6b7b0154db47068352868556a67758c5a6899","position":92,"span":"schedule","started_us":1798567777416379,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":4819,"link":"","position":92,"span":"worker_commit","started_us":1798567777413175,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2709,"link":"","position":93,"span":"journal_commit","started_us":1798567777437932,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1701,"link":"9cad9aea74be73031ebd20d7e3048636aa6f06ef90e6ec26554971e758293fa1","position":89,"span":"claim","started_us":1798567777446008,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "9cad9aea74be73031ebd20d7e3048636aa6f06ef90e6ec26554971e758293fa1", "started_us": 1798567777450933, "mode": "fixture", "ms": 0.11}
+{"duration_us":4307,"link":"9cad9aea74be73031ebd20d7e3048636aa6f06ef90e6ec26554971e758293fa1","position":89,"span":"model_request","started_us":1798567777447749,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1168,"link":"9cad9aea74be73031ebd20d7e3048636aa6f06ef90e6ec26554971e758293fa1","position":89,"span":"validation_accepted","started_us":1798567777452159,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":851,"link":"","position":89,"span":"alert_write","started_us":1798567777455072,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":858,"link":"3a270d14a17a6fa52aa24ae12b9c94b03d1b2db7f5868afe5ef599a18880ae3b","position":90,"span":"claim","started_us":1798567777456243,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "3a270d14a17a6fa52aa24ae12b9c94b03d1b2db7f5868afe5ef599a18880ae3b", "started_us": 1798567777458506, "mode": "fixture", "ms": 0.05}
+{"duration_us":2250,"link":"3a270d14a17a6fa52aa24ae12b9c94b03d1b2db7f5868afe5ef599a18880ae3b","position":90,"span":"model_request","started_us":1798567777457121,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":285,"link":"a0261ae494aa6748539fbfefd12a2c5580f4db6f070073b13915d50fe606dedb","position":93,"span":"schedule","started_us":1798567777461274,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3481,"link":"","position":93,"span":"worker_commit","started_us":1798567777458932,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3121,"link":"3a270d14a17a6fa52aa24ae12b9c94b03d1b2db7f5868afe5ef599a18880ae3b","position":90,"span":"validation_accepted","started_us":1798567777459544,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":571,"link":"","position":90,"span":"alert_write","started_us":1798567777463859,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":397,"link":"0339c936a6993a325f053ff3f309d51534146fe2354d2e2197c991bf0d42e2ae","position":91,"span":"claim","started_us":1798567777464825,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "0339c936a6993a325f053ff3f309d51534146fe2354d2e2197c991bf0d42e2ae", "started_us": 1798567777466386, "mode": "fixture", "ms": 0.05}
+{"duration_us":1818,"link":"0339c936a6993a325f053ff3f309d51534146fe2354d2e2197c991bf0d42e2ae","position":91,"span":"model_request","started_us":1798567777465237,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":232,"link":"0339c936a6993a325f053ff3f309d51534146fe2354d2e2197c991bf0d42e2ae","position":91,"span":"validation_accepted","started_us":1798567777467087,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":281,"link":"","position":91,"span":"alert_write","started_us":1798567777468060,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":425,"link":"63ecfbd7bdbf310979c3d10097b6b7b0154db47068352868556a67758c5a6899","position":92,"span":"claim","started_us":1798567777468535,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "63ecfbd7bdbf310979c3d10097b6b7b0154db47068352868556a67758c5a6899", "started_us": 1798567777469736, "mode": "fixture", "ms": 0.03}
+{"duration_us":1341,"link":"63ecfbd7bdbf310979c3d10097b6b7b0154db47068352868556a67758c5a6899","position":92,"span":"model_request","started_us":1798567777468976,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":211,"link":"63ecfbd7bdbf310979c3d10097b6b7b0154db47068352868556a67758c5a6899","position":92,"span":"validation_accepted","started_us":1798567777470432,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":283,"link":"","position":92,"span":"alert_write","started_us":1798567777471613,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":296,"link":"a0261ae494aa6748539fbfefd12a2c5580f4db6f070073b13915d50fe606dedb","position":93,"span":"claim","started_us":1798567777472081,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a0261ae494aa6748539fbfefd12a2c5580f4db6f070073b13915d50fe606dedb", "started_us": 1798567777473053, "mode": "fixture", "ms": 0.02}
+{"duration_us":1074,"link":"a0261ae494aa6748539fbfefd12a2c5580f4db6f070073b13915d50fe606dedb","position":93,"span":"model_request","started_us":1798567777472389,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":174,"link":"a0261ae494aa6748539fbfefd12a2c5580f4db6f070073b13915d50fe606dedb","position":93,"span":"validation_accepted","started_us":1798567777473503,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":249,"link":"","position":93,"span":"alert_write","started_us":1798567777474299,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":662,"link":"","position":94,"span":"journal_commit","started_us":1798567777475714,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":225,"link":"c2d026f03bfbd5c221f6e46a1542c65e09bd6d7235818c9f101c9478d33345ef","position":94,"span":"schedule","started_us":1798567777485170,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2721,"link":"","position":94,"span":"worker_commit","started_us":1798567777483470,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1050,"link":"","position":95,"span":"journal_commit","started_us":1798567777511954,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":195,"link":"3fc7882a3788efbfa75b57d01f5d8651cc980ef756bcd19b8d4b28ed3c9c5377","position":95,"span":"schedule","started_us":1798567777519040,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2163,"link":"","position":95,"span":"worker_commit","started_us":1798567777517774,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":807,"link":"","position":96,"span":"journal_commit","started_us":1798567777549020,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":275,"link":"656c54aa16740b97b6b31df590be4c778925d7f7e2e1fdf57da39f1c18b533f4","position":96,"span":"schedule","started_us":1798567777560908,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2267,"link":"","position":96,"span":"worker_commit","started_us":1798567777559532,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":944,"link":"","position":97,"span":"journal_commit","started_us":1798567777585246,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":266,"link":"a3536b35a276ea9226a71ada347997bb577774225127fae826f6b25ed69f0f8a","position":97,"span":"schedule","started_us":1798567777592051,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2016,"link":"","position":97,"span":"worker_commit","started_us":1798567777590961,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1277,"link":"","position":98,"span":"journal_commit","started_us":1798567777622162,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":469,"link":"c2d026f03bfbd5c221f6e46a1542c65e09bd6d7235818c9f101c9478d33345ef","position":94,"span":"claim","started_us":1798567777625380,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "c2d026f03bfbd5c221f6e46a1542c65e09bd6d7235818c9f101c9478d33345ef", "started_us": 1798567777627264, "mode": "fixture", "ms": 0.06}
+{"duration_us":2289,"link":"c2d026f03bfbd5c221f6e46a1542c65e09bd6d7235818c9f101c9478d33345ef","position":94,"span":"model_request","started_us":1798567777625866,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":344,"link":"c2d026f03bfbd5c221f6e46a1542c65e09bd6d7235818c9f101c9478d33345ef","position":94,"span":"validation_accepted","started_us":1798567777628205,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":320,"link":"","position":94,"span":"alert_write","started_us":1798567777629498,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":302,"link":"3fc7882a3788efbfa75b57d01f5d8651cc980ef756bcd19b8d4b28ed3c9c5377","position":95,"span":"claim","started_us":1798567777630033,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "3fc7882a3788efbfa75b57d01f5d8651cc980ef756bcd19b8d4b28ed3c9c5377", "started_us": 1798567777631453, "mode": "fixture", "ms": 0.03}
+{"duration_us":1626,"link":"3fc7882a3788efbfa75b57d01f5d8651cc980ef756bcd19b8d4b28ed3c9c5377","position":95,"span":"model_request","started_us":1798567777630348,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":216,"link":"3fc7882a3788efbfa75b57d01f5d8651cc980ef756bcd19b8d4b28ed3c9c5377","position":95,"span":"validation_accepted","started_us":1798567777632013,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":265,"link":"","position":95,"span":"alert_write","started_us":1798567777632910,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":306,"link":"656c54aa16740b97b6b31df590be4c778925d7f7e2e1fdf57da39f1c18b533f4","position":96,"span":"claim","started_us":1798567777633511,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "656c54aa16740b97b6b31df590be4c778925d7f7e2e1fdf57da39f1c18b533f4", "started_us": 1798567777634730, "mode": "fixture", "ms": 0.03}
+{"duration_us":1426,"link":"656c54aa16740b97b6b31df590be4c778925d7f7e2e1fdf57da39f1c18b533f4","position":96,"span":"model_request","started_us":1798567777633827,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":251,"link":"d5e4feb1c89209d8f255a7445de931ce83bb44ed99b897ae5e1a5985b5a91827","position":98,"span":"schedule","started_us":1798567777635887,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2507,"link":"","position":98,"span":"worker_commit","started_us":1798567777634421,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1825,"link":"656c54aa16740b97b6b31df590be4c778925d7f7e2e1fdf57da39f1c18b533f4","position":96,"span":"validation_accepted","started_us":1798567777635300,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":282,"link":"","position":96,"span":"alert_write","started_us":1798567777637999,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":262,"link":"a3536b35a276ea9226a71ada347997bb577774225127fae826f6b25ed69f0f8a","position":97,"span":"claim","started_us":1798567777638431,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "a3536b35a276ea9226a71ada347997bb577774225127fae826f6b25ed69f0f8a", "started_us": 1798567777639440, "mode": "fixture", "ms": 0.02}
+{"duration_us":1183,"link":"a3536b35a276ea9226a71ada347997bb577774225127fae826f6b25ed69f0f8a","position":97,"span":"model_request","started_us":1798567777638703,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":182,"link":"a3536b35a276ea9226a71ada347997bb577774225127fae826f6b25ed69f0f8a","position":97,"span":"validation_accepted","started_us":1798567777639925,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":218,"link":"","position":97,"span":"alert_write","started_us":1798567777640697,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":249,"link":"d5e4feb1c89209d8f255a7445de931ce83bb44ed99b897ae5e1a5985b5a91827","position":98,"span":"claim","started_us":1798567777641221,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "d5e4feb1c89209d8f255a7445de931ce83bb44ed99b897ae5e1a5985b5a91827", "started_us": 1798567777642111, "mode": "fixture", "ms": 0.02}
+{"duration_us":1106,"link":"d5e4feb1c89209d8f255a7445de931ce83bb44ed99b897ae5e1a5985b5a91827","position":98,"span":"model_request","started_us":1798567777641479,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":575,"link":"d5e4feb1c89209d8f255a7445de931ce83bb44ed99b897ae5e1a5985b5a91827","position":98,"span":"validation_accepted","started_us":1798567777642666,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":362,"link":"","position":98,"span":"alert_write","started_us":1798567777643991,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":634,"link":"","position":99,"span":"journal_commit","started_us":1798567777658492,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":228,"link":"fd3f3d35e7836c9613d30c678fcb6b99341764e27bd37079dfbcfca4eee5f0aa","position":99,"span":"schedule","started_us":1798567777664901,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2554,"link":"","position":99,"span":"worker_commit","started_us":1798567777663136,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":1041,"link":"","position":100,"span":"journal_commit","started_us":1798567777695186,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":340,"link":"5a0edae332e7581fbca5dd5bd171a1ac2e81a0b832dc7767bb8aec1a47222c15","position":100,"span":"schedule","started_us":1798567777701616,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":3038,"link":"","position":100,"span":"worker_commit","started_us":1798567777699623,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":887,"link":"","position":101,"span":"journal_commit","started_us":1798567777731690,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":308,"link":"84bf9598c3072a48c3f5ad82617fd822b2f1b4216387a8418a1772280afe0f41","position":101,"span":"schedule","started_us":1798567777745659,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2748,"link":"","position":101,"span":"worker_commit","started_us":1798567777744081,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":641,"link":"","position":102,"span":"journal_commit","started_us":1798567777767674,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":310,"link":"7ad031f35edd9278d21d5039f12077d1d1e9cf964723d8346bb9e01b8fd18834","position":102,"span":"schedule","started_us":1798567777770155,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":2751,"link":"","position":102,"span":"worker_commit","started_us":1798567777768527,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":746,"link":"fd3f3d35e7836c9613d30c678fcb6b99341764e27bd37079dfbcfca4eee5f0aa","position":99,"span":"claim","started_us":1798567777795132,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "fd3f3d35e7836c9613d30c678fcb6b99341764e27bd37079dfbcfca4eee5f0aa", "started_us": 1798567777797636, "mode": "fixture", "ms": 0.06}
+{"duration_us":2473,"link":"fd3f3d35e7836c9613d30c678fcb6b99341764e27bd37079dfbcfca4eee5f0aa","position":99,"span":"model_request","started_us":1798567777795915,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":378,"link":"fd3f3d35e7836c9613d30c678fcb6b99341764e27bd37079dfbcfca4eee5f0aa","position":99,"span":"validation_accepted","started_us":1798567777798466,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":527,"link":"","position":99,"span":"alert_write","started_us":1798567777800158,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":342,"link":"5a0edae332e7581fbca5dd5bd171a1ac2e81a0b832dc7767bb8aec1a47222c15","position":100,"span":"claim","started_us":1798567777801109,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "5a0edae332e7581fbca5dd5bd171a1ac2e81a0b832dc7767bb8aec1a47222c15", "started_us": 1798567777802565, "mode": "fixture", "ms": 0.05}
+{"duration_us":1805,"link":"5a0edae332e7581fbca5dd5bd171a1ac2e81a0b832dc7767bb8aec1a47222c15","position":100,"span":"model_request","started_us":1798567777801468,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":339,"link":"5a0edae332e7581fbca5dd5bd171a1ac2e81a0b832dc7767bb8aec1a47222c15","position":100,"span":"validation_accepted","started_us":1798567777803325,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":346,"link":"","position":100,"span":"alert_write","started_us":1798567777804693,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":458,"link":"84bf9598c3072a48c3f5ad82617fd822b2f1b4216387a8418a1772280afe0f41","position":101,"span":"claim","started_us":1798567777805394,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "84bf9598c3072a48c3f5ad82617fd822b2f1b4216387a8418a1772280afe0f41", "started_us": 1798567777807012, "mode": "fixture", "ms": 0.03}
+{"duration_us":1842,"link":"84bf9598c3072a48c3f5ad82617fd822b2f1b4216387a8418a1772280afe0f41","position":101,"span":"model_request","started_us":1798567777805868,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":358,"link":"84bf9598c3072a48c3f5ad82617fd822b2f1b4216387a8418a1772280afe0f41","position":101,"span":"validation_accepted","started_us":1798567777807819,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":420,"link":"","position":101,"span":"alert_write","started_us":1798567777809044,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":311,"link":"7ad031f35edd9278d21d5039f12077d1d1e9cf964723d8346bb9e01b8fd18834","position":102,"span":"claim","started_us":1798567777809831,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"event": "inference", "link": "7ad031f35edd9278d21d5039f12077d1d1e9cf964723d8346bb9e01b8fd18834", "started_us": 1798567777810970, "mode": "fixture", "ms": 0.02}
+{"duration_us":1324,"link":"7ad031f35edd9278d21d5039f12077d1d1e9cf964723d8346bb9e01b8fd18834","position":102,"span":"model_request","started_us":1798567777810154,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":206,"link":"7ad031f35edd9278d21d5039f12077d1d1e9cf964723d8346bb9e01b8fd18834","position":102,"span":"validation_accepted","started_us":1798567777811518,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+{"duration_us":304,"link":"","position":102,"span":"alert_write","started_us":1798567777812442,"trace":"c7e4c24cce7574b99ca3993b927d108b"}
+    service4_test.go:109: SERVICE4 11.895458ms 3.584434417s 1 malformed terminal, 1 retry, 100 accepted
+    service4_test.go:110: MATCH4 2130 008ef3be844f63fae494d7d6af0e4e63ab5e074b2e5ba78780ed207e5f43ac87 46491 false
+    service4_test.go:110: MATCH4 2130 008ef3be844f63fae494d7d6af0e4e63ab5e074b2e5ba78780ed207e5f43ac87 36236 false
+--- PASS: TestService4 (4.49s)
+PASS
+ok  	sentinel/internal/integration	5.016s
+waiting for server to shut down.... done
+server stopped

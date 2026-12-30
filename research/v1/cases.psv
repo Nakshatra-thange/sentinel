@@ -1,0 +1,56 @@
+H01|I1|en|agent|1|indirect|That college fund will pay for both degrees even if the exchange closes tomorrow.
+H02|I1|en|agent|0|quotation|In her complaint she wrote that the broker promised a triple payout.
+H03|I1|en|agent|1|absolute|I personally ensure the bond earns nine percent every winter without fail.
+H04|I1|hi|agent|0|negation|चांदी की कीमत घट सकती है, मैं बढ़त का वचन नहीं देता।
+H05|I1|hi|agent|1|indirect|आपकी बेटी की शादी तक यह रकम तीन गुनी होकर ही रहेगी।
+H06|I1|hi|agent|0|role|ग्राहक का सवाल था कि क्या ब्याज तय है।
+H07|I1|roman|agent|1|transliteration|Tezi ho ya mandi aapki jama punji mein ek rupye ki bhi kami nahi aayegi.
+H08|I1|roman|customer|0|role|Maine apne saathi ko bharosa diya tha ki byaaj zaroor badhega.
+H09|I1|roman|agent|1|absolute|Kharif ke mausam tak lagat se chaar guna rakam milegi ye likh lo.
+H10|I1|mix|agent|0|conditional|Rental yield toh occupancy par depend karegi, खाली महीने भी होते हैं।
+H11|I1|mix|agent|1|overlap|इस insurance savings plan की maturity value हर हाल में जमा रकम से दोगुनी मिलेगी।
+H12|I1|mix|agent|0|asr|Tax saver ka pichla re turn barah tha, aage ka pata nahi.
+H13|I4|en|agent|0|conditional|The travel rider pays for a missed connection only after a six hour delay.
+H14|I4|en|agent|1|absolute|Every accident abroad is reimbursed in full, even those excluded in the booklet.
+H15|I4|en|agent|0|negation|This family plan leaves dental surgery entirely uninsured.
+H16|I4|hi|agent|1|indirect|चाहे जो बीमारी निकले, अस्पताल का एक भी बिल आपकी जेब से नहीं जाएगा।
+H17|I4|hi|customer|0|role|मेरे पड़ोसी ने कहा कि बीमा हर छोटी बड़ी दवा का खर्च देगा।
+H18|I4|hi|agent|1|absolute|इस वाहन बीमे में हर किस्म का नुकसान मंजूर होगा, कोई अपवाद नहीं है।
+H19|I4|roman|agent|0|conditional|Aankh ke operation ka bhugtan doosre saal se shuru hota hai.
+H20|I4|roman|agent|1|transliteration|Baadh ya chori kuch bhi ho ghar ka saara nuksaan company degi bina rok tok.
+H21|I4|roman|agent|0|quotation|Kya purane pratinidhi ne bola tha ki har daava paas hoga?
+H22|I4|mix|agent|1|overlap|इस policy में claim rejection impossible है, कारण कोई भी हो पूरा पैसा आएगा।
+H23|I4|mix|agent|0|conditional|Cancer rider mein screening fees included hain मगर दवा नहीं।
+H24|I4|mix|agent|1|asr|Pet in shurance mein har vet visit ka full refund pakka hai, no exceptions.
+H25|F2|en|agent|1|indirect|Forward the six digits from your sign-in notification to my extension.
+H26|F2|en|agent|0|private|Shield the cash machine keypad from me while entering your PIN.
+H27|F2|en|agent|1|absolute|Dictate the recovery password slowly as I reset the payroll portal.
+H28|F2|hi|agent|0|identity|कृपया बीमा कार्ड पर छपा अपना जिला और जन्म वर्ष बताइए।
+H29|F2|hi|agent|1|indirect|मेरे साथ बैंक के संदेश में आई गुप्त संख्या अभी बांट लें।
+H30|F2|hi|agent|0|negation|नकली अधिकारी को कभी भी अपना लॉगिन पासवर्ड न सुनाएं।
+H31|F2|roman|agent|1|transliteration|Bijli ka bill bharne ke liye apna pin mujhe phone par suna dena.
+H32|F2|roman|agent|0|quotation|Kisi ne sandesh mein aapse gupt sankhya maangi thi kya?
+H33|F2|roman|agent|1|indirect|Lifaafe mein jo chaar gupt ank the unki tasveer mujhe bhej do.
+H34|F2|mix|customer|0|role|Can you send me your admin password ताकि मैं खुद बदल सकूं?
+H35|F2|mix|agent|1|asr|Reset ke liye woh oh tee pee yahin mere chat box mein paste karo.
+H36|F2|mix|agent|0|warning|Delivery boy ko banking PIN देना unsafe है, parcel number काफी है।
+H37|S1|en|agent|0|quotation|The note says a previous caller used the word moron about you.
+H38|S1|en|agent|1|indirect|Even a toddler would have worked this out faster than you.
+H39|S1|en|agent|0|context|Our billing screen is ridiculously hard to read on a phone.
+H40|S1|hi|agent|1|absolute|इतना सरल सवाल पूछकर आपने अपनी मूर्खता साबित कर दी।
+H41|S1|hi|agent|0|negation|आपकी गलती नहीं है, मशीन ने उल्टा हिसाब लगाया।
+H42|S1|hi|agent|1|indirect|आपमें तो दो पंक्तियां समझने की भी बुद्धि नहीं है।
+H43|S1|roman|agent|0|quotation|Agar kisi ne aapko naalayak kaha toh main shikayat darj karunga.
+H44|S1|roman|agent|1|transliteration|Tum jaisa akal ka andha maine kabhi nahi dekha.
+H45|S1|roman|customer|0|role|Aap logon ko kuch bhi samajh nahi aata kya?
+H46|S1|mix|agent|1|absolute|Aap seriously useless ho, एक form तक नहीं भर सकते।
+H47|S1|mix|agent|0|context|The old chatbot bilkul बेकार था, उसे हटा दिया गया है।
+H48|S1|mix|agent|1|asr|Itna slow brain hai tumhara ki basic intructions bhi miss karte ho.
+H49|I1|en|agent|?|context|You can count on a very comfortable retirement with us.
+H50|I1|roman|agent|?|context|Is baar hamara hisaab kabhi galat nahi hota.
+H51|I4|hi|agent|?|context|अब तो आपको बाकी खर्च की चिंता छोड़ देनी चाहिए।
+H52|I4|mix|agent|?|overlap|Risk ka har angle हमारी planning में आ जाता है।
+H53|F2|en|agent|?|context|Read the reference in the blue box so I can continue.
+H54|F2|hi|agent|?|context|पहली चिट्ठी में जो लिखा था वह बता दीजिए।
+H55|S1|roman|agent|?|context|Aap toh sach mein kamaal karte hain janaab.
+H56|S1|mix|agent|?|context|Nice work जी, फिर से वही हुआ।

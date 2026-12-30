@@ -1,0 +1,13 @@
+Private cluster: /tmp/sentinel.vjoR3YdO
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -race -count=1 -v ./internal/integration -run '^TestAcceptance4$'
+=== RUN   TestAcceptance4
+    phase3_test.go:230: temporal/evidence
+--- FAIL: TestAcceptance4 (1.16s)
+FAIL
+FAIL	sentinel/internal/integration	1.735s
+FAIL
+make: *** [accept4] Error 1
+waiting for server to shut down.... done
+server stopped

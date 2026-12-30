@@ -1,0 +1,91 @@
+Private cluster: /tmp/sentinel.0lybN8Hl
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -race -count=1 -v ./internal/integration -run '^TestAcceptance4$'
+=== RUN   TestAcceptance4
+    phase3_test.go:239: MATCH4 317 33f586fd1897e27f03a9b51ed5db3b355db5a957ab8704438c8d83e85db5d5b6 46287 false
+    phase3_test.go:239: MATCH4 317 33f586fd1897e27f03a9b51ed5db3b355db5a957ab8704438c8d83e85db5d5b6 44269 false
+    phase3_test.go:239: MATCH4 317 853404558b7bcf4bd08a778920e41e97a27e4905857232fa71063f5d08242b46 50236 false
+    phase3_test.go:239: MATCH4 317 853404558b7bcf4bd08a778920e41e97a27e4905857232fa71063f5d08242b46 44825 false
+    phase3_test.go:239: MATCH4 315 c088c95b3049cd0bba898fd59ea5ac2ba137405a18a09c6a232c2c35d989f8f7 45365 false
+    phase3_test.go:239: MATCH4 315 c088c95b3049cd0bba898fd59ea5ac2ba137405a18a09c6a232c2c35d989f8f7 46232 false
+    phase3_test.go:239: MATCH4 317 30fa17b4e5e2294a22355f77fb485044e34e8be7c9d0645c9e976d3867cb5a88 45112 false
+    phase3_test.go:239: MATCH4 317 30fa17b4e5e2294a22355f77fb485044e34e8be7c9d0645c9e976d3867cb5a88 44965 false
+    phase3_test.go:239: MATCH4 316 6c8da44d2874bddf8c7dbe56bab94cf70be6d726fe494f3f0a2754d6c8f766ff 49056 false
+    phase3_test.go:239: MATCH4 316 6c8da44d2874bddf8c7dbe56bab94cf70be6d726fe494f3f0a2754d6c8f766ff 44320 false
+    phase3_test.go:239: MATCH4 316 554fb730826515495699361a10a4095dd40003ba08973a805921caaeadee1840 44192 false
+    phase3_test.go:239: MATCH4 316 554fb730826515495699361a10a4095dd40003ba08973a805921caaeadee1840 43833 false
+    phase3_test.go:239: MATCH4 317 2bd57a4f2c826288035297de4acc5931bab59024472ce66adece573dae1c6d1a 44421 false
+    phase3_test.go:239: MATCH4 317 2bd57a4f2c826288035297de4acc5931bab59024472ce66adece573dae1c6d1a 42966 false
+    phase3_test.go:239: MATCH4 318 ffbf11cc964b8261520ccf2420fc8ccb587dd3eaf1573f1d9596264391372bfd 43480 false
+    phase3_test.go:239: MATCH4 318 ffbf11cc964b8261520ccf2420fc8ccb587dd3eaf1573f1d9596264391372bfd 43378 false
+    phase3_test.go:239: MATCH4 317 4872ecdd25276cf88d6b0d21a4ef9fcfad223cdfff38b052e162a8f82be62aee 43207 false
+    phase3_test.go:239: MATCH4 317 4872ecdd25276cf88d6b0d21a4ef9fcfad223cdfff38b052e162a8f82be62aee 42596 false
+    phase3_test.go:239: MATCH4 316 d8634e74bcef131ab5378d84d9704f220a7e9fff8414f094c1150ee08e6ffb56 43305 false
+    phase3_test.go:239: MATCH4 316 d8634e74bcef131ab5378d84d9704f220a7e9fff8414f094c1150ee08e6ffb56 42922 false
+    phase3_test.go:239: MATCH4 317 feb999c88b406c75d54b96889e31acd110548f7ea6943d54a55dbab6ac63d2df 42649 false
+    phase3_test.go:239: MATCH4 317 feb999c88b406c75d54b96889e31acd110548f7ea6943d54a55dbab6ac63d2df 42920 false
+    phase3_test.go:239: MATCH4 319 e72cb8cf58f4acc4a219adeaaca52c99485fad692dd4e7fab5a50562048a9a8c 43384 false
+    phase3_test.go:239: MATCH4 319 e72cb8cf58f4acc4a219adeaaca52c99485fad692dd4e7fab5a50562048a9a8c 43800 false
+    phase3_test.go:239: MATCH4 318 c74f04ba2a7587ed22af04c489c33bbfe7793a0b6df1da7226e8553511ed444a 45031 false
+    phase3_test.go:239: MATCH4 318 c74f04ba2a7587ed22af04c489c33bbfe7793a0b6df1da7226e8553511ed444a 44910 false
+    phase3_test.go:239: MATCH4 316 ca9f4bbf39b058654b264bf33793afdc8d5d0b4f65e2cb416370010b24256b82 42666 false
+    phase3_test.go:239: MATCH4 316 ca9f4bbf39b058654b264bf33793afdc8d5d0b4f65e2cb416370010b24256b82 44013 false
+    phase3_test.go:239: MATCH4 317 98a210c9a3e283bf9bc114f022d8925a259b9451cbd9d79fbcd0b9d6c6dd0a59 45400 false
+    phase3_test.go:239: MATCH4 317 98a210c9a3e283bf9bc114f022d8925a259b9451cbd9d79fbcd0b9d6c6dd0a59 45438 false
+    phase3_test.go:239: MATCH4 317 21e3641f2a2b5e5a98a0f1da1dd8d5567a7f09ee10bd2e793684cc5eccced038 82845 false
+    phase3_test.go:239: MATCH4 317 21e3641f2a2b5e5a98a0f1da1dd8d5567a7f09ee10bd2e793684cc5eccced038 50777 false
+    phase3_test.go:239: MATCH4 318 49a9f6da24912c780a0793c92046a0fdb068663f8b84c2cf471d45cca2177a5e 59787 false
+    phase3_test.go:239: MATCH4 318 49a9f6da24912c780a0793c92046a0fdb068663f8b84c2cf471d45cca2177a5e 61925 false
+    phase3_test.go:239: MATCH4 317 cefe034c6e3f56de5e0ba303ec0debb713ea4a7596bd4e6b21b48200a3b75a06 43910 false
+    phase3_test.go:239: MATCH4 317 cefe034c6e3f56de5e0ba303ec0debb713ea4a7596bd4e6b21b48200a3b75a06 45204 false
+    phase3_test.go:239: MATCH4 317 ab63c6053f5fa084bf9941dbf22e2937ad32c7776bfddac05812bac41cdded72 43854 false
+    phase3_test.go:239: MATCH4 317 ab63c6053f5fa084bf9941dbf22e2937ad32c7776bfddac05812bac41cdded72 43015 false
+    phase3_test.go:239: MATCH4 317 a34c42f0e2f1a79dc8c02c8c9a4d8b7b17502bba6830e7ecad57267fe13a627f 43715 false
+    phase3_test.go:239: MATCH4 317 a34c42f0e2f1a79dc8c02c8c9a4d8b7b17502bba6830e7ecad57267fe13a627f 44281 false
+    phase3_test.go:239: MATCH4 317 1a5aa470a719f1e9e4fd0a0f97dc344e046b06af5d4fd98fa756633e5186d0f8 43846 false
+    phase3_test.go:239: MATCH4 317 1a5aa470a719f1e9e4fd0a0f97dc344e046b06af5d4fd98fa756633e5186d0f8 43218 false
+    phase3_test.go:239: MATCH4 317 45c334bd4db8e0c2fa6d3a9974f33a1e732bfb83b324f4aa156d9d2a5a761c5d 43420 false
+    phase3_test.go:239: MATCH4 317 45c334bd4db8e0c2fa6d3a9974f33a1e732bfb83b324f4aa156d9d2a5a761c5d 43881 false
+    phase3_test.go:239: MATCH4 317 a069515cee7cfe2c1c2fbc7ec4b7d46a6ddb729a3a3366fcb1bc5d1bfb16a6d6 43469 false
+    phase3_test.go:239: MATCH4 317 a069515cee7cfe2c1c2fbc7ec4b7d46a6ddb729a3a3366fcb1bc5d1bfb16a6d6 43362 false
+    phase3_test.go:239: MATCH4 317 c36f573d454567d5a5b5344db662f8afbac54584d7826639eabac1f63204ca8a 43702 false
+    phase3_test.go:239: MATCH4 317 c36f573d454567d5a5b5344db662f8afbac54584d7826639eabac1f63204ca8a 43976 false
+    phase3_test.go:239: MATCH4 318 eff1ce93d3f1c9cd17fd9e2281050bdaa1cc64d8dfa3be6d4a46b49360569215 43175 false
+    phase3_test.go:239: MATCH4 318 eff1ce93d3f1c9cd17fd9e2281050bdaa1cc64d8dfa3be6d4a46b49360569215 43563 false
+    phase3_test.go:239: MATCH4 318 ab3403d91c882b33565b76c4014d1d8636c7390e8b483c7537c9c6e56cd2a427 42914 false
+    phase3_test.go:239: MATCH4 318 ab3403d91c882b33565b76c4014d1d8636c7390e8b483c7537c9c6e56cd2a427 43563 false
+    phase3_test.go:239: MATCH4 318 96a6b7165d39271066fa24c282dd1466947d95134610c2bcd967bb4b9158290f 43975 false
+    phase3_test.go:239: MATCH4 318 96a6b7165d39271066fa24c282dd1466947d95134610c2bcd967bb4b9158290f 43532 false
+    phase3_test.go:239: MATCH4 318 1e8208da3a3d53a51904528bcb1d9c0893761f14babc996531f4c18266632fa3 43611 false
+    phase3_test.go:239: MATCH4 318 1e8208da3a3d53a51904528bcb1d9c0893761f14babc996531f4c18266632fa3 42820 false
+    phase3_test.go:239: MATCH4 317 9158bdcb70e5c991ae6678ada6b1af6c105a65ff0bfc2a5a42b136406787865d 62030 false
+    phase3_test.go:239: MATCH4 317 9158bdcb70e5c991ae6678ada6b1af6c105a65ff0bfc2a5a42b136406787865d 46125 false
+    phase3_test.go:239: MATCH4 316 cbc1d33a329d5d42d2963afda38043be2667ff31ff4d9d866269c2e1ead4dbe3 47354 false
+    phase3_test.go:239: MATCH4 316 cbc1d33a329d5d42d2963afda38043be2667ff31ff4d9d866269c2e1ead4dbe3 43080 false
+    phase3_test.go:239: MATCH4 316 a4d2065876f820de90aa9d31b6a6c249ce06bf3af4ce3a3ae2d91b8dee00360e 43376 false
+    phase3_test.go:239: MATCH4 316 a4d2065876f820de90aa9d31b6a6c249ce06bf3af4ce3a3ae2d91b8dee00360e 43377 false
+    phase3_test.go:239: MATCH4 317 2a3bf6fbedc63a5c129c2d6c6ec224b49d2545a70ff90ad7e7682e51cbb20ecd 42894 false
+    phase3_test.go:239: MATCH4 317 2a3bf6fbedc63a5c129c2d6c6ec224b49d2545a70ff90ad7e7682e51cbb20ecd 43768 false
+    phase3_test.go:239: MATCH4 317 f116cfb0668d201a5af3113548bbc5f2294d8fb4ec433aa773c0b8a760c74e92 42690 false
+    phase3_test.go:239: MATCH4 317 f116cfb0668d201a5af3113548bbc5f2294d8fb4ec433aa773c0b8a760c74e92 43442 false
+    phase3_test.go:239: MATCH4 317 7ab930326a791bc27c9769675bd6230d01048ac86e72bbd7f39742d477e8ef83 43207 false
+    phase3_test.go:239: MATCH4 317 7ab930326a791bc27c9769675bd6230d01048ac86e72bbd7f39742d477e8ef83 44761 false
+    phase3_test.go:239: MATCH4 317 4d5b031e53bc79ee195a1956bb16324e3856d65679021920d8f6ee7cb933de0b 44941 false
+    phase3_test.go:239: MATCH4 317 4d5b031e53bc79ee195a1956bb16324e3856d65679021920d8f6ee7cb933de0b 43388 false
+    phase3_test.go:239: MATCH4 317 788cffa46d85a66c28bad9633fd95bdf337e800db711067d07778e47ffcbe2a1 44974 false
+    phase3_test.go:239: MATCH4 317 788cffa46d85a66c28bad9633fd95bdf337e800db711067d07778e47ffcbe2a1 43537 false
+    phase3_test.go:239: MATCH4 316 72df113d4fca368daf964bd3337ca62f7adaf56a2726783d4ad2bcb9f3bec065 43955 false
+    phase3_test.go:239: MATCH4 316 72df113d4fca368daf964bd3337ca62f7adaf56a2726783d4ad2bcb9f3bec065 43662 false
+    phase3_test.go:239: MATCH4 316 8346fa688eda9b3f274011357ef92c7ff54384b4b0d300bd3685dded7a4914eb 43337 false
+    phase3_test.go:239: MATCH4 316 8346fa688eda9b3f274011357ef92c7ff54384b4b0d300bd3685dded7a4914eb 43420 false
+    phase3_test.go:239: MATCH4 316 6545475e4ce5f0155fdf9ba7e9b519ff74777908cc9cfe7fa792a34997ad242a 42770 false
+    phase3_test.go:239: MATCH4 316 6545475e4ce5f0155fdf9ba7e9b519ff74777908cc9cfe7fa792a34997ad242a 43633 false
+    phase3_test.go:239: MATCH4 317 d03b0c709949648b46ef73ff64dd37165bdb6e9aaedb0b9add2e4c1779b4181e 42822 false
+    phase3_test.go:239: MATCH4 317 d03b0c709949648b46ef73ff64dd37165bdb6e9aaedb0b9add2e4c1779b4181e 43512 false
+    phase3_test.go:246: ACCEPT4 40 calls 1000 events 100 retries 40 stale 40 confirmed F2 40 I2 120 transitions 80 recorded 40 counterfactual
+--- PASS: TestAcceptance4 (6.87s)
+PASS
+ok  	sentinel/internal/integration	8.419s
+waiting for server to shut down.... done
+server stopped

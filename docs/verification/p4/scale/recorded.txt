@@ -1,0 +1,53 @@
+Private cluster: /tmp/sentinel.yKShEbgb
+waiting for server to start.... done
+server started
+cd backend && INTEGRATION=1 go test -timeout 12m -count=1 -v ./internal/integration -run '^TestScale4$'
+=== RUN   TestScale4
+=== RUN   TestScale4/10
+    scale4_test.go:132: WINDOW4 recorded 10 1 9 9 0 2092552 19 5
+    scale4_test.go:132: WINDOW4 recorded 10 2 19 19 0 1173728 19 5
+    scale4_test.go:132: WINDOW4 recorded 10 3 29 29 0 2218504 19 5
+    scale4_test.go:132: WINDOW4 recorded 10 4 39 39 0 1488480 19 5
+    scale4_test.go:146: SCALE4 recorded 10 40 40 0 3901 3912 3912 1137 {11.883,23.561,25.979} 0 0 0 0
+=== RUN   TestScale4/50
+    scale4_test.go:132: WINDOW4 recorded 50 1 49 49 0 2132592 19 5
+    scale4_test.go:132: WINDOW4 recorded 50 2 99 99 0 2912032 19 5
+    scale4_test.go:132: WINDOW4 recorded 50 3 149 149 0 2162728 19 5
+    scale4_test.go:132: WINDOW4 recorded 50 4 199 199 0 1331072 19 5
+    scale4_test.go:146: SCALE4 recorded 50 200 200 0 3982 3993 3993 4168 {9.611,20.555,23.805} 0 0 0 0
+=== RUN   TestScale4/100
+    scale4_test.go:132: WINDOW4 recorded 100 1 99 97 0 2368112 19 5
+    scale4_test.go:132: WINDOW4 recorded 100 2 199 199 0 2695704 19 5
+    scale4_test.go:132: WINDOW4 recorded 100 3 299 299 0 1516480 19 5
+    scale4_test.go:132: WINDOW4 recorded 100 4 399 399 0 2983584 19 5
+    scale4_test.go:146: SCALE4 recorded 100 400 400 0 3992 4003 4003 6306 {10.154,21.973,23.428} 0 0 0 0
+=== RUN   TestScale4/250
+    scale4_test.go:132: WINDOW4 recorded 250 1 249 248 0 2652800 19 5
+    scale4_test.go:132: WINDOW4 recorded 250 2 499 499 0 3411760 19 12
+    scale4_test.go:132: WINDOW4 recorded 250 3 749 747 0 3017600 19 12
+    scale4_test.go:132: WINDOW4 recorded 250 4 999 997 0 3031296 19 12
+    scale4_test.go:146: SCALE4 recorded 250 1000 1000 0 3996 4018 4018 22734 {10.490,21.186,22.487} 0 0 0 0
+=== RUN   TestScale4/500
+    scale4_test.go:132: WINDOW4 recorded 500 1 499 494 0 2833392 19 5
+    scale4_test.go:132: WINDOW4 recorded 500 2 999 996 0 2681192 19 6
+    scale4_test.go:132: WINDOW4 recorded 500 3 1499 1492 0 2508752 19 7
+    scale4_test.go:132: WINDOW4 recorded 500 4 1999 1992 0 2579640 19 7
+    scale4_test.go:146: SCALE4 recorded 500 2000 2000 0 3998 4009 4009 1182 {10.557,19.897,21.340} 0 0 0 0
+=== RUN   TestScale4/1000
+    scale4_test.go:132: WINDOW4 recorded 1000 1 999 998 0 7000472 19 12
+    scale4_test.go:132: WINDOW4 recorded 1000 2 1999 1981 0 4955992 19 12
+    scale4_test.go:132: WINDOW4 recorded 1000 3 2999 2994 0 6902752 19 12
+    scale4_test.go:132: WINDOW4 recorded 1000 4 3999 3999 0 6759888 19 12
+    scale4_test.go:146: SCALE4 recorded 1000 4000 4000 0 3999 4022 4022 14014 {9.825,18.784,20.237} 0 0 0 0
+--- PASS: TestScale4 (25.63s)
+    --- PASS: TestScale4/10 (4.01s)
+    --- PASS: TestScale4/50 (4.12s)
+    --- PASS: TestScale4/100 (4.18s)
+    --- PASS: TestScale4/250 (4.23s)
+    --- PASS: TestScale4/500 (4.43s)
+    --- PASS: TestScale4/1000 (4.66s)
+PASS
+ok  	sentinel/internal/integration	25.882s
+scripts/native.sh: line 14: unexpected EOF while looking for matching `''
+waiting for server to shut down.... done
+server stopped

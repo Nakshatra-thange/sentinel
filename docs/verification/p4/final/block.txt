@@ -1,0 +1,27 @@
+File: probe
+Type: delay
+Time: 2026-12-29 22:39:32 IST
+Showing nodes accounting for 10.51s, 100% of 10.51s total
+Dropped 126 nodes (cum <= 0.05s)
+Showing top 20 nodes out of 49
+      flat  flat%   sum%        cum   cum%
+     6.84s 65.09% 65.09%      6.84s 65.09%  runtime.selectgo
+     3.03s 28.83% 93.92%      3.03s 28.83%  runtime.chanrecv1
+     0.64s  6.04%   100%      0.64s  6.04%  sync.(*WaitGroup).Wait
+         0     0%   100%      0.05s  0.51%  context.(*cancelCtx).propagateCancel.func2
+         0     0%   100%      0.06s  0.54%  github.com/jackc/pgx/v5/pgxpool.(*Pool).Acquire
+         0     0%   100%      2.82s 26.85%  github.com/jackc/pgx/v5/pgxpool.(*Pool).backgroundHealthCheck
+         0     0%   100%      2.82s 26.85%  github.com/jackc/pgx/v5/pgxpool.NewWithConfig.func5
+         0     0%   100%      0.06s  0.54%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).Acquire
+         0     0%   100%      0.06s  0.54%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).acquire
+         0     0%   100%      0.06s  0.54%  github.com/jackc/puddle/v2.(*Pool[go.shape.*uint8]).initResourceValue
+         0     0%   100%      1.01s  9.57%  main.main
+         0     0%   100%      1.57s 14.96%  net/http.(*Client).Do
+         0     0%   100%      1.57s 14.96%  net/http.(*Client).do
+         0     0%   100%      1.57s 14.96%  net/http.(*Client).send
+         0     0%   100%      1.57s 14.96%  net/http.(*Transport).RoundTrip
+         0     0%   100%      1.99s 18.91%  net/http.(*Transport).dialConn.gowrap3
+         0     0%   100%      1.57s 14.96%  net/http.(*Transport).roundTrip
+         0     0%   100%      1.57s 14.93%  net/http.(*persistConn).roundTrip
+         0     0%   100%      1.99s 18.91%  net/http.(*persistConn).writeLoop
+         0     0%   100%      1.57s 14.96%  net/http.send
